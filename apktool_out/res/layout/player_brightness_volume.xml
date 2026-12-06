@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:id="@id/np_gesture_indicator" android:background="@drawable/player_shape_bv_bg" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="6.0dp" android:paddingEnd="13.0dp" android:paddingVertical="8.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/np_bv_icon" android:layout_width="30.0dp" android:layout_height="30.0dp" android:src="@mipmap/ic_volume_100" android:layout_marginEnd="6.0dp" />
+    <ProgressBar android:id="@id/np_bv_progress" android:layout_width="140.0dp" android:layout_height="2.0dp" android:max="100" android:progressDrawable="@drawable/player_progress_gradient" style="@style/Widget.AppCompat.ProgressBar.Horizontal" />
+</LinearLayout>

@@ -1,0 +1,30 @@
+.class public abstract Li2/g;
+.super Ljava/lang/Object;
+.source "r8-map-id-a01c1e78e677868a1ee7be1ad51336599ce4ed807b5939a9a2f1a6f1ae14a884"
+
+
+# direct methods
+.method public static final a(Landroid/view/View;Li2/f;)V
+    .locals 1
+
+    .line 1
+    const-string v0, "<this>"
+
+    .line 2
+    .line 3
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 4
+    .line 5
+    .line 6
+    sget v0, Li2/a;->a:I
+
+    .line 7
+    .line 8
+    invoke-virtual {p0, v0, p1}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
+    .line 9
+    .line 10
+    .line 11
+    return-void
+.end method

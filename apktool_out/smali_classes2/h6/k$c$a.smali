@@ -1,0 +1,84 @@
+.class public final Lh6/k$c$a;
+.super Ln5/d;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lh6/k$c;->collect(Lh6/c;Ll5/f;)Ljava/lang/Object;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+
+# instance fields
+.field public synthetic e:Ljava/lang/Object;
+
+.field public f:I
+
+.field public final synthetic g:Lh6/k$c;
+
+.field public h:Ljava/lang/Object;
+
+
+# direct methods
+.method public constructor <init>(Lh6/k$c;Ll5/f;)V
+    .locals 0
+
+    .line 1
+    iput-object p1, p0, Lh6/k$c$a;->g:Lh6/k$c;
+
+    .line 2
+    .line 3
+    invoke-direct {p0, p2}, Ln5/d;-><init>(Ll5/f;)V
+
+    .line 4
+    .line 5
+    .line 6
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 1
+
+    .line 1
+    iput-object p1, p0, Lh6/k$c$a;->e:Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    iget p1, p0, Lh6/k$c$a;->f:I
+
+    .line 4
+    .line 5
+    const/high16 v0, -0x80000000
+
+    .line 6
+    .line 7
+    or-int/2addr p1, v0
+
+    .line 8
+    iput p1, p0, Lh6/k$c$a;->f:I
+
+    .line 9
+    .line 10
+    iget-object p1, p0, Lh6/k$c$a;->g:Lh6/k$c;
+
+    .line 11
+    .line 12
+    const/4 v0, 0x0
+
+    .line 13
+    invoke-virtual {p1, v0, p0}, Lh6/k$c;->collect(Lh6/c;Ll5/f;)Ljava/lang/Object;
+
+    .line 14
+    .line 15
+    .line 16
+    move-result-object p1
+
+    .line 17
+    return-object p1
+.end method

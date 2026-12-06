@@ -1,0 +1,141 @@
+.class public Landroidx/media/MediaBrowserServiceCompat$n$c;
+.super Ljava/lang/Object;
+.source "r8-map-id-a01c1e78e677868a1ee7be1ad51336599ce4ed807b5939a9a2f1a6f1ae14a884"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Landroidx/media/MediaBrowserServiceCompat$n;->a(Ljava/lang/String;Landroid/os/IBinder;Landroid/os/Bundle;Landroidx/media/MediaBrowserServiceCompat$o;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Landroidx/media/MediaBrowserServiceCompat$o;
+
+.field public final synthetic f:Ljava/lang/String;
+
+.field public final synthetic g:Landroid/os/IBinder;
+
+.field public final synthetic h:Landroid/os/Bundle;
+
+.field public final synthetic i:Landroidx/media/MediaBrowserServiceCompat$n;
+
+
+# direct methods
+.method public constructor <init>(Landroidx/media/MediaBrowserServiceCompat$n;Landroidx/media/MediaBrowserServiceCompat$o;Ljava/lang/String;Landroid/os/IBinder;Landroid/os/Bundle;)V
+    .locals 0
+
+    .line 1
+    iput-object p1, p0, Landroidx/media/MediaBrowserServiceCompat$n$c;->i:Landroidx/media/MediaBrowserServiceCompat$n;
+
+    .line 2
+    .line 3
+    iput-object p2, p0, Landroidx/media/MediaBrowserServiceCompat$n$c;->e:Landroidx/media/MediaBrowserServiceCompat$o;
+
+    .line 4
+    .line 5
+    iput-object p3, p0, Landroidx/media/MediaBrowserServiceCompat$n$c;->f:Ljava/lang/String;
+
+    .line 6
+    .line 7
+    iput-object p4, p0, Landroidx/media/MediaBrowserServiceCompat$n$c;->g:Landroid/os/IBinder;
+
+    .line 8
+    .line 9
+    iput-object p5, p0, Landroidx/media/MediaBrowserServiceCompat$n$c;->h:Landroid/os/Bundle;
+
+    .line 10
+    .line 11
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 12
+    .line 13
+    .line 14
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .locals 5
+
+    .line 1
+    iget-object v0, p0, Landroidx/media/MediaBrowserServiceCompat$n$c;->e:Landroidx/media/MediaBrowserServiceCompat$o;
+
+    .line 2
+    .line 3
+    invoke-interface {v0}, Landroidx/media/MediaBrowserServiceCompat$o;->asBinder()Landroid/os/IBinder;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object v0
+
+    .line 7
+    iget-object v1, p0, Landroidx/media/MediaBrowserServiceCompat$n$c;->i:Landroidx/media/MediaBrowserServiceCompat$n;
+
+    .line 8
+    .line 9
+    iget-object v1, v1, Landroidx/media/MediaBrowserServiceCompat$n;->a:Landroidx/media/MediaBrowserServiceCompat;
+
+    .line 10
+    .line 11
+    iget-object v1, v1, Landroidx/media/MediaBrowserServiceCompat;->i:Landroidx/collection/a;
+
+    .line 12
+    .line 13
+    invoke-virtual {v1, v0}, Landroidx/collection/a;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 14
+    .line 15
+    .line 16
+    move-result-object v0
+
+    .line 17
+    check-cast v0, Landroidx/media/MediaBrowserServiceCompat$f;
+
+    .line 18
+    .line 19
+    if-nez v0, :cond_0
+
+    .line 20
+    .line 21
+    return-void
+
+    .line 22
+    :cond_0
+    iget-object v1, p0, Landroidx/media/MediaBrowserServiceCompat$n$c;->i:Landroidx/media/MediaBrowserServiceCompat$n;
+
+    .line 23
+    .line 24
+    iget-object v1, v1, Landroidx/media/MediaBrowserServiceCompat$n;->a:Landroidx/media/MediaBrowserServiceCompat;
+
+    .line 25
+    .line 26
+    iget-object v2, p0, Landroidx/media/MediaBrowserServiceCompat$n$c;->f:Ljava/lang/String;
+
+    .line 27
+    .line 28
+    iget-object v3, p0, Landroidx/media/MediaBrowserServiceCompat$n$c;->g:Landroid/os/IBinder;
+
+    .line 29
+    .line 30
+    iget-object v4, p0, Landroidx/media/MediaBrowserServiceCompat$n$c;->h:Landroid/os/Bundle;
+
+    .line 31
+    .line 32
+    invoke-virtual {v1, v2, v0, v3, v4}, Landroidx/media/MediaBrowserServiceCompat;->a(Ljava/lang/String;Landroidx/media/MediaBrowserServiceCompat$f;Landroid/os/IBinder;Landroid/os/Bundle;)V
+
+    .line 33
+    .line 34
+    .line 35
+    return-void
+.end method

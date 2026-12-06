@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="?selectableItemBackground" android:padding="6.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/channel_logo" android:background="#161616" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="64.0dp" android:scaleType="fitCenter" />
+    <TextView android:textSize="11.0sp" android:textColor="#d5d5d5" android:ellipsize="end" android:gravity="center" android:id="@id/channel_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:maxLines="2" />
+    <TextView android:textSize="9.0sp" android:textStyle="bold" android:textColor="#e50914" android:gravity="center" android:id="@id/channel_category" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:maxLines="1" android:letterSpacing="0.05" />
+</LinearLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/lb_root" android:background="@drawable/native_home_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="20.0sp" android:textColor="#ffffff" android:gravity="center" android:id="@id/lb_back" android:background="@drawable/hero_badge_bg" android:layout_width="40.0dp" android:layout_height="40.0dp" android:text="←" />
+        <TextView android:textSize="19.0sp" android:textColor="#f2f2f2" android:id="@id/lb_title" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:fontFamily="@font/netflix_sans_bold" android:layout_marginStart="14.0dp" />
+    </LinearLayout>
+    <TextView android:textSize="14.0sp" android:textColor="#7a7a7a" android:gravity="center" android:id="@id/lb_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="40.0dp" android:text="Loading..." />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/lb_results" android:paddingLeft="12.0dp" android:paddingRight="12.0dp" android:paddingBottom="24.0dp" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" android:paddingHorizontal="12.0dp" />
+</LinearLayout>

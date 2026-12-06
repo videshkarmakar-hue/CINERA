@@ -1,0 +1,16 @@
+# Built APKs and signing
+*.apk
+*.idsig
+*.keystore
+
+# Apktool build artifacts
+apktool_out/build/
+apktool_out/original/
+apktool_out/unknown/
+
+# Decompiled Java output (jadx)
+jadx_out/
+
+# OS
+.DS_Store
+Thumbs.db

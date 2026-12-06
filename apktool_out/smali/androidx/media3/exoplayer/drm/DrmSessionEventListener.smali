@@ -1,0 +1,64 @@
+.class public interface abstract Landroidx/media3/exoplayer/drm/DrmSessionEventListener;
+.super Ljava/lang/Object;
+.source "r8-map-id-a01c1e78e677868a1ee7be1ad51336599ce4ed807b5939a9a2f1a6f1ae14a884"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/media3/exoplayer/drm/DrmSessionEventListener$EventDispatcher;
+    }
+.end annotation
+
+
+# virtual methods
+.method public onDrmKeysLoaded(ILandroidx/media3/exoplayer/source/MediaSource$MediaPeriodId;)V
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .line 1
+    return-void
+.end method
+
+.method public onDrmKeysLoaded(ILandroidx/media3/exoplayer/source/MediaSource$MediaPeriodId;Landroidx/media3/exoplayer/drm/KeyRequestInfo;)V
+    .locals 0
+
+    .line 2
+    return-void
+.end method
+
+.method public onDrmKeysRemoved(ILandroidx/media3/exoplayer/source/MediaSource$MediaPeriodId;)V
+    .locals 0
+
+    .line 1
+    return-void
+.end method
+
+.method public onDrmKeysRestored(ILandroidx/media3/exoplayer/source/MediaSource$MediaPeriodId;)V
+    .locals 0
+
+    .line 1
+    return-void
+.end method
+
+.method public onDrmSessionAcquired(ILandroidx/media3/exoplayer/source/MediaSource$MediaPeriodId;I)V
+    .locals 0
+
+    .line 1
+    return-void
+.end method
+
+.method public onDrmSessionManagerError(ILandroidx/media3/exoplayer/source/MediaSource$MediaPeriodId;Ljava/lang/Exception;)V
+    .locals 0
+
+    .line 1
+    return-void
+.end method
+
+.method public onDrmSessionReleased(ILandroidx/media3/exoplayer/source/MediaSource$MediaPeriodId;)V
+    .locals 0
+
+    .line 1
+    return-void
+.end method

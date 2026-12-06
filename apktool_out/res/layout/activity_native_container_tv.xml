@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/nc_root" android:background="@drawable/native_home_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/nc_fragment_container" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="@dimen/tv_rail_width" />
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="start" android:orientation="vertical" android:id="@id/nc_bottom_nav" android:background="#f2000000" android:paddingTop="24.0dp" android:paddingBottom="24.0dp" android:layout_width="@dimen/tv_rail_width" android:layout_height="match_parent">
+        <LinearLayout android:id="@id/nav_search" style="@style/TvRailItem">
+            <ImageView android:id="@id/nav_search_icon" android:src="@drawable/ic_nav_search" style="@style/TvRailIcon" />
+            <TextView android:id="@id/nav_search_label" android:text="Search" style="@style/TvRailLabel" />
+        </LinearLayout>
+        <LinearLayout android:id="@id/nav_home" style="@style/TvRailItem">
+            <ImageView android:id="@id/nav_home_icon" android:src="@drawable/ic_nav_home" style="@style/TvRailIcon" />
+            <TextView android:id="@id/nav_home_label" android:text="Home" style="@style/TvRailLabel" />
+        </LinearLayout>
+        <LinearLayout android:id="@id/nav_sports" style="@style/TvRailItem">
+            <ImageView android:id="@id/nav_sports_icon" android:src="@drawable/ic_nav_sports" style="@style/TvRailIcon" />
+            <TextView android:id="@id/nav_sports_label" android:text="Live TV" style="@style/TvRailLabel" />
+        </LinearLayout>
+        <LinearLayout android:id="@id/nav_mylist" style="@style/TvRailItem">
+            <ImageView android:id="@id/nav_mylist_icon" android:src="@drawable/ic_nav_mylist" style="@style/TvRailIcon" />
+            <TextView android:id="@id/nav_mylist_label" android:text="My List" style="@style/TvRailLabel" />
+        </LinearLayout>
+        <LinearLayout android:id="@id/nav_downloads" style="@style/TvRailItem">
+            <ImageView android:id="@id/nav_downloads_icon" android:src="@drawable/ic_nav_download" style="@style/TvRailIcon" />
+            <TextView android:id="@id/nav_downloads_label" android:text="@string/downloads" style="@style/TvRailLabel" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

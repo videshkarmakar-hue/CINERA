@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:icon="@drawable/ic_nav_home" android:id="@id/nav_home" android:title="Home" />
+    <item android:icon="@drawable/ic_nav_movies" android:id="@id/nav_movies" android:title="Movies" />
+    <item android:icon="@drawable/ic_nav_tv" android:id="@id/nav_tv" android:title="TV Shows" />
+    <item android:icon="@drawable/ic_nav_sports" android:id="@id/nav_sports" android:title="Sports" />
+    <item android:icon="@drawable/ic_nav_search" android:id="@id/nav_search" android:title="Search" />
+    <item android:icon="@drawable/ic_nav_download" android:id="@id/nav_downloads" android:title="@string/downloads" />
+</menu>

@@ -1,0 +1,23 @@
+{
+	"appId": "com.videshkarmakar.cinera",
+	"appName": "CINÉRA",
+	"webDir": "public",
+	"appendUserAgent": "StreammoviesApp/10",
+	"server": {
+		"allowNavigation": [
+			"streammovies.live",
+			"*.streammovies.live"
+		]
+	},
+	"android": {
+		"backgroundColor": "#000000"
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 0,
+			"launchAutoHide": true,
+			"backgroundColor": "#000000",
+			"showSpinner": false
+		}
+	}
+}

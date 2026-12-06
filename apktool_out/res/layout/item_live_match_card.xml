@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/lm_card_bg" android:layout_width="220.0dp" android:layout_height="wrap_content" android:layout_marginEnd="12.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:layout_gravity="top" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@id/lm_banner" android:background="#111111" android:layout_width="match_parent" android:layout_height="124.0dp" android:scaleType="centerCrop" />
+        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#ffffff" android:layout_gravity="end|top" android:id="@id/lm_badge" android:background="@drawable/hero_badge_bg" android:paddingLeft="7.0dp" android:paddingTop="4.0dp" android:paddingRight="7.0dp" android:paddingBottom="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="8.0dp" android:letterSpacing="0.03" android:paddingHorizontal="7.0dp" android:paddingVertical="4.0dp" />
+    </FrameLayout>
+    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#e5e5e5" android:ellipsize="end" android:id="@id/lm_title" android:paddingLeft="10.0dp" android:paddingRight="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:maxLines="1" android:paddingHorizontal="10.0dp" />
+    <HorizontalScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never">
+        <LinearLayout android:orientation="horizontal" android:id="@id/lm_channels" android:paddingLeft="8.0dp" android:paddingTop="10.0dp" android:paddingRight="8.0dp" android:paddingBottom="10.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="8.0dp" android:paddingVertical="10.0dp" />
+    </HorizontalScrollView>
+</LinearLayout>

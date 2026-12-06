@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="#000000" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.media3.ui.PlayerView android:id="@id/sp_player_view" android:layout_width="match_parent" android:layout_height="match_parent" app:show_shuffle_button="false" app:use_controller="true" />
+    <FrameLayout android:id="@id/sp_loading" android:background="#000000" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.videshkarmakar.cinera.PvrLoaderView android:layout_gravity="center" android:id="@id/sp_pvr_loader" android:layout_width="300.0dp" android:layout_height="340.0dp" />
+    </FrameLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/sp_top_bar" android:background="#99000000" android:paddingLeft="14.0dp" android:paddingTop="10.0dp" android:paddingRight="14.0dp" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="14.0dp" android:paddingVertical="10.0dp">
+        <TextView android:textSize="20.0sp" android:textColor="#ffffff" android:id="@id/sp_back" android:padding="12.0dp" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="←" />
+        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ffffff" android:ellipsize="end" android:id="@id/sp_title" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" android:layout_marginStart="10.0dp" />
+    </LinearLayout>
+    <TextView android:textSize="14.0sp" android:textColor="#ffffff" android:layout_gravity="center" android:id="@id/sp_error" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Stream not available right now" />
+</FrameLayout>
