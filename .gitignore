@@ -8,6 +8,11 @@ apktool_out/build/
 apktool_out/original/
 apktool_out/unknown/
 
+# Scratch copies used while rebuilding the manifest (generated, ~100 MB)
+manifest_out/
+tmp_manifest/
+build_out/
+
 # Decompiled Java output (jadx)
 jadx_out/
 

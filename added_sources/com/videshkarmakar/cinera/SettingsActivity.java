@@ -96,7 +96,65 @@ public class SettingsActivity extends Activity {
             }
         });
 
-        addRow("Website", "https://cinera.app", new Runnable() {
+        section("Developer Credits");
+
+        addRow("Designed, Developed & Maintained By", "Videsh Karmakar", new Runnable() {
+            @Override
+            public void run() {
+                toast("Developer: Videsh Karmakar");
+            }
+        });
+
+        addRow("This application is proudly conceptualized, designed, developed, and maintained by Videsh Karmakar, an independent developer driven by a passion for technology, innovation, creative thinking, and building meaningful digital experiences.", "", new Runnable() {
+            @Override
+            public void run() {
+                toast("Independent developer passion project");
+            }
+        });
+
+        addRow("Behind every feature, every interaction, and every detail lies a vision to transform ideas into practical, beautiful, and user-friendly digital solutions.", "", new Runnable() {
+            @Override
+            public void run() {
+                toast("Vision: practical and beautiful digital solutions");
+            }
+        });
+
+        addRow("About the Developer", "Videsh Karmakar believes that great applications are not defined by functionality alone, but by the overall experience they deliver. A well-designed application should be visually appealing, technically efficient, easy to navigate, and accessible to everyone.", new Runnable() {
+            @Override
+            public void run() {
+                toast("Great apps define experience, not just functionality");
+            }
+        });
+
+        addRow("Development & Creative Vision", "This project represents a journey of independent development, continuous learning, experimentation, and creative problem-solving. Particular attention is given to: Concept & Innovation, UI/UX Design, Software Engineering, Performance Optimization, User Experience, Continuous Improvement.", new Runnable() {
+            @Override
+            public void run() {
+                toast("Development: independent journey, continuous learning");
+            }
+        });
+
+        addRow("A Personal Message from the Developer", "Every great application starts with a simple idea. Turning that idea into reality requires dedication, patience, creativity, countless hours of development, and a willingness to keep learning. This application is a reflection of that journey. It represents not just lines of code, but a vision built through passion, experimentation, determination, and the desire to create something valuable.", new Runnable() {
+            @Override
+            public void run() {
+                toast("Journey: idea to reality through passion and determination");
+            }
+        });
+
+        addRow("Official Developer Information", "Developer Name: Videsh Karmakar\nProfessional Role: Independent Software Developer\nCreative Role: UI/UX Designer & Product Creator\nResponsibilities: Concept, Planning, Design, Development, Testing, Optimization & Maintenance", new Runnable() {
+            @Override
+            public void run() {
+                toast("Official Developer Info displayed");
+            }
+        });
+
+        addRow("Crafted with Creativity. Engineered with Passion. Built for People.", "© 2026 Videsh Karmakar. All Rights Reserved.", new Runnable() {
+            @Override
+            public void run() {
+                toast("© 2026 Videsh Karmakar. All Rights Reserved.");
+            }
+        });
+
+        addRow("Share the app", "Tell a friend about CINÉRA", new Runnable() {
             @Override
             public void run() {
                 openUrl("https://cinera.app");

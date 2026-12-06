@@ -2,8 +2,9 @@
 
 - Original APK: `PvrPlay.apk` (16,540,505 bytes, SHA-256 `DEE0DD759B2D2A74DDCF7AC50EBA809CF5B4226E7C62C6720ED99CCA76139F5F`)
 - Original identity: `com.streammovies.app` · v3.7 (10) · minSdk 24 · targetSdk 36
-- **New identity: `com.videshkarmakar.cinera` · CINÉRA · v2.0.0.0 (20000)**
-- Rebuilt APK: `cinera_signed.apk` (v2+v3 signed with `cinera.keystore`, alias `cinera`)
+- **New identity: `com.videshkarmakar.cinera` · CINÉRA · v2.0.1.0 (20001)**
+- Rebuilt APK: `Final APK/cinera-v2.0.1.0.apk` (v2+v3 signed with `cinera.keystore`, alias `cinera`)
+- Rebuild with `./build-apk.sh` — it builds, aligns and signs in one step
 
 ## Layout
 
@@ -21,7 +22,7 @@
 - All smali type references renamed; no reference to the old package remains in the dex
 - Launcher/activity label, home header title, share text, cast labels, playback notification channel name → `CINÉRA`; channel id `pvrplay_playback` → `cinera_playback`
 - **About screen added**: an info badge in the native home header opens `AboutActivity`, which shows the app name, version, website `https://cinera.app` and @cinera on Instagram, X and YouTube
-- `versionName` 2.0.0.0, `versionCode` 20000
+- `versionName` 2.0.1.0, `versionCode` 20001
 
 ## Deliberately unchanged
 
@@ -81,6 +82,18 @@ The app carries a local anti-tamper gate in `g5/j`:
 Because the APK was re-signed (and the debug build is debuggable), the check failed and the dialog
 appeared. `j(Context)` is now patched to return `true`, so the app reports verified and both the
 release and debug builds run normally. Every other behaviour is unchanged.
+
+## Automatic releases
+
+`.github/workflows/release-apk.yml` runs on every push to `main` that changes code. It bumps the
+release version from the last `v1.0.*` tag (`1.0.0 → 1.0.1 → 1.0.2`, `versionCode`
+`1000001 → 1000002 → 1000003`), does a clean `apktool` rebuild of `apktool_out`, signs with
+`cinera.keystore` and publishes the APK to GitHub Releases under the new tag.
+
+The version is stamped into `apktool_out/apktool.yml` only inside the CI build, so the repository
+keeps its own version; nothing is committed back and the workflow cannot retrigger itself.
+`apktool_out/build` is deleted before every build — apktool caches the compiled manifest there and
+would otherwise ship the previous version.
 
 ## Verification status
 
