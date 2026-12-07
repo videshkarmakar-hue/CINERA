@@ -1,269 +1,409 @@
 package com.videshkarmakar.cinera;
 
-import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
-
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.os.Environment;
-import android.os.FileObserver;
-import android.provider.MediaStore;
-import android.util.Log;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.Toast;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.BufferedInputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipInputStream;
+import java.util.Locale;
 
-public class UpdateManager {
+/**
+ * Checks GitHub Releases for a newer CINÉRA build, downloads the APK directly
+ * inside the app and hands it to the system installer. The user is never sent
+ * to the GitHub release page.
+ */
+public final class UpdateManager {
 
-    private static final String GITHUB_REPO = "videshkarmakar-hue/CINERA";
-    private static final String ASSET_FILTER = ".apk";
-    private final Activity activity;
-    private final Context context;
-    private String currentVersionName;
-    private int currentVersionCode;
-    private boolean updateAvailable = false;
-    private String updateReleaseName = "";
-    private String updateApkUrl = "";
-    private boolean updateHasApkAsset = false;
+    private static final String REPO = "videshkarmakar-hue/CINERA";
+    private static final String API_URL = "https://api.github.com/repos/" + REPO + "/releases/latest";
+    private static final String INSTALL_ACTION = "com.videshkarmakar.cinera.INSTALL_RESULT";
 
-    public UpdateManager(Activity activity) {
-        this.activity = activity;
-        this.context = activity.getApplicationContext();
-        this.currentVersionName = getVersionName();
-        this.currentVersionCode = getVersionCode();
-        checkForUpdates();
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static boolean launchCheckStarted = false;
+
+    private UpdateManager() {
     }
 
-    private String getVersionName() {
-        try {
-            return activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionName;
-        } catch (Exception e) {
-            return "0";
+    public static final class UpdateInfo {
+        public String tag = "";
+        public String name = "";
+        public String apkUrl = "";
+        public boolean hasApk = false;
+        public int versionCode = 0;
+        public boolean newer = false;
+    }
+
+    public interface Callback {
+        void onComplete(UpdateInfo info, String error);
+    }
+
+    // ---------------- launch check ----------------
+
+    /**
+     * Called on every app start. Shows a non-dismissible update dialog when a
+     * newer release exists; does nothing when the app is up to date or the
+     * network is unavailable.
+     */
+    public static void checkOnLaunch(final Activity activity) {
+        if (launchCheckStarted) {
+            return;
         }
+        launchCheckStarted = true;
+        check(activity, new Callback() {
+            @Override
+            public void onComplete(final UpdateInfo info, String error) {
+                if (info == null || !info.newer) {
+                    return;
+                }
+                showUpdateDialog(activity, info);
+            }
+        });
     }
 
-    private int getVersionCode() {
+    // ---------------- settings button ----------------
+
+    /**
+     * Manual check from Settings → App Update. Reports the result even when no
+     * update exists, so the row always gives feedback.
+     */
+    public static void checkFromSettings(final Activity activity) {
+        final AlertDialog checking = new AlertDialog.Builder(activity)
+                .setTitle("App Update")
+                .setMessage("Checking for updates…")
+                .setCancelable(false)
+                .create();
+        checking.show();
+
+        check(activity, new Callback() {
+            @Override
+            public void onComplete(final UpdateInfo info, String error) {
+                dismissQuietly(checking);
+                if (error != null) {
+                    Toast.makeText(activity, "Could not check for updates", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                if (info == null || !info.newer) {
+                    Toast.makeText(activity, "You are using the latest version of CINÉRA", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                showUpdateDialog(activity, info);
+            }
+        });
+    }
+
+    // ---------------- network ----------------
+
+    private static void check(final Activity activity, final Callback callback) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                UpdateInfo info = null;
+                String error = null;
+                try {
+                    info = fetchLatest(activity);
+                } catch (Exception e) {
+                    error = e.toString();
+                }
+                final UpdateInfo result = info;
+                final String failure = error;
+                MAIN.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        callback.onComplete(result, failure);
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private static UpdateInfo fetchLatest(Context context) throws Exception {
+        HttpURLConnection connection = (HttpURLConnection) new URL(API_URL).openConnection();
+        connection.setRequestMethod("GET");
+        connection.setConnectTimeout(15000);
+        connection.setReadTimeout(15000);
+        connection.setRequestProperty("User-Agent", "CINERA-App");
+        connection.setRequestProperty("Accept", "application/vnd.github+json");
+        connection.setInstanceFollowRedirects(true);
+
+        int code = connection.getResponseCode();
+        if (code != HttpURLConnection.HTTP_OK) {
+            throw new IOException("GitHub HTTP " + code);
+        }
+
+        StringBuilder body = new StringBuilder();
+        InputStream in = connection.getInputStream();
+        byte[] buffer = new byte[8192];
+        int read;
+        while ((read = in.read(buffer)) != -1) {
+            body.append(new String(buffer, 0, read, "UTF-8"));
+        }
+        in.close();
+        connection.disconnect();
+
+        JSONObject release = new JSONObject(body.toString());
+        UpdateInfo info = new UpdateInfo();
+        info.tag = release.optString("tag_name", "");
+        info.name = release.optString("name", info.tag);
+        info.versionCode = tagToVersionCode(info.tag);
+
+        JSONArray assets = release.optJSONArray("assets");
+        if (assets != null) {
+            for (int i = 0; i < assets.length(); i++) {
+                JSONObject asset = assets.optJSONObject(i);
+                if (asset == null) {
+                    continue;
+                }
+                String assetName = asset.optString("name", "");
+                if (assetName.toLowerCase(Locale.US).endsWith(".apk")) {
+                    info.hasApk = true;
+                    info.apkUrl = asset.optString("browser_download_url", "");
+                    break;
+                }
+            }
+        }
+
+        info.newer = info.versionCode > currentVersionCode(context);
+        return info;
+    }
+
+    /** v1.0.4 -> 1000004, matching the versionCode the release workflow stamps. */
+    static int tagToVersionCode(String tag) {
+        if (tag == null) {
+            return 0;
+        }
+        String value = tag.trim();
+        if (value.startsWith("v") || value.startsWith("V")) {
+            value = value.substring(1);
+        }
+        String[] parts = value.split("\\.");
+        int major = parsePart(parts, 0);
+        int minor = parsePart(parts, 1);
+        int patch = parsePart(parts, 2);
+        return major * 1000000 + minor * 1000 + patch;
+    }
+
+    private static int parsePart(String[] parts, int index) {
+        if (index >= parts.length) {
+            return 0;
+        }
         try {
-            return activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionCode;
+            return Integer.parseInt(parts[index].replaceAll("[^0-9]", ""));
         } catch (Exception e) {
             return 0;
         }
     }
 
-    public void checkForUpdates() {
-        new CheckUpdatesTask().execute();
-    }
-
-    @SuppressLint("StaticFieldLeak")
-    private class CheckUpdatesTask extends AsyncTask<Void, Void, JSONObject> {
-
-        @Override
-        protected JSONObject doInBackground(Void... voids) {
-            try {
-                URL url = new URL("https://api.github.com/repos/" + GITHUB_REPO + "/releases/latest");
-                HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-                connection.setRequestMethod("GET");
-                connection.setRequestProperty("User-Agent", "CineraApp/1.0");
-                connection.setRequestProperty("Accept", "application/vnd.github.v3+json");
-                connection.connect();
-
-                int responseCode = connection.getResponseCode();
-                if (responseCode == HttpURLConnection.HTTP_OK) {
-                    StringBuilder result = new StringBuilder();
-                    java.io.BufferedReader reader = new java.io.BufferedReader(
-                            new java.io.InputStreamReader(connection.getInputStream()));
-                    String line;
-                    while ((line = reader.readLine()) != null) {
-                        result.append(line);
-                    }
-                    reader.close();
-                    return new JSONObject(result.toString());
-                }
-            } catch (Exception e) {
-                Log.e("UpdateManager", "Error checking updates", e);
-            }
-            return null;
-        }
-
-        @Override
-        protected void onPostExecute(JSONObject result) {
-            if (result != null) {
-                try {
-                    handleRelease(result);
-                } catch (Exception e) {
-                    Log.e("UpdateManager", "Error handling release", e);
-                }
-            }
-        }
-    }
-
-    private void handleRelease(JSONObject release) {
+    private static int currentVersionCode(Context context) {
         try {
-            // Get version from the release
-            String releaseVersion = release.getString("name");
-            String releaseTagName = release.getString("tag_name");
-            
-            // Extract version from tag (e.g., "v1.0.2" -> 1, 0, 2)
-            // Compare with current version
-            if (releaseTagName != null && !releaseTagName.isEmpty()) {
-                // Remove 'v' prefix if present
-                String tag = releaseTagName.startsWith("v") ? releaseTagName.substring(1) : releaseTagName;
-                
-                // Parse version components
-                String[] tagParts = tag.split("\\.");
-                String[] currentParts = currentVersionName.split("\\.");
-                
-                int tagMajor = tagParts.length > 0 ? Integer.parseInt(tagParts[0]) : 0;
-                int tagMinor = tagParts.length > 1 ? Integer.parseInt(tagParts[1]) : 0;
-                int tagPatch = tagParts.length > 2 ? Integer.parseInt(tagParts[2]) : 0;
-                
-                int curMajor = currentParts.length > 0 ? Integer.parseInt(currentParts[0]) : 0;
-                int curMinor = currentParts.length > 1 ? Integer.parseInt(currentParts[1]) : 0;
-                int curPatch = currentParts.length > 2 ? Integer.parseInt(currentParts[2]) : 0;
-                
-                // Compare: tag is newer if any component is greater
-                boolean isNewer = (tagMajor > curMajor) || 
-                    (tagMajor == curMajor && tagMinor > curMinor) ||
-                    (tagMajor == curMajor && tagMinor == curMinor && tagPatch > curPatch);
-                
-                if (isNewer) {
-                    updateAvailable = true;
-                    updateReleaseName = release.getString("title");
-                    
-                    // Look for APK asset in the release
-                    updateHasApkAsset = false;
-                    updateApkUrl = "";
-                    
-                    java.util.List<Object> assets = release.getJSONArray("assets").toList();
-                    for (Object assetObj : assets) {
-                        if (assetObj instanceof JSONObject) {
-                            JSONObject asset = (JSONObject) assetObj;
-                            String assetName = asset.getString("name");
-                            String assetUrl = asset.getString("browser_download_url");
-                            
-                            // Check if this asset is an APK
-                            if (assetName.endsWith(".apk")) {
-                                updateHasApkAsset = true;
-                                updateApkUrl = assetUrl;
-                                break; // Take the first APK asset found
-                            }
+            return context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            return 0;
+        }
+    }
+
+    // ---------------- dialogs ----------------
+
+    private static void showUpdateDialog(final Activity activity, final UpdateInfo info) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity)
+                .setTitle("Update available")
+                .setCancelable(false);
+
+        if (info.hasApk) {
+            builder.setMessage("CINÉRA " + displayVersion(info)
+                    + " is available. Download and install it now to keep using the latest version.");
+            builder.setPositiveButton("Update now", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    startDownload(activity, info);
+                }
+            });
+        } else {
+            builder.setMessage("A newer version of CINÉRA is available, but this release does not "
+                    + "include a direct APK download. Direct update is not available for this release; "
+                    + "CINÉRA will keep working on the current version.");
+            builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    dialog.dismiss();
+                }
+            });
+        }
+
+        AlertDialog dialog = builder.create();
+        dialog.setCanceledOnTouchOutside(false);
+        dialog.show();
+    }
+
+    private static String displayVersion(UpdateInfo info) {
+        if (info.tag != null && info.tag.length() > 0) {
+            return info.tag.startsWith("v") ? info.tag : "v" + info.tag;
+        }
+        return "";
+    }
+
+    private static void startDownload(final Activity activity, final UpdateInfo info) {
+        final AlertDialog progress = new AlertDialog.Builder(activity)
+                .setTitle("Downloading update")
+                .setMessage("Starting download…")
+                .setCancelable(false)
+                .create();
+        progress.setCanceledOnTouchOutside(false);
+        progress.show();
+
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                File apk = null;
+                String error = null;
+                try {
+                    apk = download(activity, info.apkUrl, progress);
+                } catch (Exception e) {
+                    error = e.toString();
+                }
+                final File file = apk;
+                final String failure = error;
+                MAIN.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        dismissQuietly(progress);
+                        if (file == null) {
+                            Toast.makeText(activity, "Update download failed: " + failure, Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                        if (!install(activity, file)) {
+                            Toast.makeText(activity, "Could not start the installer", Toast.LENGTH_LONG).show();
                         }
                     }
-                    
-                    // Show update notification to user
-                    showUpdateNotification();
-                }
+                });
             }
-        } catch (Exception e) {
-            Log.e("UpdateManager", "Error handling release", e);
+        }).start();
+    }
+
+    private static File download(Context context, String url, final AlertDialog progress) throws Exception {
+        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+        connection.setConnectTimeout(20000);
+        connection.setReadTimeout(30000);
+        connection.setRequestProperty("User-Agent", "CINERA-App");
+        connection.setInstanceFollowRedirects(true);
+
+        int code = connection.getResponseCode();
+        if (code != HttpURLConnection.HTTP_OK) {
+            throw new IOException("HTTP " + code);
         }
-    }
 
-    private void showUpdateNotification() {
-        // This will be handled by the UI - the SettingsActivity will check updateAvailable
-        // and show the appropriate UI
-        Log.i("UpdateManager", "Update available: " + updateAvailable + 
-            ", has APK asset: " + updateHasApkAsset);
-    }
-
-    public boolean isUpdateAvailable() {
-        return updateAvailable;
-    }
-
-    public String getUpdateReleaseName() {
-        return updateReleaseName;
-    }
-
-    public boolean hasApkAsset() {
-        return updateHasApkAsset;
-    }
-
-    public String getApkDownloadUrl() {
-        return updateApkUrl;
-    }
-
-    /**
-     * Downloads the APK from the given URL and saves it to the app's cache directory.
-     * Returns the File object of the downloaded APK, or null on failure.
-     */
-    public File downloadAndSaveApk() {
-        if (updateApkUrl.isEmpty()) {
-            Log.e("UpdateManager", "No APK download URL available");
-            return null;
+        final long total = connection.getContentLength();
+        File target = new File(context.getCacheDir(), "cinera-update.apk");
+        if (target.exists() && !target.delete()) {
+            throw new IOException("Cannot replace cached update");
         }
-        
+
+        InputStream in = connection.getInputStream();
+        FileOutputStream out = new FileOutputStream(target);
+        byte[] buffer = new byte[65536];
+        long written = 0;
+        int read;
+        while ((read = in.read(buffer)) != -1) {
+            out.write(buffer, 0, read);
+            written += read;
+            if (total > 0) {
+                final int percent = (int) (written * 100 / total);
+                MAIN.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        progress.setMessage("Downloading update… " + percent + "%");
+                    }
+                });
+            }
+        }
+        out.flush();
+        out.close();
+        in.close();
+        connection.disconnect();
+
+        if (written < 1024) {
+            target.delete();
+            throw new IOException("Downloaded file is incomplete");
+        }
+        return target;
+    }
+
+    // ---------------- install ----------------
+
+    private static boolean install(Activity activity, File apk) {
         try {
-            URL url = new URL(updateApkUrl);
-            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-            connection.setRequestProperty("User-Agent", "CineraApp/1.0");
-            connection.connect();
-            
-            int responseCode = connection.getResponseCode();
-            if (responseCode != HttpURLConnection.HTTP_OK) {
-                Log.e("UpdateManager", "Failed to download APK: response code " + responseCode);
-                return null;
-            }
-            
-            // Get filename from URL or use default
-            String fileName = updateApkUrl.substring(updateApkUrl.lastIndexOf('/') + 1);
-            if (fileName.isEmpty()) {
-                fileName = "cinera_update.apk";
-            }
-            
-            // Save to app cache directory
-            File apkFile = new File(context.getCacheDir(), fileName);
-            try (BufferedInputStream input = new BufferedInputStream(connection.getInputStream());
-                 FileOutputStream output = new FileOutputStream(apkFile)) {
-                
-                byte[] dataBuffer = new byte[8192];
-                int bytesRead;
-                while ((bytesRead = input.read(dataBuffer, 0, dataBuffer.length)) != -1) {
-                    output.write(dataBuffer, 0, bytesRead);
-                }
-            }
-            
-            return apkFile;
-        } catch (Exception e) {
-            Log.e("UpdateManager", "Error downloading APK", e);
-            // Clean up partially downloaded file
-            if (apkFile != null && apkFile.exists()) {
-                apkFile.delete();
-            }
-            return null;
-        }
-    }
+            PackageManager pm = activity.getPackageManager();
+            PackageInstaller installer = pm.getPackageInstaller();
+            PackageInstaller.SessionParams params =
+                    new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+            params.setAppPackageName(activity.getPackageName());
 
-    /**
-     * Installs the APK from the given file path.
-     * Returns true if installation was attempted.
-     */
-    public boolean installApk(File apkFile) {
-        if (apkFile == null || !apkFile.exists()) {
-            Log.e("UpdateManager", "APK file does not exist");
-            return false;
-        }
-        
-        try {
-            // Install the APK using Android's intent
-            Intent installIntent = new Intent(Intent.ACTION_VIEW);
-            installIntent.setDataAndType(Uri.fromFile(apkFile), "application/vnd.android.package-archive");
-            installIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            
-            activity.startActivity(installIntent);
+            int sessionId = installer.createSession(params);
+            PackageInstaller.Session session = installer.openSession(sessionId);
+
+            FileInputStream in = new FileInputStream(apk);
+            OutputStream out = session.openWrite("cinera-update.apk", 0, apk.length());
+            byte[] buffer = new byte[65536];
+            int read;
+            while ((read = in.read(buffer)) != -1) {
+                out.write(buffer, 0, read);
+            }
+            in.close();
+            out.flush();
+            out.close();
+            session.fsync(out);
+            session.close();
+
+            Intent result = new Intent(INSTALL_ACTION);
+            result.setPackage(activity.getPackageName());
+            android.app.PendingIntent pending = android.app.PendingIntent.getBroadcast(
+                    activity, sessionId, result,
+                    android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_MUTABLE);
+            session.commit(pending.getIntentSender());
             return true;
         } catch (Exception e) {
-            Log.e("UpdateManager", "Error installing APK", e);
             return false;
+        }
+    }
+
+    /** Receives the installer result and opens the system install prompt. */
+    public static class InstallReceiver extends BroadcastReceiver {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, -1);
+            if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
+                if (confirm != null) {
+                    confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    context.startActivity(confirm);
+                }
+            }
+        }
+    }
+
+    private static void dismissQuietly(AlertDialog dialog) {
+        try {
+            if (dialog != null && dialog.isShowing()) {
+                dialog.dismiss();
+            }
+        } catch (Exception ignored) {
         }
     }
 }

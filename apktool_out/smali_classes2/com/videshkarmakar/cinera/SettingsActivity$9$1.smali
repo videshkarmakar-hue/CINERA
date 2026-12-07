@@ -20,7 +20,7 @@
 # instance fields
 .field final synthetic this$1:Lcom/videshkarmakar/cinera/SettingsActivity$9;
 
-.field final synthetic val$size:J
+.field final synthetic val$freed:J
 
 
 # direct methods
@@ -43,8 +43,8 @@
         }
     .end annotation
 
-    .line 248
-    iput-wide p2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$9$1;->val$size:J
+    .line 388
+    iput-wide p2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$9$1;->val$freed:J
 
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$9$1;->this$1:Lcom/videshkarmakar/cinera/SettingsActivity$9;
 
@@ -58,42 +58,27 @@
 .method public run()V
     .registers 5
 
-    .line 251
+    .line 391
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$9$1;->this$1:Lcom/videshkarmakar/cinera/SettingsActivity$9;
 
     iget-object v0, v0, Lcom/videshkarmakar/cinera/SettingsActivity$9;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
-
-    # getter for: Lcom/videshkarmakar/cinera/SettingsActivity;->cacheSubtitle:Landroid/widget/TextView;
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$600(Lcom/videshkarmakar/cinera/SettingsActivity;)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_2c
-
-    .line 252
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$9$1;->this$1:Lcom/videshkarmakar/cinera/SettingsActivity$9;
-
-    iget-object v0, v0, Lcom/videshkarmakar/cinera/SettingsActivity$9;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
-
-    # getter for: Lcom/videshkarmakar/cinera/SettingsActivity;->cacheSubtitle:Landroid/widget/TextView;
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$600(Lcom/videshkarmakar/cinera/SettingsActivity;)Landroid/widget/TextView;
-
-    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v2, "Cache cleared \u00b7 "
 
-    iget-wide v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$9$1;->val$size:J
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-wide v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$9$1;->val$freed:J
 
     # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->formatSize(J)Ljava/lang/String;
-    invoke-static {v2, v3}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$700(J)Ljava/lang/String;
+    invoke-static {v2, v3}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$500(J)Ljava/lang/String;
 
     move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, " used"
+    const-string v2, " freed"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -101,8 +86,35 @@
 
     move-result-object v1
 
+    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->toast(Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$700(Lcom/videshkarmakar/cinera/SettingsActivity;Ljava/lang/String;)V
+
+    .line 392
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$9$1;->this$1:Lcom/videshkarmakar/cinera/SettingsActivity$9;
+
+    iget-object v0, v0, Lcom/videshkarmakar/cinera/SettingsActivity$9;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
+
+    # getter for: Lcom/videshkarmakar/cinera/SettingsActivity;->cacheSubtitle:Landroid/widget/TextView;
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$400(Lcom/videshkarmakar/cinera/SettingsActivity;)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_37
+
+    .line 393
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$9$1;->this$1:Lcom/videshkarmakar/cinera/SettingsActivity$9;
+
+    iget-object v0, v0, Lcom/videshkarmakar/cinera/SettingsActivity$9;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
+
+    # getter for: Lcom/videshkarmakar/cinera/SettingsActivity;->cacheSubtitle:Landroid/widget/TextView;
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$400(Lcom/videshkarmakar/cinera/SettingsActivity;)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    const-string v1, "0 B used"
+
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    :cond_2c
+    :cond_37
     return-void
 .end method

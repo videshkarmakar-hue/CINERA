@@ -3,12 +3,12 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/videshkarmakar/cinera/SettingsActivity;->addRow(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+    value = Lcom/videshkarmakar/cinera/SettingsActivity;->updateCacheLabel()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,32 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-.field final synthetic val$action:Ljava/lang/Runnable;
-
 
 # direct methods
-.method constructor <init>(Lcom/videshkarmakar/cinera/SettingsActivity;Ljava/lang/Runnable;)V
-    .registers 3
+.method constructor <init>(Lcom/videshkarmakar/cinera/SettingsActivity;)V
+    .registers 2
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
-            0x8010,
-            0x1010
+            0x8010
         }
         names = {
-            null,
             null
         }
     .end annotation
 
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
-
-    .line 154
-    iput-object p2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$action:Ljava/lang/Runnable;
-
+    .line 359
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -55,13 +43,29 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 2
+.method public run()V
+    .registers 5
 
-    .line 157
-    iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$action:Ljava/lang/Runnable;
+    .line 362
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    invoke-virtual {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->getCacheDir()Ljava/io/File;
+
+    move-result-object v0
+
+    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->directorySize(Ljava/io/File;)J
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$300(Ljava/io/File;)J
+
+    move-result-wide v0
+
+    .line 363
+    iget-object v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
+
+    new-instance v3, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;
+
+    invoke-direct {v3, p0, v0, v1}, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;-><init>(Lcom/videshkarmakar/cinera/SettingsActivity$8;J)V
+
+    invoke-virtual {v2, v3}, Lcom/videshkarmakar/cinera/SettingsActivity;->runOnUiThread(Ljava/lang/Runnable;)V
 
     return-void
 .end method

@@ -27,10 +27,6 @@ public class SettingsActivity extends Activity {
     private LinearLayout root;
     private TextView cacheSubtitle;
     private TextView appInfoSubtitle;
-    private TextView appInfoSectionTitle;
-
-    // Update manager for checking and installing updates
-    private UpdateManager updateManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,12 +73,10 @@ public class SettingsActivity extends Activity {
             }
         });
 
-        // Initialize update manager and add App Update row
-        updateManager = new UpdateManager(this);
-        addRow("App Update", "Check for and install available updates", new Runnable() {
+        addRow("App Update", "Check for and install the latest CINÉRA release", new Runnable() {
             @Override
             public void run() {
-                checkForAndInstallUpdate();
+                UpdateManager.checkFromSettings(SettingsActivity.this);
             }
         });
 
@@ -93,27 +87,55 @@ public class SettingsActivity extends Activity {
             }
         });
 
-        // NEW: App Info section
-        appInfoSectionTitle = addRow("App Info", "About CINÉRA", new Runnable() {
+        appInfoSubtitle = addRow("App info", "Version " + versionName(), new Runnable() {
             @Override
             public void run() {
-                // Open about dialog / show about content
-                // The about content is shown in the settings itself now
+                openAppInfo();
             }
         });
-        // Set subtitle to show version
-        if (appInfoSubtitle != null) {
-            appInfoSubtitle.setText("Version " + versionName());
-        }
+
+        section("About");
+
+        addRow("About CINÉRA", "Version and social links", new Runnable() {
+            @Override
+            public void run() {
+                startActivity(new Intent(SettingsActivity.this, AboutActivity.class));
+            }
+        });
+
+        section("App Info");
+
+        body("CINÉRA — Your Ultimate Entertainment Destination.", TEXT, 13, true);
+        body("Welcome to CINÉRA, an all-in-one entertainment platform designed to bring the world of movies, "
+                + "television series, live television, and sports together in one seamless streaming experience.", SUB, 13, false);
+        body("Discover an entertainment experience where cinematic stories, thrilling series, live television "
+                + "channels, and exciting sports content come together. CINÉRA is designed with simplicity, "
+                + "accessibility, and an immersive viewing experience in mind, making entertainment more convenient than ever.", SUB, 13, false);
+
+        label("What CINÉRA Offers");
+        bullet("Movies: Explore an extensive entertainment collection across different genres and categories.");
+        bullet("Web Series & TV Shows: Discover engaging stories, popular series, and episodic entertainment.");
+        bullet("Live TV: Enjoy live television streaming and stay connected with your favorite channels.");
+        bullet("Live Sports: Experience the excitement of sports entertainment and live sporting coverage.");
+        bullet("Free Streaming: Access available entertainment content without a subscription fee.");
+        bullet("User-Friendly Experience: Enjoy a clean, modern, and easy-to-navigate interface.");
+
+        label("Our Vision");
+        body("At CINÉRA, our vision is to make digital entertainment more accessible, enjoyable, and convenient. "
+                + "We aim to bring multiple entertainment experiences into one destination, allowing users to "
+                + "discover and enjoy content whenever they want.", SUB, 13, false);
+        body("One App. Endless Entertainment.", TEXT, 14, true);
+        body("Whether you're in the mood for a blockbuster movie, an exciting series, your favorite television "
+                + "channel, or thrilling sports entertainment, CINÉRA brings your entertainment experience together.", SUB, 13, false);
+        body("CINÉRA — Experience Entertainment Beyond Limits.", TEXT, 14, true);
+        body("Stream. Discover. Experience.", SUB, 13, false);
 
         section("Developer Credits");
 
-        // Developer profile image
         ImageView developerImage = new ImageView(this);
         developerImage.setImageResource(android.R.color.darker_gray);
         developerImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
         developerImage.setPadding(dp(16), dp(16), dp(16), dp(8));
-        // Set image URL as tag for potential loading
         developerImage.setTag("https://cdn.phototourl.com/member/2026-11-17-5a49e987-e682-44a4-be07-82fb958b4929.png");
         LinearLayout imageRow = new LinearLayout(this);
         imageRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -125,7 +147,6 @@ public class SettingsActivity extends Activity {
         imageCol.setLayoutParams(imageLp);
         imageCol.addView(developerImage);
         imageRow.addView(imageCol);
-        // Subtitle for the image
         TextView imageSubtitle = new TextView(this);
         imageSubtitle.setText("Videsh Karmakar");
         imageSubtitle.setTextColor(SUB);
@@ -134,192 +155,52 @@ public class SettingsActivity extends Activity {
         imageRow.addView(imageSubtitle);
         root.addView(imageRow);
 
-        // Divider after image
-        View divider1 = new View(this);
-        divider1.setBackgroundColor(DIVIDER);
-        root.addView(divider1, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, Math.max(1, dp(1) / 2)));
+        divider();
 
-        // Developer name header
+        label("Designed, Developed & Maintained By");
         TextView devName = new TextView(this);
-        devName.setText("Designed, Developed & Maintained By");
-        devName.setTextColor(BRAND);
-        devName.setTextSize(14);
+        devName.setText("Videsh Karmakar");
+        devName.setTextColor(TEXT);
+        devName.setTextSize(18);
         devName.setTypeface(Typeface.DEFAULT_BOLD);
-        devName.setPadding(dp(2), dp(12), 0, dp(6));
         root.addView(devName);
 
-        // Developer name value
-        TextView devNameValue = new TextView(this);
-        devNameValue.setText("Videsh Karmakar");
-        devNameValue.setTextColor(TEXT);
-        devNameValue.setTextSize(18);
-        devNameValue.setTypeface(Typeface.DEFAULT_BOLD);
-        root.addView(devNameValue);
+        divider();
 
-        // Divider
-        View divider2 = new View(this);
-        divider2.setBackgroundColor(DIVIDER);
-        root.addView(divider2, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, Math.max(1, dp(1) / 2)));
+        body("This application is proudly conceptualized, designed, developed, and maintained by "
+                + "Videsh Karmakar, an independent developer driven by a passion for technology, innovation, "
+                + "creative thinking, and building meaningful digital experiences.", SUB, 13, false);
 
-        // Description text
-        String description = "This application is proudly conceptualized, designed, developed, and maintained by Videsh Karmakar, an independent developer driven by a passion for technology, innovation, creative thinking, and building meaningful digital experiences.";
-        TextView descView = new TextView(this);
-        descView.setText(description);
-        descView.setTextColor(SUB);
-        descView.setTextSize(13);
-        descView.setLineSpacing(0, 1.4f);
-        descView.setPadding(dp(2), dp(6), dp(2), dp(6));
-        root.addView(descView);
+        label("About the Developer");
+        body("Videsh Karmakar believes that great applications are not defined by functionality alone, but by "
+                + "the overall experience they deliver. A well-designed application should be visually appealing, "
+                + "technically efficient, easy to navigate, and accessible to everyone.", SUB, 13, false);
 
-        // About the Developer section header
-        TextView aboutHeader = new TextView(this);
-        aboutHeader.setText("About the Developer");
-        aboutHeader.setTextColor(BRAND);
-        aboutHeader.setTextSize(12);
-        aboutHeader.setTypeface(Typeface.DEFAULT_BOLD);
-        aboutHeader.setLetterSpacing(0.08f);
-        aboutHeader.setPadding(dp(2), dp(18), 0, dp(6));
-        root.addView(aboutHeader);
+        label("Development & Creative Vision");
+        body("This project represents a journey of independent development, continuous learning, "
+                + "experimentation, and creative problem-solving.", SUB, 13, false);
+        body("Particular attention is given to:", SUB, 12, false);
+        bullet("Concept & Innovation: Transforming creative ideas into meaningful digital experiences.");
+        bullet("UI/UX Design: Creating clean, modern, intuitive, and visually engaging interfaces.");
+        bullet("Software Engineering: Building reliable, efficient, and well-structured application functionality.");
+        bullet("Performance Optimization: Striving for smooth performance, responsiveness, and resource efficiency.");
+        bullet("User Experience: Prioritizing simplicity, accessibility, usability, and convenience.");
+        bullet("Continuous Improvement: Introducing refinements, improvements, bug fixes, and new features through ongoing development.");
 
-        // About the Developer description
-        String aboutDeveloper = "Videsh Karmakar believes that great applications are not defined by functionality alone, but by the overall experience they deliver. A well-designed application should be visually appealing, technically efficient, easy to navigate, and accessible to everyone.";
-        TextView aboutDevView = new TextView(this);
-        aboutDevView.setText(aboutDeveloper);
-        aboutDevView.setTextColor(SUB);
-        aboutDevView.setTextSize(13);
-        aboutDevView.setLineSpacing(0, 1.4f);
-        aboutDevView.setPadding(dp(2), dp(4), dp(2), dp(4));
-        root.addView(aboutDevView);
+        divider();
 
-        // Development & Creative Vision header
-        TextView devVisionHeader = new TextView(this);
-        devVisionHeader.setText("Development & Creative Vision");
-        devVisionHeader.setTextColor(BRAND);
-        devVisionHeader.setTextSize(12);
-        devVisionHeader.setTypeface(Typeface.DEFAULT_BOLD);
-        devVisionHeader.setLetterSpacing(0.08f);
-        devVisionHeader.setPadding(dp(2), dp(18), 0, dp(6));
-        root.addView(devVisionHeader);
+        label("A Personal Message from the Developer");
+        body("Every great application starts with a simple idea. Turning that idea into reality requires dedication, "
+                + "patience, creativity, countless hours of development, and a willingness to keep learning.\n"
+                + "This application is a reflection of that journey. It represents not just lines of code, but a vision "
+                + "built through passion, experimentation, determination, and the desire to create something valuable.", SUB, 13, false);
 
-        // Development & Creative Vision description
-        String devVision = "This project represents a journey of independent development, continuous learning, experimentation, and creative problem-solving.";
-        TextView devVisionView = new TextView(this);
-        devVisionView.setText(devVision);
-        devVisionView.setTextColor(SUB);
-        devVisionView.setTextSize(13);
-        devVisionView.setLineSpacing(0, 1.4f);
-        devVisionView.setPadding(dp(2), dp(4), dp(2), dp(4));
-        root.addView(devVisionView);
+        label("Official Developer Information");
+        body("Developer Name: Videsh Karmakar\n"
+                + "Professional Role: Independent Software Developer\n"
+                + "Creative Role: UI/UX Designer & Product Creator\n"
+                + "Responsibilities: Concept, Planning, Design, Development, Testing, Optimization & Maintenance", SUB, 12, false);
 
-        // Particular attention is given to:
-        TextView attentionLabel = new TextView(this);
-        attentionLabel.setText("Particular attention is given to:");
-        attentionLabel.setTextColor(SUB);
-        attentionLabel.setTextSize(12);
-        attentionLabel.setPadding(dp(8), dp(4), 0, dp(4));
-        root.addView(attentionLabel);
-
-        // Concept & Innovation
-        TextView conceptItem = new TextView(this);
-        conceptItem.setText("• Concept & Innovation: Transforming creative ideas into meaningful digital experiences.");
-        conceptItem.setTextColor(TEXT);
-        conceptItem.setTextSize(12);
-        conceptItem.setLineSpacing(0, 1.3f);
-        root.addView(conceptItem);
-
-        // UI/UX Design
-        TextView uxItem = new TextView(this);
-        uxItem.setText("• UI/UX Design: Creating clean, modern, intuitive, and visually engaging interfaces.");
-        uxItem.setTextColor(TEXT);
-        uxItem.setTextSize(12);
-        uxItem.setLineSpacing(0, 1.3f);
-        root.addView(uxItem);
-
-        // Software Engineering
-        TextView engItem = new TextView(this);
-        engItem.setText("• Software Engineering: Building reliable, efficient, and well-structured application functionality.");
-        engItem.setTextColor(TEXT);
-        engItem.setTextSize(12);
-        engItem.setLineSpacing(0, 1.3f);
-        root.addView(engItem);
-
-        // Performance Optimization
-        TextView perfItem = new TextView(this);
-        perfItem.setText("• Performance Optimization: Striving for smooth performance, responsiveness, and resource efficiency.");
-        perfItem.setTextColor(TEXT);
-        perfItem.setTextSize(12);
-        perfItem.setLineSpacing(0, 1.3f);
-        root.addView(perfItem);
-
-        // User Experience
-        TextView uxItem2 = new TextView(this);
-        uxItem2.setText("• User Experience: Prioritizing simplicity, accessibility, usability, and convenience.");
-        uxItem2.setTextColor(TEXT);
-        uxItem2.setTextSize(12);
-        uxItem2.setLineSpacing(0, 1.3f);
-        root.addView(uxItem2);
-
-        // Continuous Improvement
-        TextView improveItem = new TextView(this);
-        improveItem.setText("• Continuous Improvement: Introducing refinements, improvements, bug fixes, and new features through ongoing development.");
-        improveItem.setTextColor(TEXT);
-        improveItem.setTextSize(12);
-        improveItem.setLineSpacing(0, 1.3f);
-        root.addView(improveItem);
-
-        // Divider
-        View divider3 = new View(this);
-        divider3.setBackgroundColor(DIVIDER);
-        root.addView(divider3, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, Math.max(1, dp(1) / 2)));
-
-        // A Personal Message from the Developer header
-        TextView personalHeader = new TextView(this);
-        personalHeader.setText("A Personal Message from the Developer");
-        personalHeader.setTextColor(BRAND);
-        personalHeader.setTextSize(12);
-        personalHeader.setTypeface(Typeface.DEFAULT_BOLD);
-        personalHeader.setLetterSpacing(0.08f);
-        personalHeader.setPadding(dp(2), dp(18), 0, dp(6));
-        root.addView(personalHeader);
-
-        // Personal message
-        String personalMessage = "Every great application starts with a simple idea. Turning that idea into reality requires dedication, patience, creativity, countless hours of development, and a willingness to keep learning. \n" +
-                "This application is a reflection of that journey. It represents not just lines of code, but a vision built through passion, experimentation, determination, and the desire to create something valuable.";
-        TextView personalMsgView = new TextView(this);
-        personalMsgView.setText(personalMessage);
-        personalMsgView.setTextColor(SUB);
-        personalMsgView.setTextSize(13);
-        personalMsgView.setLineSpacing(0, 1.4f);
-        personalMsgView.setPadding(dp(2), dp(4), dp(2), dp(4));
-        root.addView(personalMsgView);
-
-        // Official Developer Information header
-        TextView officialHeader = new TextView(this);
-        officialHeader.setText("Official Developer Information");
-        officialHeader.setTextColor(BRAND);
-        officialHeader.setTextSize(12);
-        officialHeader.setTypeface(Typeface.DEFAULT_BOLD);
-        officialHeader.setLetterSpacing(0.08f);
-        officialHeader.setPadding(dp(2), dp(18), 0, dp(6));
-        root.addView(officialHeader);
-
-        // Official developer info
-        String officialInfo = "Developer Name: Videsh Karmakar\n" +
-                "Professional Role: Independent Software Developer\n" +
-                "Creative Role: UI/UX Designer & Product Creator\n" +
-                "Responsibilities: Concept, Planning, Design, Development, Testing, Optimization & Maintenance";
-        TextView officialInfoView = new TextView(this);
-        officialInfoView.setText(officialInfo);
-        officialInfoView.setTextColor(SUB);
-        officialInfoView.setTextSize(12);
-        officialInfoView.setLineSpacing(0, 1.4f);
-        officialInfoView.setPadding(dp(2), dp(4), dp(2), dp(4));
-        root.addView(officialInfoView);
-
-        // Copyright
         TextView copyright = new TextView(this);
         copyright.setText("© 2026 Videsh Karmakar. All Rights Reserved.");
         copyright.setTextColor(SUB);
@@ -338,10 +219,6 @@ public class SettingsActivity extends Activity {
         if (appInfoSubtitle != null) {
             appInfoSubtitle.setText("Version " + versionName());
         }
-        // Re-check for updates when activity resumes
-        if (updateManager != null) {
-            updateManager.checkForUpdates();
-        }
     }
 
     // ---------- UI helpers ----------
@@ -359,6 +236,47 @@ public class SettingsActivity extends Activity {
         header.setLetterSpacing(0.08f);
         header.setPadding(dp(2), dp(18), 0, dp(6));
         root.addView(header);
+    }
+
+    private void label(String text) {
+        TextView header = new TextView(this);
+        header.setText(text);
+        header.setTextColor(BRAND);
+        header.setTextSize(12);
+        header.setTypeface(Typeface.DEFAULT_BOLD);
+        header.setLetterSpacing(0.08f);
+        header.setPadding(dp(2), dp(16), 0, dp(6));
+        root.addView(header);
+    }
+
+    private void body(String text, int color, int size, boolean bold) {
+        TextView view = new TextView(this);
+        view.setText(text);
+        view.setTextColor(color);
+        view.setTextSize(size);
+        view.setLineSpacing(0, 1.4f);
+        view.setPadding(dp(2), dp(4), dp(2), dp(4));
+        if (bold) {
+            view.setTypeface(Typeface.DEFAULT_BOLD);
+        }
+        root.addView(view);
+    }
+
+    private void bullet(String text) {
+        TextView view = new TextView(this);
+        view.setText("• " + text);
+        view.setTextColor(TEXT);
+        view.setTextSize(12);
+        view.setLineSpacing(0, 1.3f);
+        view.setPadding(dp(8), dp(3), dp(2), dp(3));
+        root.addView(view);
+    }
+
+    private void divider() {
+        View line = new View(this);
+        line.setBackgroundColor(DIVIDER);
+        root.addView(line, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, Math.max(1, dp(1) / 2)));
     }
 
     private TextView addRow(String title, String subtitle, final Runnable action) {
@@ -407,34 +325,21 @@ public class SettingsActivity extends Activity {
         row.addView(chevron);
 
         root.addView(row);
-
-        View divider = new View(this);
-        divider.setBackgroundColor(DIVIDER);
-        root.addView(divider, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, Math.max(1, dp(1) / 2)));
-
+        divider();
         return subtitleView;
     }
 
     // ---------- actions ----------
 
-    private void openUrl(String url) {
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-        } catch (Exception e) {
-            toast("No app can open this link");
-        }
-    }
-
     private void openNotificationSettings() {
         try {
-            Intent intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
-            intent.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+            Intent intent = new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+            intent.putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName());
             startActivity(intent);
         } catch (Exception e) {
             try {
-                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                        Uri.parse("package:" + getPackageName()));
+                startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getPackageName())));
             } catch (Exception ignored) {
                 toast("Settings are not available on this device");
             }
@@ -443,22 +348,10 @@ public class SettingsActivity extends Activity {
 
     private void openAppInfo() {
         try {
-            startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                    Uri.parse("package:" + getPackageName()));
+            startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:" + getPackageName())));
         } catch (Exception e) {
             toast("Settings are not available on this device");
-        }
-    }
-
-    private void share() {
-        try {
-            Intent intent = new Intent(Intent.ACTION_SEND);
-            intent.setType("text/plain");
-            intent.putExtra(Intent.EXTRA_TEXT,
-                    "Watching on CINÉRA");
-            startActivity(Intent.createChooser(intent, "Share CINÉRA"));
-        } catch (Exception e) {
-            toast("No app can share this link");
         }
     }
 
@@ -503,94 +396,6 @@ public class SettingsActivity extends Activity {
                 });
             }
         }).start();
-    }
-
-    // ---------- update handling ----------
-
-    /** 
-     * Checks for available updates and initiates the update flow.
-     * This is the "App Update" button action.
-     * - If an APK asset is available in the latest release, downloads and installs it directly.
-     * - If no APK asset is available, shows an in-app message that direct download isn't available.
-     * - The update is non-skippable/forced as per requirements.
-     */
-    private void checkForAndInstallUpdate() {
-        // Ensure we have current version info
-        updateManager.checkForUpdates();
-        
-        // We need to wait for the update check to complete, but since this is async,
-        // we'll show the current status and the user can retry
-        if (!updateManager.isUpdateAvailable()) {
-            toast("You are using the latest version of CINÉRA (" + updateManager.getUpdateReleaseName() + ")");
-            return;
-        }
-        
-        // Update is available - proceed based on whether there's an APK asset
-        if (updateManager.hasApkAsset()) {
-            // Direct APK download and install flow
-            installUpdateDirectly();
-        } else {
-            // No direct APK available - show in-app message
-            showNoDirectDownloadMessage();
-        }
-    }
-
-    /** 
-     * Downloads and installs the APK directly from the GitHub release.
-     * This is the normal in-app download and install flow when APK asset is present.
-     */
-    private void installUpdateDirectly() {
-        String apkUrl = updateManager.getApkDownloadUrl();
-        if (apkUrl.isEmpty()) {
-            toast("No download URL available for the update");
-            return;
-        }
-        
-        // Show we're starting the download
-        toast("Checking for update...");
-        
-        // Download the APK
-        File apkFile = updateManager.downloadAndSaveApk();
-        if (apkFile == null) {
-            toast("Failed to download the update APK");
-            return;
-        }
-        
-        // Verify the downloaded file is valid
-        if (apkFile.length() < 1024) { // Basic size check
-            toast("Downloaded file is too small, possibly corrupted");
-            apkFile.delete();
-            return;
-        }
-        
-        // Install the APK
-        boolean installed = updateManager.installApk(apkFile);
-        if (!installed) {
-            toast("Failed to start APK installation");
-        }
-    }
-
-    /** 
-     * Shows an in-app message that a direct download isn't available for this release.
-     * The update never sends the user to GitHub - keeps the user in the app.
-     */
-    private void showNoDirectDownloadMessage() {
-        // Display a persistent, non-closable message
-        // We use a toast-like approach but make it more visible
-        String message = "Direct update not available for this release. " +
-                "This release doesn't include an direct APK download. " +
-                "The app will continue to work with the current version.";
-        
-        // Show a persistent notification-style toast
-        Toast toast = Toast.makeText(this, message, Toast.LENGTH_LONG);
-        toast.show();
-        
-        // Also log for debugging
-        // Log.i("UpdateManager", "No APK asset in release: " + updateManager.getUpdateReleaseName());
-        
-        // The update is still "available" in the system but the user is informed
-        // that direct download isn't an option for this particular release
-        toast("Update available (" + updateManager.getUpdateReleaseName() + ") but no direct APK download");
     }
 
     // ---------- utilities ----------

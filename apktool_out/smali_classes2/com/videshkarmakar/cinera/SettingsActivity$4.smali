@@ -49,8 +49,8 @@
     .line 86
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$4;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->openAppInfo()V
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$200(Lcom/videshkarmakar/cinera/SettingsActivity;)V
+    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->clearCache()V
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$100(Lcom/videshkarmakar/cinera/SettingsActivity;)V
 
     return-void
 .end method
