@@ -15,7 +15,6 @@ import android.widget.TextView;
 public class AboutActivity extends Activity implements View.OnClickListener {
 
     private static final String[][] LINKS = {
-            {"Website", "https://cinera.app"},
             {"Instagram", "https://instagram.com/cinera"},
             {"X", "https://x.com/cinera"},
             {"YouTube", "https://youtube.com/@cinera"}

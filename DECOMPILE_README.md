@@ -21,7 +21,7 @@
 - Manifest package, component class names, provider authorities, custom permission, Cast options provider → `com.videshkarmakar.cinera`
 - All smali type references renamed; no reference to the old package remains in the dex
 - Launcher/activity label, home header title, share text, cast labels, playback notification channel name → `CINÉRA`; channel id `pvrplay_playback` → `cinera_playback`
-- **About screen added**: an info badge in the native home header opens `AboutActivity`, which shows the app name, version, website `https://cinera.app` and @cinera on Instagram, X and YouTube
+- **About screen added**: an info badge in the native home header opens `AboutActivity`, which shows the app name, version and @cinera on Instagram, X and YouTube
 - `versionName` 2.0.1.0, `versionCode` 20001
 
 ## Deliberately unchanged
@@ -63,7 +63,7 @@ with grouped rows, styled to match the app:
 - **General** — Downloads (opens the app's download screen), Notifications (opens the system
   notification settings for CINÉRA), Clear cache (shows cache size, clears the app cache in the
   background and reports the space freed), App info (opens the system app-details page).
-- **About** — About CINÉRA (opens the About screen), Website (`https://cinera.app`), Share the app.
+- **About** — About CINÉRA (opens the About screen).
 
 All rows perform real actions using framework APIs; nothing is a placeholder.
 
