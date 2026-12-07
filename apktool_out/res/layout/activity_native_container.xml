@@ -2,22 +2,32 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/nc_root" android:background="@drawable/native_home_bg" android:fitsSystemWindows="false" android:layout_width="match_parent" android:layout_height="match_parent"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <FrameLayout android:id="@id/nc_fragment_container" android:layout_width="match_parent" android:layout_height="match_parent" />
-    <LinearLayout android:layout_gravity="bottom" android:orientation="horizontal" android:id="@id/nc_bottom_nav" android:background="@drawable/bottom_nav_bg" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
-        <LinearLayout android:id="@id/nav_home" style="@style/BottomNavItem">
-            <ImageView android:id="@id/nav_home_icon" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_nav_home" android:contentDescription="@null" />
-            <TextView android:id="@id/nav_home_label" android:text="Home" style="@style/BottomNavLabel" />
-        </LinearLayout>
-        <LinearLayout android:id="@id/nav_sports" style="@style/BottomNavItem">
-            <ImageView android:id="@id/nav_sports_icon" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_nav_sports" android:contentDescription="@null" />
-            <TextView android:id="@id/nav_sports_label" android:text="Live TV" style="@style/BottomNavLabel" />
-        </LinearLayout>
-        <LinearLayout android:id="@id/nav_mylist" style="@style/BottomNavItem">
-            <ImageView android:id="@id/nav_mylist_icon" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_nav_mylist" android:contentDescription="@null" />
-            <TextView android:id="@id/nav_mylist_label" android:text="My List" style="@style/BottomNavLabel" />
-        </LinearLayout>
-        <LinearLayout android:id="@id/nav_downloads" style="@style/BottomNavItem">
-            <ImageView android:id="@id/nav_downloads_icon" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_nav_download" android:contentDescription="@null" />
-            <TextView android:id="@id/nav_downloads_label" android:text="@string/downloads" style="@style/BottomNavLabel" />
+    <LinearLayout android:layout_gravity="bottom" android:orientation="horizontal" android:id="@id/nc_bottom_nav" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:background="@drawable/nc_nav_surface" android:elevation="8.0dp" android:layout_width="match_parent" android:layout_height="64.0dp" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" android:paddingStart="6.0dp" android:paddingEnd="6.0dp" android:baselineAligned="false">
+            <LinearLayout android:id="@id/nav_home" style="@style/NavSlot">
+                <LinearLayout style="@style/NavPill">
+                    <ImageView android:id="@id/nav_home_icon" style="@style/NavIcon" android:src="@drawable/ic_nav_home" android:contentDescription="@null" />
+                    <TextView android:id="@id/nav_home_label" android:text="Home" style="@style/NavLabel" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/nav_sports" style="@style/NavSlot">
+                <LinearLayout style="@style/NavPill">
+                    <ImageView android:id="@id/nav_sports_icon" style="@style/NavIcon" android:src="@drawable/ic_nav_sports" android:contentDescription="@null" />
+                    <TextView android:id="@id/nav_sports_label" android:text="Live TV" style="@style/NavLabel" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/nav_mylist" style="@style/NavSlot">
+                <LinearLayout style="@style/NavPill">
+                    <ImageView android:id="@id/nav_mylist_icon" style="@style/NavIcon" android:src="@drawable/ic_nav_mylist" android:contentDescription="@null" />
+                    <TextView android:id="@id/nav_mylist_label" android:text="My List" style="@style/NavLabel" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/nav_downloads" style="@style/NavSlot">
+                <LinearLayout style="@style/NavPill">
+                    <ImageView android:id="@id/nav_downloads_icon" style="@style/NavIcon" android:src="@drawable/ic_nav_download" android:contentDescription="@null" />
+                    <TextView android:id="@id/nav_downloads_label" android:text="@string/downloads" style="@style/NavLabel" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

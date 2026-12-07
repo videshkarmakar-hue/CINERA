@@ -3661,7 +3661,7 @@
     .line 409
     .line 410
     .line 411
-    iget-object v2, v0, Lcom/videshkarmakar/cinera/PvrLoaderView;->logoBitmap:Landroid/graphics/Bitmap;
+    const/4 v2, 0x0
 
     .line 412
     .line 413
@@ -3760,7 +3760,7 @@
 
     .line 457
     .line 458
-    const-string v4, "Pvr"
+    const-string v4, "CINÉRA"
 
     .line 459
     .line 460
@@ -3776,7 +3776,7 @@
 
     .line 465
     .line 466
-    const-string v6, "Play"
+    const-string v6, ""
 
     .line 467
     .line 468

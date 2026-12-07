@@ -256,321 +256,45 @@
 
 # virtual methods
 .method public final P()V
-    .locals 10
+    .locals 3
 
-    .line 1
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/NativeMainActivity;->f:[Lcom/videshkarmakar/cinera/NativeMainActivity$a;
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/NativeMainActivity;->e:Landroid/widget/LinearLayout;
 
-    .line 2
-    .line 3
-    array-length v1, v0
-
-    .line 4
-    const/4 v2, 0x0
-
-    .line 5
-    move v3, v2
-
-    .line 6
-    :goto_0
-    if-ge v3, v1, :cond_3
-
-    .line 7
-    .line 8
-    aget-object v4, v0, v3
-
-    .line 9
-    .line 10
-    iget v5, v4, Lcom/videshkarmakar/cinera/NativeMainActivity$a;->a:I
-
-    .line 11
-    .line 12
-    iget v6, p0, Lcom/videshkarmakar/cinera/NativeMainActivity;->g:I
-
-    .line 13
-    .line 14
-    if-ne v5, v6, :cond_0
-
-    .line 15
-    .line 16
-    const/4 v5, 0x1
-
-    .line 17
-    goto :goto_1
-
-    .line 18
-    :cond_0
-    move v5, v2
-
-    .line 19
-    :goto_1
-    if-eqz v5, :cond_1
-
-    .line 20
-    .line 21
-    const v6, -0x1af6ec
-
-    .line 22
-    .line 23
-    .line 24
-    goto :goto_2
-
-    .line 25
-    :cond_1
-    const v6, -0x71716c
-
-    .line 26
-    .line 27
-    .line 28
-    :goto_2
-    iget-object v7, v4, Lcom/videshkarmakar/cinera/NativeMainActivity$a;->c:Landroid/widget/ImageView;
-
-    .line 29
-    .line 30
-    invoke-virtual {v7, v6}, Landroid/widget/ImageView;->setColorFilter(I)V
-
-    .line 31
-    .line 32
-    .line 33
-    iget-object v7, v4, Lcom/videshkarmakar/cinera/NativeMainActivity$a;->d:Landroid/widget/TextView;
-
-    .line 34
-    .line 35
-    invoke-virtual {v7, v6}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 36
-    .line 37
-    .line 38
-    iget-object v6, v4, Lcom/videshkarmakar/cinera/NativeMainActivity$a;->d:Landroid/widget/TextView;
-
-    .line 39
-    .line 40
-    invoke-virtual {v6}, Landroid/widget/TextView;->getTypeface()Landroid/graphics/Typeface;
-
-    .line 41
-    .line 42
-    .line 43
-    move-result-object v7
-
-    .line 44
-    invoke-virtual {v6, v7, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
-
-    .line 45
-    .line 46
-    .line 47
-    if-eqz v5, :cond_2
-
-    .line 48
-    .line 49
-    iget v5, v4, Lcom/videshkarmakar/cinera/NativeMainActivity$a;->a:I
-
-    .line 50
-    .line 51
-    iget v6, p0, Lcom/videshkarmakar/cinera/NativeMainActivity;->r:I
-
-    .line 52
-    .line 53
-    if-eq v5, v6, :cond_2
-
-    .line 54
-    .line 55
-    iget-object v5, v4, Lcom/videshkarmakar/cinera/NativeMainActivity$a;->c:Landroid/widget/ImageView;
-
-    .line 56
-    .line 57
-    invoke-virtual {v5}, Landroid/view/View;->getWidth()I
-
-    .line 58
-    .line 59
-    .line 60
-    move-result v6
-
-    .line 61
-    int-to-float v6, v6
-
-    .line 62
-    const/high16 v7, 0x40000000    # 2.0f
-
-    .line 63
-    .line 64
-    div-float/2addr v6, v7
-
-    .line 65
-    invoke-virtual {v5, v6}, Landroid/view/View;->setPivotX(F)V
-
-    .line 66
-    .line 67
-    .line 68
-    iget-object v5, v4, Lcom/videshkarmakar/cinera/NativeMainActivity$a;->c:Landroid/widget/ImageView;
-
-    .line 69
-    .line 70
-    invoke-virtual {v5}, Landroid/view/View;->getHeight()I
-
-    .line 71
-    .line 72
-    .line 73
-    move-result v6
-
-    .line 74
-    int-to-float v6, v6
-
-    .line 75
-    invoke-virtual {v5, v6}, Landroid/view/View;->setPivotY(F)V
-
-    .line 76
-    .line 77
-    .line 78
-    iget-object v5, v4, Lcom/videshkarmakar/cinera/NativeMainActivity$a;->c:Landroid/widget/ImageView;
-
-    .line 79
-    .line 80
-    invoke-virtual {v5}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    .line 81
-    .line 82
-    .line 83
-    move-result-object v5
-
-    .line 84
-    const/high16 v6, 0x3fa00000    # 1.25f
-
-    .line 85
-    .line 86
-    invoke-virtual {v5, v6}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
-
-    .line 87
-    .line 88
-    .line 89
-    move-result-object v5
-
-    .line 90
-    invoke-virtual {v5, v6}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
-
-    .line 91
-    .line 92
-    .line 93
-    move-result-object v5
-
-    .line 94
-    const-wide/16 v8, 0x8c
-
-    .line 95
-    .line 96
-    invoke-virtual {v5, v8, v9}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    .line 97
-    .line 98
-    .line 99
-    move-result-object v5
-
-    .line 100
-    new-instance v6, Landroid/view/animation/OvershootInterpolator;
-
-    .line 101
-    .line 102
-    invoke-direct {v6, v7}, Landroid/view/animation/OvershootInterpolator;-><init>(F)V
-
-    .line 103
-    .line 104
-    .line 105
-    invoke-virtual {v5, v6}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
-
-    .line 106
-    .line 107
-    .line 108
-    move-result-object v5
-
-    .line 109
-    new-instance v6, Lg5/t4;
-
-    .line 110
-    .line 111
-    invoke-direct {v6, v4}, Lg5/t4;-><init>(Lcom/videshkarmakar/cinera/NativeMainActivity$a;)V
-
-    .line 112
-    .line 113
-    .line 114
-    invoke-virtual {v5, v6}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
-
-    .line 115
-    .line 116
-    .line 117
-    move-result-object v4
-
-    .line 118
-    invoke-virtual {v4}, Landroid/view/ViewPropertyAnimator;->start()V
-
-    .line 119
-    .line 120
-    .line 121
-    :cond_2
-    add-int/lit8 v3, v3, 0x1
-
-    .line 122
-    .line 123
-    goto :goto_0
-
-    .line 124
-    :cond_3
-    iget v0, p0, Lcom/videshkarmakar/cinera/NativeMainActivity;->g:I
-
-    .line 125
-    .line 126
-    iput v0, p0, Lcom/videshkarmakar/cinera/NativeMainActivity;->r:I
-
-    .line 127
-    .line 128
-    iget-boolean v0, p0, Lcom/videshkarmakar/cinera/NativeMainActivity;->q:Z
-
-    .line 129
-    .line 130
-    if-eqz v0, :cond_5
-
-    .line 131
-    .line 132
-    sget v0, Lg5/w8;->a0:I
-
-    .line 133
-    .line 134
-    invoke-virtual {p0, v0}, Landroidx/appcompat/app/AppCompatActivity;->findViewById(I)Landroid/view/View;
-
-    .line 135
-    .line 136
-    .line 137
-    move-result-object v0
-
-    .line 138
     iget v1, p0, Lcom/videshkarmakar/cinera/NativeMainActivity;->g:I
 
-    .line 139
-    .line 140
+    invoke-static {v0, v1}, Lcom/videshkarmakar/cinera/NavBarStyler;->apply(Landroid/view/View;I)V
+
+    iget v0, p0, Lcom/videshkarmakar/cinera/NativeMainActivity;->g:I
+
+    iput v0, p0, Lcom/videshkarmakar/cinera/NativeMainActivity;->r:I
+
+    iget-boolean v0, p0, Lcom/videshkarmakar/cinera/NativeMainActivity;->q:Z
+
+    if-eqz v0, :cond_2
+
+    sget v0, Lg5/w8;->a0:I
+
+    invoke-virtual {p0, v0}, Landroidx/appcompat/app/AppCompatActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    iget v1, p0, Lcom/videshkarmakar/cinera/NativeMainActivity;->g:I
+
     sget v2, Lg5/w8;->a0:I
 
-    .line 141
-    .line 142
-    if-ne v1, v2, :cond_4
+    if-ne v1, v2, :cond_1
 
-    .line 143
-    .line 144
     sget v1, Lg5/w8;->c2:I
 
-    .line 145
-    .line 146
-    goto :goto_3
+    goto :goto_0
 
-    .line 147
-    :cond_4
+    :cond_1
     const/4 v1, -0x1
 
-    .line 148
-    :goto_3
+    :goto_0
     invoke-virtual {v0, v1}, Landroid/view/View;->setNextFocusRightId(I)V
 
-    .line 149
-    .line 150
-    .line 151
-    :cond_5
+    :cond_2
     return-void
 .end method
 
@@ -1288,7 +1012,7 @@
 
     .line 54
     .line 55
-    const/high16 v3, 0x41400000    # 12.0f
+    const/4 v3, 0x0
 
     .line 56
     .line 57
