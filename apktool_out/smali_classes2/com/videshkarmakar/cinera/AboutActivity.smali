@@ -15,14 +15,6 @@
     .registers 5
 
     .line 17
-    const-string v0, "Website"
-
-    const-string v1, "https://cinera.app"
-
-    filled-new-array {v0, v1}, [Ljava/lang/String;
-
-    move-result-object v0
-
     const-string v1, "Instagram"
 
     const-string v2, "https://instagram.com/cinera"
@@ -47,7 +39,7 @@
 
     move-result-object v3
 
-    filled-new-array {v0, v1, v2, v3}, [[Ljava/lang/String;
+    filled-new-array {v1, v2, v3}, [[Ljava/lang/String;
 
     move-result-object v0
 

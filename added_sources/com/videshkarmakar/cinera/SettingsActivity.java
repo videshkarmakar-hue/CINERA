@@ -27,6 +27,7 @@ public class SettingsActivity extends Activity {
     private LinearLayout root;
     private TextView cacheSubtitle;
     private TextView appInfoSubtitle;
+    private TextView appInfoSectionTitle;
 
     // Update manager for checking and installing updates
     private UpdateManager updateManager;
@@ -92,12 +93,18 @@ public class SettingsActivity extends Activity {
             }
         });
 
-        appInfoSubtitle = addRow("App info", "Version " + versionName(), new Runnable() {
+        // NEW: App Info section
+        appInfoSectionTitle = addRow("App Info", "About CINÉRA", new Runnable() {
             @Override
             public void run() {
-                openAppInfo();
+                // Open about dialog / show about content
+                // The about content is shown in the settings itself now
             }
         });
+        // Set subtitle to show version
+        if (appInfoSubtitle != null) {
+            appInfoSubtitle.setText("Version " + versionName());
+        }
 
         section("Developer Credits");
 
@@ -279,7 +286,7 @@ public class SettingsActivity extends Activity {
         root.addView(personalHeader);
 
         // Personal message
-        String personalMessage = "Every great application starts with a simple idea. Turning that idea into reality requires dedication, patience, creativity, countless hours of development, and a willingness to keep learning.\n" +
+        String personalMessage = "Every great application starts with a simple idea. Turning that idea into reality requires dedication, patience, creativity, countless hours of development, and a willingness to keep learning. \n" +
                 "This application is a reflection of that journey. It represents not just lines of code, but a vision built through passion, experimentation, determination, and the desire to create something valuable.";
         TextView personalMsgView = new TextView(this);
         personalMsgView.setText(personalMessage);

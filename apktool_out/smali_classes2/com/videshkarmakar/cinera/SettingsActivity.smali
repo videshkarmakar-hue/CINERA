@@ -60,24 +60,6 @@
     return-void
 .end method
 
-.method static synthetic access$300(Lcom/videshkarmakar/cinera/SettingsActivity;Ljava/lang/String;)V
-    .registers 2
-
-    .line 19
-    invoke-direct {p0, p1}, Lcom/videshkarmakar/cinera/SettingsActivity;->openUrl(Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method static synthetic access$400(Lcom/videshkarmakar/cinera/SettingsActivity;)V
-    .registers 1
-
-    .line 19
-    invoke-direct {p0}, Lcom/videshkarmakar/cinera/SettingsActivity;->share()V
-
-    return-void
-.end method
-
 .method static synthetic access$500(Ljava/io/File;)J
     .registers 3
 
@@ -768,36 +750,6 @@
     return-void
 .end method
 
-.method private openUrl(Ljava/lang/String;)V
-    .registers 4
-
-    .line 201
-    :try_start_0
-    new-instance v0, Landroid/content/Intent;
-
-    const-string v1, "android.intent.action.VIEW"
-
-    invoke-static {p1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
-
-    move-result-object p1
-
-    invoke-direct {v0, v1, p1}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-
-    invoke-virtual {p0, v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->startActivity(Landroid/content/Intent;)V
-    :try_end_e
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_e} :catch_f
-
-    return-void
-
-    .line 203
-    :catch_f
-    const-string p1, "No app can open this link"
-
-    invoke-direct {p0, p1}, Lcom/videshkarmakar/cinera/SettingsActivity;->toast(Ljava/lang/String;)V
-
-    return-void
-.end method
-
 .method private section(Ljava/lang/String;)V
     .registers 6
 
@@ -860,51 +812,6 @@
     iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity;->root:Landroid/widget/LinearLayout;
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    return-void
-.end method
-
-.method private share()V
-    .registers 4
-
-    .line 233
-    :try_start_0
-    new-instance v0, Landroid/content/Intent;
-
-    const-string v1, "android.intent.action.SEND"
-
-    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-
-    .line 234
-    const-string v1, "text/plain"
-
-    invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 235
-    const-string v1, "android.intent.extra.TEXT"
-
-    const-string v2, "Watching on CIN\u00c9RA \u2014 https://cinera.app"
-
-    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 237
-    const-string v1, "Share CIN\u00c9RA"
-
-    invoke-static {v0, v1}, Landroid/content/Intent;->createChooser(Landroid/content/Intent;Ljava/lang/CharSequence;)Landroid/content/Intent;
-
-    move-result-object v0
-
-    invoke-virtual {p0, v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->startActivity(Landroid/content/Intent;)V
-    :try_end_1c
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_1c} :catch_1d
-
-    return-void
-
-    .line 239
-    :catch_1d
-    const-string v0, "No app can share this link"
-
-    invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->toast(Ljava/lang/String;)V
 
     return-void
 .end method
@@ -1212,29 +1119,7 @@
 
     const-string v1, "About CIN\u00c9RA"
 
-    const-string v2, "Version, website and social links"
-
-    invoke-direct {p0, v1, v2, p1}, Lcom/videshkarmakar/cinera/SettingsActivity;->addRow(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
-
-    .line 99
-    new-instance p1, Lcom/videshkarmakar/cinera/SettingsActivity$6;
-
-    invoke-direct {p1, p0}, Lcom/videshkarmakar/cinera/SettingsActivity$6;-><init>(Lcom/videshkarmakar/cinera/SettingsActivity;)V
-
-    const-string v1, "Website"
-
-    const-string v2, "https://cinera.app"
-
-    invoke-direct {p0, v1, v2, p1}, Lcom/videshkarmakar/cinera/SettingsActivity;->addRow(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
-
-    .line 106
-    new-instance p1, Lcom/videshkarmakar/cinera/SettingsActivity$7;
-
-    invoke-direct {p1, p0}, Lcom/videshkarmakar/cinera/SettingsActivity$7;-><init>(Lcom/videshkarmakar/cinera/SettingsActivity;)V
-
-    const-string v1, "Share the app"
-
-    const-string v2, "Tell a friend about CIN\u00c9RA"
+    const-string v2, "Version and social links"
 
     invoke-direct {p0, v1, v2, p1}, Lcom/videshkarmakar/cinera/SettingsActivity;->addRow(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
