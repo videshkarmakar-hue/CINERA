@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout android:orientation="vertical" android:background="@drawable/native_home_bg" android:layout_width="match_parent" android:layout_height="match_parent"
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:textSize="32.0sp" android:textColor="@color/text_primary" android:paddingTop="8.0dp" android:paddingBottom="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="My List" android:fontFamily="@font/garet_heavy" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" android:letterSpacing="-0.5" />
+    <TextView android:textSize="32.0sp" android:textColor="@color/text_primary" android:paddingTop="8.0dp" android:paddingBottom="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="My List" android:fontFamily="@font/lexend" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" android:letterSpacing="-0.5" />
     <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ml_empty" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
         <LinearLayout android:layout_width="80.0dp" android:layout_height="80.0dp" android:layout_gravity="center_horizontal" android:background="@drawable/ml_empty_box" android:gravity="center">
             <ImageView android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/ic_nav_mylist" android:contentDescription="@null" />
         </LinearLayout>
-        <TextView android:textSize="22.0sp" android:textColor="@color/text_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="Your list is empty" android:fontFamily="@font/garet_heavy" />
-        <TextView android:textSize="14.0sp" android:textColor="@color/text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="Tap the + on any title to add it here" android:fontFamily="@font/garet_heavy" />
+        <TextView android:textSize="22.0sp" android:textColor="@color/text_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="Your list is empty" android:fontFamily="@font/lexend" />
+        <TextView android:textSize="14.0sp" android:textColor="@color/text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="Tap the + on any title to add it here" android:fontFamily="@font/lexend" />
     </LinearLayout>
     <androidx.recyclerview.widget.RecyclerView android:id="@id/ml_grid" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" />
 </LinearLayout>

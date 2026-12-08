@@ -202,10 +202,10 @@
     <string name="item_view_role_description">Tab</string>
     <string name="language">Language</string>
     <string name="m3_exceed_max_badge_text_suffix">%1$s%2$s</string>
-    <string name="m3_ref_typeface_brand_medium">@font/garet_heavy</string>
-    <string name="m3_ref_typeface_brand_regular">@font/garet_heavy</string>
-    <string name="m3_ref_typeface_plain_medium">@font/garet_heavy</string>
-    <string name="m3_ref_typeface_plain_regular">@font/garet_heavy</string>
+    <string name="m3_ref_typeface_brand_medium">@font/lexend</string>
+    <string name="m3_ref_typeface_brand_regular">@font/lexend</string>
+    <string name="m3_ref_typeface_plain_medium">@font/lexend</string>
+    <string name="m3_ref_typeface_plain_regular">@font/lexend</string>
     <string name="m3_sys_motion_easing_emphasized">path(M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1)</string>
     <string name="m3_sys_motion_easing_emphasized_accelerate">cubic-bezier(0.3, 0, 0.8, 0.2)</string>
     <string name="m3_sys_motion_easing_emphasized_decelerate">cubic-bezier(0.1, 0.7, 0.1, 1)</string>

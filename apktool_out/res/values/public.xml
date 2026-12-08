@@ -4053,6 +4053,10 @@
     <public type="font" name="netflix_sans_bold" id="0x7f090001" />
     <public type="font" name="netflix_sans_medium" id="0x7f090002" />
     <public type="font" name="netflix_sans_regular" id="0x7f090003" />
+    <public type="font" name="lexend" id="0x7f090006" />
+    <public type="font" name="lexend_bold" id="0x7f090007" />
+    <public type="font" name="lexend_medium" id="0x7f090008" />
+    <public type="font" name="lexend_regular" id="0x7f090009" />
     <public type="font" name="roboto_medium_numbers" id="0x7f090004" />
     <public type="font" name="garet_heavy" id="0x7f090005" />
     <public type="id" name="ALT" id="0x7f0a0000" />
