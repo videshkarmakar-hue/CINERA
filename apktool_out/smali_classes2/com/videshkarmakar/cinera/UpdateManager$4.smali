@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/videshkarmakar/cinera/UpdateManager;->showUpdateDialog(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;)V
+    value = Lcom/videshkarmakar/cinera/UpdateManager;->showUpdateDialog(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -22,20 +22,24 @@
 
 .field final synthetic val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
 
+.field final synthetic val$manual:Z
+
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;)V
-    .registers 3
+.method constructor <init>(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
+    .registers 4
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 232
+    .line 288
     iput-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$4;->val$activity:Landroid/app/Activity;
 
     iput-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$4;->val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
+
+    iput-boolean p3, p0, Lcom/videshkarmakar/cinera/UpdateManager$4;->val$manual:Z
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -45,15 +49,17 @@
 
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
-    .registers 3
+    .registers 4
 
-    .line 235
+    .line 292
     iget-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$4;->val$activity:Landroid/app/Activity;
 
     iget-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$4;->val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
 
-    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->startDownload(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;)V
-    invoke-static {p1, p2}, Lcom/videshkarmakar/cinera/UpdateManager;->access$400(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;)V
+    iget-boolean v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$4;->val$manual:Z
+
+    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->startDownload(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
+    invoke-static {p1, p2, v0}, Lcom/videshkarmakar/cinera/UpdateManager;->access$500(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
 
     return-void
 .end method

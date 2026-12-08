@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 76
+    .line 68
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$3;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,10 +46,11 @@
 .method public run()V
     .registers 2
 
-    .line 79
+    .line 71
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$3;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/UpdateManager;->checkFromSettings(Landroid/app/Activity;)V
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$mopenNotificationSettings(Lcom/videshkarmakar/cinera/SettingsActivity;)V
 
+    .line 72
     return-void
 .end method

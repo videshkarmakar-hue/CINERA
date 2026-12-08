@@ -36,10 +36,10 @@
     </style>
     <style name="AppTheme.NativeLaunch" parent="@style/Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="android:background">@android:color/black</item>
-        <item name="android:fontFamily">@font/netflix_sans_regular</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:statusBarColor">@android:color/black</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="fontFamily">@font/netflix_sans_regular</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
@@ -48,13 +48,13 @@
     <style name="AppTheme.NoActionBar" parent="@style/Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="android:textColorPrimary">@color/text_primary</item>
         <item name="android:textColorSecondary">@color/text_tertiary</item>
-        <item name="android:fontFamily">@font/netflix_sans_regular</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:statusBarColor">@android:color/black</item>
         <item name="android:navigationBarColor">@android:color/black</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="colorAccent">@color/brand_red</item>
         <item name="colorPrimary">@color/brand_red</item>
-        <item name="fontFamily">@font/netflix_sans_regular</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
     </style>
@@ -188,7 +188,7 @@
     <style name="Base.TextAppearance.AppCompat.Widget.PopupMenu.Header" parent="@style/TextAppearance.AppCompat">
         <item name="android:textSize">@dimen/abc_text_size_menu_header_material</item>
         <item name="android:textColor">?android:textColorSecondary</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
     </style>
     <style name="Base.TextAppearance.AppCompat.Widget.PopupMenu.Large" parent="@android:style/TextAppearance.Material.Widget.PopupMenu.Large" />
     <style name="Base.TextAppearance.AppCompat.Widget.PopupMenu.Small" parent="@android:style/TextAppearance.Material.Widget.PopupMenu.Small" />
@@ -202,33 +202,33 @@
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">?colorOnError</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.08928572</item>
-        <item name="fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="Base.TextAppearance.MaterialComponents.Button" parent="@style/TextAppearance.AppCompat.Button">
         <item name="android:textSize">14.0sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">true</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.08928572</item>
-        <item name="fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="Base.TextAppearance.MaterialComponents.Headline6" parent="@style/TextAppearance.AppCompat.Title">
         <item name="android:textSize">20.0sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.0125</item>
-        <item name="fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="Base.TextAppearance.MaterialComponents.Subtitle2" parent="@style/TextAppearance.AppCompat.Subhead">
         <item name="android:textSize">14.0sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.007142857</item>
-        <item name="fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="Base.TextAppearance.Widget.AppCompat.ExpandedMenu.Item" parent="@android:style/TextAppearance.Medium">
         <item name="android:textColor">?android:textColorPrimaryDisableOnly</item>
@@ -2932,7 +2932,7 @@
         <item name="android:layout_marginStart">8.0dp</item>
         <item name="android:textSize">12.5sp</item>
         <item name="android:textColor">#ff1c2029</item>
-        <item name="android:fontFamily">@font/netflix_sans_medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.01</item>
         <item name="android:singleLine">true</item>
         <item name="android:includeFontPadding">false</item>
@@ -2955,7 +2955,7 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">4.0dp</item>
-        <item name="android:fontFamily">@font/netflix_sans_medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.02</item>
     </style>
     <style name="CardView" parent="@style/Base.CardView">
@@ -3205,7 +3205,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">10.0dp</item>
         <item name="android:layout_marginBottom">6.0dp</item>
-        <item name="android:fontFamily">@font/netflix_sans_medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:layout_marginStart">16.0dp</item>
     </style>
     <style name="HeroButton">
@@ -3217,7 +3217,7 @@
         <item name="android:layout_height">46.0dp</item>
         <item name="android:foreground">?selectableItemBackground</item>
         <item name="android:layout_weight">1.0</item>
-        <item name="android:fontFamily">@font/netflix_sans_bold</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.02</item>
     </style>
     <style name="HomeTopTab">
@@ -3228,7 +3228,7 @@
         <item name="android:clickable">true</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/netflix_sans_bold</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:layout_marginEnd">24.0dp</item>
         <item name="android:letterSpacing">0.01</item>
     </style>
@@ -3339,7 +3339,7 @@
         <item name="android:background">@drawable/chip_dark_bg</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">24.0dp</item>
-        <item name="android:fontFamily">@font/netflix_sans_bold</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.04</item>
     </style>
     <style name="MetaText">
@@ -3347,7 +3347,7 @@
         <item name="android:textColor">@color/text_tertiary</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/netflix_sans_medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
     </style>
     <style name="Platform.AppCompat" parent="@style/Platform.V21.AppCompat" />
     <style name="Platform.AppCompat.Light" parent="@style/Platform.V21.AppCompat.Light" />
@@ -3400,7 +3400,7 @@
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/netflix_sans_bold</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.01</item>
     </style>
     <style name="RtlOverlay.DialogWindowTitle.AppCompat" parent="@style/Base.DialogWindowTitle.AppCompat">
@@ -3636,7 +3636,7 @@
     <style name="TextAppearance.AppCompat.Title.Inverse" parent="@style/Base.TextAppearance.AppCompat.Title.Inverse" />
     <style name="TextAppearance.AppCompat.Tooltip" parent="@style/TextAppearance.AppCompat">
         <item name="android:textSize">14.0sp</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.AppCompat.Widget.ActionBar.Menu" parent="@style/Base.TextAppearance.AppCompat.Widget.ActionBar.Menu" />
     <style name="TextAppearance.AppCompat.Widget.ActionBar.Subtitle" parent="@style/Base.TextAppearance.AppCompat.Widget.ActionBar.Subtitle" />
@@ -3706,121 +3706,121 @@
     <style name="TextAppearance.M3.Sys.Typescale.BodyLarge" parent="@style/TextAppearance.AppCompat.Body2">
         <item name="android:textSize">16.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_plain_regular</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.03125</item>
-        <item name="fontFamily">@string/m3_ref_typeface_plain_regular</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">24.0sp</item>
     </style>
     <style name="TextAppearance.M3.Sys.Typescale.BodyMedium" parent="@style/TextAppearance.AppCompat.Body1">
         <item name="android:textSize">14.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_plain_regular</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.01785714</item>
-        <item name="fontFamily">@string/m3_ref_typeface_plain_regular</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">20.0sp</item>
     </style>
     <style name="TextAppearance.M3.Sys.Typescale.BodySmall" parent="@style/TextAppearance.AppCompat.Caption">
         <item name="android:textSize">12.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_plain_regular</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.03333333</item>
-        <item name="fontFamily">@string/m3_ref_typeface_plain_regular</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">16.0sp</item>
     </style>
     <style name="TextAppearance.M3.Sys.Typescale.DisplayLarge" parent="@style/TextAppearance.AppCompat.Display3">
         <item name="android:textSize">57.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_brand_regular</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">-0.00438596</item>
-        <item name="fontFamily">@string/m3_ref_typeface_brand_regular</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">64.0sp</item>
     </style>
     <style name="TextAppearance.M3.Sys.Typescale.DisplayMedium" parent="@style/TextAppearance.AppCompat.Display2">
         <item name="android:textSize">45.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_brand_regular</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.0</item>
-        <item name="fontFamily">@string/m3_ref_typeface_brand_regular</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">52.0sp</item>
     </style>
     <style name="TextAppearance.M3.Sys.Typescale.DisplaySmall" parent="@style/TextAppearance.AppCompat.Display1">
         <item name="android:textSize">36.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_brand_regular</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.0</item>
-        <item name="fontFamily">@string/m3_ref_typeface_brand_regular</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">44.0sp</item>
     </style>
     <style name="TextAppearance.M3.Sys.Typescale.HeadlineLarge" parent="@style/TextAppearance.AppCompat.Display1">
         <item name="android:textSize">32.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_brand_regular</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.0</item>
-        <item name="fontFamily">@string/m3_ref_typeface_brand_regular</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">40.0sp</item>
     </style>
     <style name="TextAppearance.M3.Sys.Typescale.HeadlineMedium" parent="@style/TextAppearance.AppCompat.Headline">
         <item name="android:textSize">28.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_brand_regular</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.0</item>
-        <item name="fontFamily">@string/m3_ref_typeface_brand_regular</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">36.0sp</item>
     </style>
     <style name="TextAppearance.M3.Sys.Typescale.HeadlineSmall" parent="@style/TextAppearance.AppCompat.Title">
         <item name="android:textSize">24.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_brand_regular</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.0</item>
-        <item name="fontFamily">@string/m3_ref_typeface_brand_regular</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">32.0sp</item>
     </style>
     <style name="TextAppearance.M3.Sys.Typescale.LabelLarge" parent="@style/TextAppearance.AppCompat.Body1">
         <item name="android:textSize">14.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_plain_medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.00714286</item>
-        <item name="fontFamily">@string/m3_ref_typeface_plain_medium</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">20.0sp</item>
     </style>
     <style name="TextAppearance.M3.Sys.Typescale.LabelMedium" parent="@style/TextAppearance.AppCompat.Caption">
         <item name="android:textSize">12.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_plain_medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.04166667</item>
-        <item name="fontFamily">@string/m3_ref_typeface_plain_medium</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">16.0sp</item>
     </style>
     <style name="TextAppearance.M3.Sys.Typescale.LabelSmall" parent="@style/TextAppearance.AppCompat.Caption">
         <item name="android:textSize">11.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_plain_medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.04545455</item>
-        <item name="fontFamily">@string/m3_ref_typeface_plain_medium</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">16.0sp</item>
     </style>
     <style name="TextAppearance.M3.Sys.Typescale.TitleLarge" parent="@style/TextAppearance.AppCompat.Title">
         <item name="android:textSize">22.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_brand_regular</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.0</item>
-        <item name="fontFamily">@string/m3_ref_typeface_brand_regular</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">28.0sp</item>
     </style>
     <style name="TextAppearance.M3.Sys.Typescale.TitleMedium" parent="@style/TextAppearance.AppCompat.Subhead">
         <item name="android:textSize">16.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_plain_medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.009375</item>
-        <item name="fontFamily">@string/m3_ref_typeface_plain_medium</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">24.0sp</item>
     </style>
     <style name="TextAppearance.M3.Sys.Typescale.TitleSmall" parent="@style/TextAppearance.AppCompat.Subhead">
         <item name="android:textSize">14.0sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/m3_ref_typeface_plain_medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.00714286</item>
-        <item name="fontFamily">@string/m3_ref_typeface_plain_medium</item>
+        <item name="fontFamily">@font/garet_heavy</item>
         <item name="lineHeight">20.0sp</item>
     </style>
     <style name="TextAppearance.Material3.ActionBar.Subtitle" parent="@style/TextAppearance.Material3.TitleMedium">
@@ -3863,37 +3863,37 @@
     <style name="TextAppearance.Material3.TitleSmall" parent="@style/TextAppearance.M3.Sys.Typescale.TitleSmall" />
     <style name="TextAppearance.MaterialComponents.Badge" parent="@style/Base.TextAppearance.MaterialComponents.Badge">
         <item name="android:textStyle">normal</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Body1" parent="@style/TextAppearance.AppCompat.Body2">
         <item name="android:textSize">16.0sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.03125</item>
-        <item name="fontFamily">sans-serif</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Body2" parent="@style/TextAppearance.AppCompat.Body1">
         <item name="android:textSize">14.0sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.017857144</item>
-        <item name="fontFamily">sans-serif</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Button" parent="@style/Base.TextAppearance.MaterialComponents.Button">
         <item name="android:textStyle">normal</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Caption" parent="@style/TextAppearance.AppCompat.Caption">
         <item name="android:textSize">12.0sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.033333335</item>
-        <item name="fontFamily">sans-serif</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Chip" parent="@style/TextAppearance.AppCompat">
         <item name="android:textSize">@dimen/mtrl_chip_text_size</item>
@@ -3903,67 +3903,67 @@
         <item name="android:textSize">96.0sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">sans-serif-light</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">-0.015625</item>
-        <item name="fontFamily">sans-serif-light</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Headline2" parent="@style/TextAppearance.AppCompat.Display3">
         <item name="android:textSize">60.0sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">sans-serif-light</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">-0.008333334</item>
-        <item name="fontFamily">sans-serif-light</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Headline3" parent="@style/TextAppearance.AppCompat.Display2">
         <item name="android:textSize">48.0sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.0</item>
-        <item name="fontFamily">sans-serif</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Headline4" parent="@style/TextAppearance.AppCompat.Display1">
         <item name="android:textSize">34.0sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.007352941</item>
-        <item name="fontFamily">sans-serif</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Headline5" parent="@style/TextAppearance.AppCompat.Headline">
         <item name="android:textSize">24.0sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.0</item>
-        <item name="fontFamily">sans-serif</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Headline6" parent="@style/Base.TextAppearance.MaterialComponents.Headline6">
         <item name="android:textStyle">normal</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Overline" parent="@style/TextAppearance.AppCompat">
         <item name="android:textSize">10.0sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:textAllCaps">true</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.16666667</item>
-        <item name="fontFamily">sans-serif</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Subtitle1" parent="@style/TextAppearance.AppCompat.Subhead">
         <item name="android:textSize">16.0sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.009375</item>
-        <item name="fontFamily">sans-serif</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Subtitle2" parent="@style/Base.TextAppearance.MaterialComponents.Subtitle2">
         <item name="android:textStyle">normal</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
+        <item name="fontFamily">@font/garet_heavy</item>
     </style>
     <style name="TextAppearance.MaterialComponents.TimePicker.Title" parent="@style/TextAppearance.MaterialComponents.Overline">
         <item name="android:textColor">@color/material_on_surface_emphasis_medium</item>

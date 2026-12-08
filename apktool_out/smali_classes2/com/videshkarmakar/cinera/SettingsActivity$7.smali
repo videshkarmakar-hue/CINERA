@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/videshkarmakar/cinera/SettingsActivity;->addRow(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+    value = Lcom/videshkarmakar/cinera/SettingsActivity;->addRow(Ljava/lang/String;Ljava/lang/Runnable;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 294
+    .line 140
     iput-object p2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$7;->val$action:Ljava/lang/Runnable;
 
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$7;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
@@ -58,10 +58,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 297
+    .line 143
     iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$7;->val$action:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
+    .line 144
     return-void
 .end method

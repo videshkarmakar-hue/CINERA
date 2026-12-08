@@ -2796,6 +2796,8 @@
     .line 1
     invoke-super {p0}, Landroidx/fragment/app/FragmentActivity;->onResume()V
 
+    invoke-static {p0}, Lcom/videshkarmakar/cinera/UpdateManager;->checkOnResume(Landroid/app/Activity;)V
+
     .line 2
     .line 3
     .line 4

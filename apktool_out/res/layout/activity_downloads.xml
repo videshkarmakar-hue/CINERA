@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:id="@id/dl_root" android:background="@drawable/native_home_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+<LinearLayout android:orientation="vertical" android:background="@drawable/native_home_bg" android:id="@id/dl_root" android:layout_width="match_parent" android:layout_height="match_parent"
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:textSize="20.0sp" android:textColor="@color/text_primary" android:paddingTop="18.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/downloads" android:fontFamily="@font/netflix_sans_bold" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" android:letterSpacing="0.01" />
+    <TextView android:textSize="32.0sp" android:textColor="@color/text_primary" android:paddingTop="8.0dp" android:paddingBottom="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/downloads" android:fontFamily="@font/garet_heavy" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" android:letterSpacing="-0.5" />
     <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/dl_empty" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
-        <ImageView android:layout_width="56.0dp" android:layout_height="56.0dp" android:src="@drawable/ic_nav_download" android:contentDescription="@null" android:alpha="0.35" />
-        <TextView android:textSize="15.0sp" android:textColor="@color/text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dp" android:text="No downloads yet" android:fontFamily="@font/netflix_sans_bold" />
-        <TextView android:textSize="12.5sp" android:textColor="@color/text_tertiary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:text="Movies &amp; shows you download will appear here" android:fontFamily="@font/netflix_sans_regular" />
+        <LinearLayout android:layout_width="80.0dp" android:layout_height="80.0dp" android:layout_gravity="center_horizontal" android:background="@drawable/ml_empty_box" android:gravity="center">
+            <ImageView android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/ic_nav_download" android:contentDescription="@null" />
+        </LinearLayout>
+        <TextView android:textSize="22.0sp" android:textColor="@color/text_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="No downloads yet" android:fontFamily="@font/garet_heavy" />
+        <TextView android:textSize="14.0sp" android:textColor="@color/text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="Movies &amp; shows you download will appear here" android:fontFamily="@font/garet_heavy" />
     </LinearLayout>
     <androidx.recyclerview.widget.RecyclerView android:id="@id/dl_list" android:paddingBottom="24.0dp" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" />
 </LinearLayout>

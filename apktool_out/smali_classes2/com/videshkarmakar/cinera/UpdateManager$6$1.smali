@@ -55,7 +55,7 @@
         }
     .end annotation
 
-    .line 283
+    .line 305
     iput-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$6$1;->val$progress:Landroid/app/AlertDialog;
 
     iput-object p3, p0, Lcom/videshkarmakar/cinera/UpdateManager$6$1;->val$file:Ljava/io/File;
@@ -74,39 +74,39 @@
 
 # virtual methods
 .method public run()V
-    .registers 5
+    .registers 4
 
-    .line 286
+    .line 308
     iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$6$1;->val$progress:Landroid/app/AlertDialog;
 
     # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->dismissQuietly(Landroid/app/AlertDialog;)V
     invoke-static {v0}, Lcom/videshkarmakar/cinera/UpdateManager;->access$100(Landroid/app/AlertDialog;)V
 
-    .line 287
+    .line 309
     iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$6$1;->val$file:Ljava/io/File;
-
-    const/4 v1, 0x1
 
     if-nez v0, :cond_24
 
-    .line 288
+    .line 310
     iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$6$1;->val$activity:Landroid/app/Activity;
 
-    new-instance v2, Ljava/lang/StringBuilder;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v3, "Update download failed: "
+    const-string v2, "Update download failed: "
 
-    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    iget-object v3, p0, Lcom/videshkarmakar/cinera/UpdateManager$6$1;->val$failure:Ljava/lang/String;
+    iget-object v2, p0, Lcom/videshkarmakar/cinera/UpdateManager$6$1;->val$failure:Ljava/lang/String;
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-static {v0, v2, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    const/4 v2, 0x1
+
+    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object v0
 
@@ -114,28 +114,12 @@
 
     return-void
 
-    .line 291
+    .line 313
     :cond_24
-    iget-object v2, p0, Lcom/videshkarmakar/cinera/UpdateManager$6$1;->val$activity:Landroid/app/Activity;
+    iget-object v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$6$1;->val$activity:Landroid/app/Activity;
 
-    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->install(Landroid/app/Activity;Ljava/io/File;)Z
-    invoke-static {v2, v0}, Lcom/videshkarmakar/cinera/UpdateManager;->access$600(Landroid/app/Activity;Ljava/io/File;)Z
+    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->install(Landroid/app/Activity;Ljava/io/File;)V
+    invoke-static {v1, v0}, Lcom/videshkarmakar/cinera/UpdateManager;->access$600(Landroid/app/Activity;Ljava/io/File;)V
 
-    move-result v0
-
-    if-nez v0, :cond_37
-
-    .line 292
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$6$1;->val$activity:Landroid/app/Activity;
-
-    const-string v2, "Could not start the installer"
-
-    invoke-static {v0, v2, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-
-    :cond_37
     return-void
 .end method

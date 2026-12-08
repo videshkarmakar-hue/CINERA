@@ -20,7 +20,7 @@
 # instance fields
 .field final synthetic val$activity:Landroid/app/Activity;
 
-.field final synthetic val$checking:Landroid/app/AlertDialog;
+.field final synthetic val$checkingDialog:Landroid/app/AlertDialog;
 
 
 # direct methods
@@ -32,8 +32,8 @@
         }
     .end annotation
 
-    .line 95
-    iput-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$2;->val$checking:Landroid/app/AlertDialog;
+    .line 136
+    iput-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$2;->val$checkingDialog:Landroid/app/AlertDialog;
 
     iput-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$2;->val$activity:Landroid/app/Activity;
 
@@ -47,20 +47,20 @@
 .method public onComplete(Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Ljava/lang/String;)V
     .registers 4
 
-    .line 98
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$2;->val$checking:Landroid/app/AlertDialog;
+    .line 139
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$2;->val$checkingDialog:Landroid/app/AlertDialog;
 
     # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->dismissQuietly(Landroid/app/AlertDialog;)V
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/UpdateManager;->access$100(Landroid/app/AlertDialog;)V
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/UpdateManager;->access$200(Landroid/app/AlertDialog;)V
 
     const/4 v0, 0x0
 
     if-eqz p2, :cond_14
 
-    .line 100
+    .line 141
     iget-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$2;->val$activity:Landroid/app/Activity;
 
-    const-string p2, "Could not check for updates"
+    const-string p2, "Could not check for updates. Please try again."
 
     invoke-static {p1, p2, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
@@ -71,30 +71,32 @@
     return-void
 
     :cond_14
-    if-eqz p1, :cond_21
+    if-eqz p1, :cond_22
 
-    .line 103
+    .line 144
     iget-boolean p2, p1, Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;->newer:Z
 
     if-nez p2, :cond_1b
 
-    goto :goto_21
+    goto :goto_22
 
-    .line 107
+    .line 148
     :cond_1b
     iget-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$2;->val$activity:Landroid/app/Activity;
 
-    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->showUpdateDialog(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;)V
-    invoke-static {p2, p1}, Lcom/videshkarmakar/cinera/UpdateManager;->access$000(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;)V
+    const/4 v0, 0x1
+
+    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->showUpdateDialog(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
+    invoke-static {p2, p1, v0}, Lcom/videshkarmakar/cinera/UpdateManager;->access$100(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
 
     return-void
 
-    .line 104
-    :cond_21
-    :goto_21
+    .line 145
+    :cond_22
+    :goto_22
     iget-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$2;->val$activity:Landroid/app/Activity;
 
-    const-string p2, "You are using the latest version of CIN\u00c9RA"
+    const-string p2, "You are using the latest version of CIN?RA"
 
     invoke-static {p1, p2, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 

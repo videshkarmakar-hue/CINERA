@@ -20,6 +20,8 @@
 # instance fields
 .field final synthetic this$0:Lcom/videshkarmakar/cinera/UpdateManager$3;
 
+.field final synthetic val$activity:Landroid/app/Activity;
+
 .field final synthetic val$callback:Lcom/videshkarmakar/cinera/UpdateManager$Callback;
 
 .field final synthetic val$failure:Ljava/lang/String;
@@ -28,16 +30,18 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/videshkarmakar/cinera/UpdateManager$3;Lcom/videshkarmakar/cinera/UpdateManager$Callback;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Ljava/lang/String;)V
-    .registers 5
+.method constructor <init>(Lcom/videshkarmakar/cinera/UpdateManager$3;Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$Callback;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Ljava/lang/String;)V
+    .registers 6
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
             0x1010,
             0x1010,
+            0x1010,
             0x1010
         }
         names = {
+            null,
             null,
             null,
             null,
@@ -51,12 +55,14 @@
         }
     .end annotation
 
-    .line 127
-    iput-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$callback:Lcom/videshkarmakar/cinera/UpdateManager$Callback;
+    .line 168
+    iput-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$activity:Landroid/app/Activity;
 
-    iput-object p3, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$result:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
+    iput-object p3, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$callback:Lcom/videshkarmakar/cinera/UpdateManager$Callback;
 
-    iput-object p4, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$failure:Ljava/lang/String;
+    iput-object p4, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$result:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
+
+    iput-object p5, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$failure:Ljava/lang/String;
 
     iput-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->this$0:Lcom/videshkarmakar/cinera/UpdateManager$3;
 
@@ -70,7 +76,27 @@
 .method public run()V
     .registers 4
 
-    .line 130
+    .line 171
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$activity:Landroid/app/Activity;
+
+    invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1a
+
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$activity:Landroid/app/Activity;
+
+    invoke-virtual {v0}, Landroid/app/Activity;->isDestroyed()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_11
+
+    goto :goto_1a
+
+    .line 174
+    :cond_11
     iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$callback:Lcom/videshkarmakar/cinera/UpdateManager$Callback;
 
     iget-object v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$result:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
@@ -79,5 +105,7 @@
 
     invoke-interface {v0, v1, v2}, Lcom/videshkarmakar/cinera/UpdateManager$Callback;->onComplete(Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Ljava/lang/String;)V
 
+    :cond_1a
+    :goto_1a
     return-void
 .end method

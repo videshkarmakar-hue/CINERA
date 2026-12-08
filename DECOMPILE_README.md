@@ -2,8 +2,8 @@
 
 - Original APK: `PvrPlay.apk` (16,540,505 bytes, SHA-256 `DEE0DD759B2D2A74DDCF7AC50EBA809CF5B4226E7C62C6720ED99CCA76139F5F`)
 - Original identity: `com.streammovies.app` · v3.7 (10) · minSdk 24 · targetSdk 36
-- **New identity: `com.videshkarmakar.cinera` · CINÉRA · v2.0.1.0 (20001)**
-- Rebuilt APK: `Final APK/cinera-v2.0.1.0.apk` (v2+v3 signed with `cinera.keystore`, alias `cinera`)
+- **New identity: `com.videshkarmakar.cinera` · CINÉRA · v2.0.2.0 (2000200)**
+- Rebuilt APK: `Final APK/cinera-v2.0.2.0.apk` (v2+v3 signed with `cinera.keystore`, alias `cinera`)
 - Rebuild with `./build-apk.sh` — it builds, aligns and signs in one step
 
 ## Layout
@@ -22,7 +22,7 @@
 - All smali type references renamed; no reference to the old package remains in the dex
 - Launcher/activity label, home header title, share text, cast labels, playback notification channel name → `CINÉRA`; channel id `pvrplay_playback` → `cinera_playback`
 - **About screen added**: an info badge in the native home header opens `AboutActivity`, which shows the app name, version and @cinera on Instagram, X and YouTube
-- `versionName` 2.0.1.0, `versionCode` 20001
+- `versionName` 2.0.2.0, `versionCode` 2000200 (above the old 1.0.x release codes, so it installs over them)
 
 ## Deliberately unchanged
 
@@ -53,6 +53,32 @@ Removed completely:
 
 Not touched: the Firebase "updates" notification channel (that is push notification delivery, not the
 in-app updater), and Google Play Services' own "update Play services" strings from the bundled library.
+
+## In-app updater (CINÉRA releases)
+
+`UpdateManager` (`added_sources/com/videshkarmakar/cinera/UpdateManager.java`, smali under
+`smali_classes2`) checks
+`https://api.github.com/repos/videshkarmakar-hue/CINERA/releases/latest` on launch and from
+Settings → App Update, downloads the release APK inside the app and hands it to
+`PackageInstaller`. The manifest declares `REQUEST_INSTALL_PACKAGES` and the
+`com.videshkarmakar.cinera.UpdateManager$InstallReceiver` receiver for the installer result.
+
+### "Could not start the installer" — fixed in 2.0.2.0
+
+Builds up to 1.0.5 closed the session write stream **before** calling `session.fsync(out)`. That
+stream is a `FileBridge` socket; once closed, `fsync` throws `IOException` (bad file descriptor /
+stream closed), the catch-all reported failure and the app showed "Could not start the installer"
+without ever opening the system installer. The download had already succeeded, which made it look
+like an installer problem.
+
+The order is now `flush()` → `fsync()` → `close()`. The install session is abandoned when a step
+fails, and the result receiver surfaces real installer failures (`STATUS_FAILURE*`) instead of
+dropping them. Update checks now compare `versionName` components (`2.0.2.1` > `2.0.2.0`) instead
+of tag-derived version codes, so a 1.0.x release can no longer be offered to a 2.x install as a
+"newer" downgrade.
+
+Because the bug lives in the copy already installed on the phone, an old build cannot install its
+own fix. Install `Final APK/cinera-v2.0.2.0.apk` manually once; in-app updates work from then on.
 
 ## Settings section
 
@@ -85,10 +111,12 @@ release and debug builds run normally. Every other behaviour is unchanged.
 
 ## Automatic releases
 
-`.github/workflows/release-apk.yml` runs on every push to `main` that changes code. It bumps the
-release version from the last `v1.0.*` tag (`1.0.0 → 1.0.1 → 1.0.2`, `versionCode`
-`1000001 → 1000002 → 1000003`), does a clean `apktool` rebuild of `apktool_out`, signs with
-`cinera.keystore` and publishes the APK to GitHub Releases under the new tag.
+`.github/workflows/release-apk.yml` runs on every push to `main` that changes code. It reads the
+base version from `apktool_out/apktool.yml` (`MAJOR.MINOR.PATCH.BUILD`), bumps `BUILD`, stamps
+`versionName` and a monotonic `versionCode`
+(`MAJOR*1000000 + MINOR*10000 + PATCH*100 + BUILD`), does a clean `apktool` rebuild of
+`apktool_out`, signs with `cinera.keystore` and publishes the APK to GitHub Releases under tag
+`v<versionName>`.
 
 The version is stamped into `apktool_out/apktool.yml` only inside the CI build, so the repository
 keeps its own version; nothing is committed back and the workflow cannot retrigger itself.
@@ -99,5 +127,6 @@ would otherwise ship the previous version.
 
 - Static: manifest, label, version, dex class set, layout wiring, About screen classes and URLs verified in the built APK; signature schemes verified.
 - Static: manifest, label, version, dex class set, layout wiring, About screen classes and URLs verified in the built APK; signature schemes verified; the `g5/j;->j()` patch confirmed in the built dex (returns `0x1`).
-- Runtime: **not yet verified** — no device or emulator was attached at build time. Install with `adb install -r cinera_signed.apk`, then check the app launches, the home badge opens About, and links open.
+- Static (2.0.2.0): `versionCode` 2000200 / `versionName` 2.0.2.0; updater decompiled from the built APK shows `fsync` before stream close and no `session.close()` before `commit`; version comparison is name-based; `REQUEST_INSTALL_PACKAGES` and `UpdateManager$InstallReceiver` present.
+- Runtime: **not yet verified** — no device or emulator was attached at build time. Install with `adb install -r "Final APK/cinera-v2.0.2.0.apk"`, then check the app launches, Settings → App Update downloads and opens the system installer, and the update completes.
 - Known jadx limitation: a few methods in third-party library classes could not be decompiled; their bytecode is in the smali tree.

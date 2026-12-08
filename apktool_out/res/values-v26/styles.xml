@@ -20,7 +20,7 @@
         <item name="android:background">@drawable/chip_dark_bg</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">24.0dp</item>
-        <item name="android:fontFamily">@font/netflix_sans_bold</item>
+        <item name="android:fontFamily">@font/garet_heavy</item>
         <item name="android:letterSpacing">0.04</item>
         <item name="android:paddingHorizontal">8.0dp</item>
     </style>

@@ -25,36 +25,31 @@
 
 .field public tag:Ljava/lang/String;
 
-.field public versionCode:I
-
 
 # direct methods
 .method public constructor <init>()V
     .registers 2
 
-    .line 45
+    .line 57
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 46
+    .line 58
     const-string v0, ""
 
     iput-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;->tag:Ljava/lang/String;
 
-    .line 47
+    .line 59
     iput-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;->name:Ljava/lang/String;
 
-    .line 48
+    .line 60
     iput-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;->apkUrl:Ljava/lang/String;
 
     const/4 v0, 0x0
 
-    .line 49
+    .line 61
     iput-boolean v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;->hasApk:Z
 
-    .line 50
-    iput v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;->versionCode:I
-
-    .line 51
+    .line 62
     iput-boolean v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;->newer:Z
 
     return-void

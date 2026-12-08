@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout android:orientation="vertical" android:paddingBottom="14.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:textSize="19.0sp" android:textColor="#f2f2f2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:text="Explore In Your Language" android:fontFamily="@font/netflix_sans_bold" android:layout_marginStart="16.0dp" />
+    <TextView android:textSize="19.0sp" android:textColor="#f2f2f2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:text="Explore In Your Language" android:fontFamily="@font/garet_heavy" android:layout_marginStart="16.0dp" />
     <androidx.recyclerview.widget.RecyclerView android:id="@id/language_items" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" />
 </LinearLayout>

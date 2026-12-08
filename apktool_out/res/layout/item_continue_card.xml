@@ -8,8 +8,8 @@
     </FrameLayout>
     <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="10.0dp" android:paddingEnd="4.0dp">
         <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
-            <TextView android:textSize="13.0sp" android:textColor="@color/text_primary" android:ellipsize="end" android:id="@id/cw_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:fontFamily="@font/netflix_sans_bold" />
-            <TextView android:textSize="11.0sp" android:textColor="@color/text_tertiary" android:ellipsize="end" android:id="@id/cw_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:maxLines="1" android:fontFamily="@font/netflix_sans_regular" />
+            <TextView android:textSize="13.0sp" android:textColor="@color/text_primary" android:ellipsize="end" android:id="@id/cw_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:fontFamily="@font/garet_heavy" />
+            <TextView android:textSize="11.0sp" android:textColor="@color/text_tertiary" android:ellipsize="end" android:id="@id/cw_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:maxLines="1" android:fontFamily="@font/garet_heavy" />
         </LinearLayout>
         <ImageView android:id="@id/cw_remove" android:padding="6.0dp" android:focusable="true" android:clickable="true" android:layout_width="32.0dp" android:layout_height="32.0dp" android:foreground="?selectableItemBackgroundBorderless" android:src="@drawable/ic_more_vert" android:contentDescription="@null" />
     </LinearLayout>

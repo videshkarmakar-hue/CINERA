@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout android:id="@id/language_card" android:background="@drawable/language_card_bg" android:focusable="true" android:clickable="true" android:layout_width="128.0dp" android:layout_height="72.0dp" android:foreground="?selectableItemBackground" android:layout_marginEnd="10.0dp"
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:textSize="16.0sp" android:textColor="#f2f2f2" android:layout_gravity="center" android:id="@id/language_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/netflix_sans_bold" />
+    <TextView android:textSize="16.0sp" android:textColor="#f2f2f2" android:layout_gravity="center" android:id="@id/language_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/garet_heavy" />
 </FrameLayout>

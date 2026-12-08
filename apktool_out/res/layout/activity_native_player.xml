@@ -34,7 +34,7 @@
         <View android:id="@id/np_panel_scrim" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
         <LinearLayout android:orientation="horizontal" android:background="@drawable/player_panel_bg" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.7">
             <LinearLayout android:orientation="vertical" android:paddingTop="28.0dp" android:paddingBottom="20.0dp" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" android:paddingStart="24.0dp" android:paddingEnd="10.0dp">
-                <TextView android:textSize="17.0sp" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp" android:text="Audio" android:fontFamily="@font/netflix_sans_bold" />
+                <TextView android:textSize="17.0sp" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp" android:text="Audio" android:fontFamily="@font/garet_heavy" />
                 <androidx.core.widget.NestedScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
                     <LinearLayout android:orientation="vertical" android:id="@id/np_audio_options" android:layout_width="match_parent" android:layout_height="wrap_content" />
                 </androidx.core.widget.NestedScrollView>
@@ -42,7 +42,7 @@
             <View android:background="#26ffffff" android:layout_width="1.0dp" android:layout_height="match_parent" android:layout_marginTop="28.0dp" android:layout_marginBottom="28.0dp" android:layout_marginVertical="28.0dp" />
             <LinearLayout android:orientation="vertical" android:paddingTop="28.0dp" android:paddingBottom="20.0dp" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" android:paddingStart="10.0dp" android:paddingEnd="24.0dp">
                 <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp">
-                    <TextView android:textSize="17.0sp" android:textColor="#ffffff" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Subtitle" android:layout_weight="1.0" android:fontFamily="@font/netflix_sans_bold" />
+                    <TextView android:textSize="17.0sp" android:textColor="#ffffff" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Subtitle" android:layout_weight="1.0" android:fontFamily="@font/garet_heavy" />
                     <Switch android:id="@id/np_subtitle_switch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:thumbTint="#ffffff" android:trackTint="#4dffffff" />
                 </LinearLayout>
                 <androidx.core.widget.NestedScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
@@ -53,7 +53,7 @@
     </LinearLayout>
     <LinearLayout android:orientation="horizontal" android:id="@id/np_side_panel" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
         <LinearLayout android:orientation="vertical" android:background="@drawable/player_panel_bg_left" android:paddingTop="28.0dp" android:paddingBottom="20.0dp" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" android:paddingStart="24.0dp" android:paddingEnd="10.0dp">
-            <TextView android:textSize="17.0sp" android:textColor="#ffffff" android:id="@id/np_side_panel_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp" android:fontFamily="@font/netflix_sans_bold" />
+            <TextView android:textSize="17.0sp" android:textColor="#ffffff" android:id="@id/np_side_panel_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp" android:fontFamily="@font/garet_heavy" />
             <androidx.core.widget.NestedScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
                 <LinearLayout android:orientation="vertical" android:id="@id/np_side_panel_options" android:layout_width="match_parent" android:layout_height="wrap_content" />
             </androidx.core.widget.NestedScrollView>

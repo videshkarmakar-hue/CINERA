@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 90
+    .line 84
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$5;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,11 +46,11 @@
 .method public run()V
     .registers 2
 
-    .line 93
+    .line 87
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$5;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->openAppInfo()V
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$200(Lcom/videshkarmakar/cinera/SettingsActivity;)V
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$mopenAppInfo(Lcom/videshkarmakar/cinera/SettingsActivity;)V
 
+    .line 88
     return-void
 .end method
