@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 363
+    .line 367
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public run()V
     .registers 6
 
-    .line 366
+    .line 370
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-virtual {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->getCacheDir()Ljava/io/File;
@@ -57,7 +57,7 @@
 
     move-result-wide v0
 
-    .line 367
+    .line 371
     iget-object v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-virtual {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->getCacheDir()Ljava/io/File;
@@ -66,31 +66,31 @@
 
     invoke-static {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$smdeleteChildren(Ljava/io/File;)V
 
-    .line 368
+    .line 372
     iget-object v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-virtual {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->getExternalCacheDir()Ljava/io/File;
 
     move-result-object v2
 
-    .line 369
+    .line 373
     if-eqz v2, :cond_23
 
-    .line 370
+    .line 374
     invoke-static {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$smdirectorySize(Ljava/io/File;)J
 
     move-result-wide v3
 
     add-long/2addr v0, v3
 
-    .line 371
+    .line 375
     invoke-static {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$smdeleteChildren(Ljava/io/File;)V
 
-    .line 373
+    .line 377
     :cond_23
     nop
 
-    .line 374
+    .line 378
     iget-object v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     new-instance v3, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;
@@ -99,6 +99,6 @@
 
     invoke-virtual {v2, v3}, Lcom/videshkarmakar/cinera/SettingsActivity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 380
+    .line 384
     return-void
 .end method

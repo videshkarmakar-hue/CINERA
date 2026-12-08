@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 73
+    .line 75
     iput-object p1, p0, Lcom/videshkarmakar/cinera/AboutActivity$1;->this$0:Lcom/videshkarmakar/cinera/AboutActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,11 +46,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 76
+    .line 78
     iget-object p1, p0, Lcom/videshkarmakar/cinera/AboutActivity$1;->this$0:Lcom/videshkarmakar/cinera/AboutActivity;
 
     invoke-virtual {p1}, Lcom/videshkarmakar/cinera/AboutActivity;->finish()V
 
-    .line 77
+    .line 79
     return-void
 .end method

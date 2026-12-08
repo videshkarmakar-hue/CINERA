@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 311
+    .line 315
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$7;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     iput-object p2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$7;->val$status:Landroid/widget/TextView;
@@ -58,26 +58,26 @@
 .method public onClick(Landroid/view/View;)V
     .registers 5
 
-    .line 314
+    .line 318
     iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$7;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-static {p1}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$mclearCache(Lcom/videshkarmakar/cinera/SettingsActivity;)V
 
-    .line 315
+    .line 319
     iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$7;->val$status:Landroid/widget/TextView;
 
     const-string v0, "\u2713"
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 316
+    .line 320
     iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$7;->val$status:Landroid/widget/TextView;
 
     const v0, -0xabb9
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 317
+    .line 321
     iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$7;->val$status:Landroid/widget/TextView;
 
     new-instance v0, Lcom/videshkarmakar/cinera/SettingsActivity$7$1;
@@ -88,6 +88,6 @@
 
     invoke-virtual {p1, v0, v1, v2}, Landroid/widget/TextView;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 324
+    .line 328
     return-void
 .end method

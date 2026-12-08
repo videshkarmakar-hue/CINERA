@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 374
+    .line 378
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;->this$1:Lcom/videshkarmakar/cinera/SettingsActivity$8;
 
     iput-wide p2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;->val$freed:J
@@ -58,7 +58,7 @@
 .method public run()V
     .registers 5
 
-    .line 377
+    .line 381
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;->this$1:Lcom/videshkarmakar/cinera/SettingsActivity$8;
 
     iget-object v0, v0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
@@ -95,6 +95,6 @@
 
     invoke-static {v0, v1}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$mtoast(Lcom/videshkarmakar/cinera/SettingsActivity;Ljava/lang/String;)V
 
-    .line 378
+    .line 382
     return-void
 .end method

@@ -100,24 +100,24 @@
 .end method
 
 .method private addClearCacheRow(Landroid/widget/LinearLayout;)V
-    .registers 9
+    .registers 10
 
-    .line 283
+    .line 285
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 284
+    .line 286
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 285
+    .line 287
     const/16 v2, 0x10
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 286
+    .line 288
     const/16 v3, 0x38
 
     invoke-direct {p0, v3}, Lcom/videshkarmakar/cinera/SettingsActivity;->dp(I)I
@@ -126,7 +126,7 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 
-    .line 287
+    .line 289
     invoke-direct {p0, v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->dp(I)I
 
     move-result v3
@@ -145,20 +145,20 @@
 
     invoke-virtual {v0, v3, v4, v5, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 288
+    .line 290
     const/4 v2, 0x1
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 289
+    .line 291
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setFocusable(Z)V
 
-    .line 291
+    .line 293
     new-instance v3, Landroid/util/TypedValue;
 
     invoke-direct {v3}, Landroid/util/TypedValue;-><init>()V
 
-    .line 292
+    .line 294
     invoke-virtual {p0}, Lcom/videshkarmakar/cinera/SettingsActivity;->getTheme()Landroid/content/res/Resources$Theme;
 
     move-result-object v4
@@ -171,38 +171,38 @@
 
     if-eqz v4, :cond_48
 
-    .line 293
+    .line 295
     iget v3, v3, Landroid/util/TypedValue;->resourceId:I
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackgroundResource(I)V
 
-    .line 296
+    .line 298
     :cond_48
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 297
+    .line 299
     const-string v4, "Clear cache"
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 298
+    .line 300
     const v4, -0x1b1e1a
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 299
+    .line 301
     const/high16 v4, 0x41800000    # 16.0f
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 300
+    .line 302
     iget-object v4, p0, Lcom/videshkarmakar/cinera/SettingsActivity;->bodyTypeface:Landroid/graphics/Typeface;
 
     invoke-virtual {v3, v4, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 301
+    .line 303
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v5, -0x2
@@ -211,56 +211,96 @@
 
     invoke-direct {v4, v1, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 303
+    .line 305
     invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 305
+    .line 307
     new-instance v1, Landroid/widget/TextView;
 
     invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 306
+    .line 308
     const-string v3, "\u203a"
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 307
+    .line 309
     const v3, -0x373a36
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 308
+    .line 310
     const/high16 v3, 0x41b00000    # 22.0f
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 309
+    .line 311
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setAlpha(F)V
+
+    .line 312
+    invoke-virtual {v1}, Landroid/widget/TextView;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v6}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    const-wide/16 v4, 0xdc
+
+    invoke-virtual {v3, v4, v5}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    invoke-static {}, Ljava/lang/Math;->random()D
+
+    move-result-wide v4
+
+    const-wide/high16 v6, 0x405e000000000000L    # 120.0
+
+    mul-double v4, v4, v6
+
+    double-to-long v4, v4
+
+    const-wide/16 v6, 0x50
+
+    add-long/2addr v4, v6
+
+    invoke-virtual {v3, v4, v5}, Landroid/view/ViewPropertyAnimator;->setStartDelay(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    .line 313
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 311
+    .line 315
     new-instance v3, Lcom/videshkarmakar/cinera/SettingsActivity$7;
 
     invoke-direct {v3, p0, v1}, Lcom/videshkarmakar/cinera/SettingsActivity$7;-><init>(Lcom/videshkarmakar/cinera/SettingsActivity;Landroid/widget/TextView;)V
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 327
+    .line 331
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 329
+    .line 333
     new-instance v0, Landroid/view/View;
 
     invoke-direct {v0, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 330
+    .line 334
     const v1, -0xcfcfcd
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 331
+    .line 335
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 332
+    .line 336
     invoke-direct {p0, v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->dp(I)I
 
     move-result v3
@@ -273,15 +313,15 @@
 
     invoke-direct {v1, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 331
+    .line 335
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 333
+    .line 337
     return-void
 .end method
 
 .method private addRow(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)V
-    .registers 10
+    .registers 11
 
     .line 239
     new-instance v0, Landroid/widget/LinearLayout;
@@ -421,25 +461,65 @@
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 272
-    invoke-virtual {v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    const/4 p3, 0x0
+
+    invoke-virtual {p2, p3}, Landroid/widget/TextView;->setAlpha(F)V
+
+    .line 273
+    invoke-virtual {p2}, Landroid/widget/TextView;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object p3
+
+    invoke-virtual {p3, v4}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object p3
+
+    const-wide/16 v3, 0xdc
+
+    invoke-virtual {p3, v3, v4}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object p3
+
+    invoke-static {}, Ljava/lang/Math;->random()D
+
+    move-result-wide v3
+
+    const-wide/high16 v5, 0x405e000000000000L    # 120.0
+
+    mul-double v3, v3, v5
+
+    double-to-long v3, v3
+
+    const-wide/16 v5, 0x50
+
+    add-long/2addr v3, v5
+
+    invoke-virtual {p3, v3, v4}, Landroid/view/ViewPropertyAnimator;->setStartDelay(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object p3
+
+    invoke-virtual {p3}, Landroid/view/ViewPropertyAnimator;->start()V
 
     .line 274
-    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 276
+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 278
     new-instance p2, Landroid/view/View;
 
     invoke-direct {p2, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 277
+    .line 279
     const p3, -0xcfcfcd
 
     invoke-virtual {p2, p3}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 278
+    .line 280
     new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 279
+    .line 281
     invoke-direct {p0, v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->dp(I)I
 
     move-result v0
@@ -452,10 +532,10 @@
 
     invoke-direct {p3, v1, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 278
+    .line 280
     invoke-virtual {p1, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 280
+    .line 282
     return-void
 .end method
 
@@ -582,12 +662,12 @@
 .method private clearCache()V
     .registers 3
 
-    .line 362
+    .line 366
     const-string v0, "Clearing cache\u2026"
 
     invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->toast(Ljava/lang/String;)V
 
-    .line 363
+    .line 367
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/videshkarmakar/cinera/SettingsActivity$8;
@@ -596,17 +676,17 @@
 
     invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 
-    .line 381
+    .line 385
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 382
+    .line 386
     return-void
 .end method
 
 .method private static deleteChildren(Ljava/io/File;)V
     .registers 4
 
-    .line 409
+    .line 413
     if-eqz p0, :cond_1d
 
     invoke-virtual {p0}, Ljava/io/File;->exists()Z
@@ -617,19 +697,19 @@
 
     goto :goto_1d
 
-    .line 412
+    .line 416
     :cond_9
     invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object p0
 
-    .line 413
+    .line 417
     if-nez p0, :cond_10
 
-    .line 414
+    .line 418
     return-void
 
-    .line 416
+    .line 420
     :cond_10
     array-length v0, p0
 
@@ -640,19 +720,19 @@
 
     aget-object v2, p0, v1
 
-    .line 417
+    .line 421
     invoke-static {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->deleteRecursive(Ljava/io/File;)V
 
-    .line 416
+    .line 420
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_12
 
-    .line 419
+    .line 423
     :cond_1c
     return-void
 
-    .line 410
+    .line 414
     :cond_1d
     :goto_1d
     return-void
@@ -661,22 +741,22 @@
 .method private static deleteRecursive(Ljava/io/File;)V
     .registers 5
 
-    .line 422
+    .line 426
     invoke-virtual {p0}, Ljava/io/File;->isDirectory()Z
 
     move-result v0
 
     if-eqz v0, :cond_18
 
-    .line 423
+    .line 427
     invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v0
 
-    .line 424
+    .line 428
     if-eqz v0, :cond_18
 
-    .line 425
+    .line 429
     array-length v1, v0
 
     const/4 v2, 0x0
@@ -686,26 +766,26 @@
 
     aget-object v3, v0, v2
 
-    .line 426
+    .line 430
     invoke-static {v3}, Lcom/videshkarmakar/cinera/SettingsActivity;->deleteRecursive(Ljava/io/File;)V
 
-    .line 425
+    .line 429
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_e
 
-    .line 430
+    .line 434
     :cond_18
     invoke-virtual {p0}, Ljava/io/File;->delete()Z
 
-    .line 431
+    .line 435
     return-void
 .end method
 
 .method private static directorySize(Ljava/io/File;)J
     .registers 7
 
-    .line 391
+    .line 395
     const-wide/16 v0, 0x0
 
     if-eqz p0, :cond_2d
@@ -718,7 +798,7 @@
 
     goto :goto_2d
 
-    .line 394
+    .line 398
     :cond_b
     invoke-virtual {p0}, Ljava/io/File;->isFile()Z
 
@@ -726,29 +806,29 @@
 
     if-eqz v2, :cond_16
 
-    .line 395
+    .line 399
     invoke-virtual {p0}, Ljava/io/File;->length()J
 
     move-result-wide v0
 
     return-wide v0
 
-    .line 397
+    .line 401
     :cond_16
     nop
 
-    .line 398
+    .line 402
     invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object p0
 
-    .line 399
+    .line 403
     if-nez p0, :cond_1e
 
-    .line 400
+    .line 404
     return-wide v0
 
-    .line 402
+    .line 406
     :cond_1e
     array-length v2, p0
 
@@ -759,23 +839,23 @@
 
     aget-object v4, p0, v3
 
-    .line 403
+    .line 407
     invoke-static {v4}, Lcom/videshkarmakar/cinera/SettingsActivity;->directorySize(Ljava/io/File;)J
 
     move-result-wide v4
 
     add-long/2addr v0, v4
 
-    .line 402
+    .line 406
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_20
 
-    .line 405
+    .line 409
     :cond_2c
     return-wide v0
 
-    .line 392
+    .line 396
     :cond_2d
     :goto_2d
     return-wide v0
@@ -910,14 +990,14 @@
 .method private static formatSize(J)Ljava/lang/String;
     .registers 7
 
-    .line 434
+    .line 438
     const-wide/16 v0, 0x400
 
     cmp-long v2, p0, v0
 
     if-gez v2, :cond_1a
 
-    .line 435
+    .line 439
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -938,7 +1018,7 @@
 
     return-object p0
 
-    .line 437
+    .line 441
     :cond_1a
     long-to-double p0, p0
 
@@ -948,7 +1028,7 @@
 
     div-double/2addr p0, v0
 
-    .line 438
+    .line 442
     const/4 v2, 0x0
 
     const/4 v3, 0x1
@@ -957,7 +1037,7 @@
 
     if-gez v4, :cond_38
 
-    .line 439
+    .line 443
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     invoke-static {p0, p1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
@@ -976,16 +1056,16 @@
 
     return-object p0
 
-    .line 441
+    .line 445
     :cond_38
     div-double/2addr p0, v0
 
-    .line 442
+    .line 446
     cmpg-double v4, p0, v0
 
     if-gez v4, :cond_4e
 
-    .line 443
+    .line 447
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     invoke-static {p0, p1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
@@ -1004,7 +1084,7 @@
 
     return-object p0
 
-    .line 445
+    .line 449
     :cond_4e
     sget-object v4, Ljava/util/Locale;->US:Ljava/util/Locale;
 
@@ -1087,13 +1167,13 @@
 .method private openAppInfo()V
     .registers 6
 
-    .line 354
+    .line 358
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.settings.APPLICATION_DETAILS_SETTINGS"
 
-    .line 355
+    .line 359
     invoke-virtual {p0}, Lcom/videshkarmakar/cinera/SettingsActivity;->getPackageName()Ljava/lang/String;
 
     move-result-object v2
@@ -1122,24 +1202,24 @@
 
     invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 354
+    .line 358
     invoke-virtual {p0, v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->startActivity(Landroid/content/Intent;)V
     :try_end_25
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_25} :catch_26
 
-    .line 358
+    .line 362
     goto :goto_2c
 
-    .line 356
+    .line 360
     :catch_26
     move-exception v0
 
-    .line 357
+    .line 361
     const-string v0, "Settings are not available on this device"
 
     invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->toast(Ljava/lang/String;)V
 
-    .line 359
+    .line 363
     :goto_2c
     return-void
 .end method
@@ -1147,7 +1227,7 @@
 .method private openNotificationSettings()V
     .registers 6
 
-    .line 339
+    .line 343
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -1155,7 +1235,7 @@
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 340
+    .line 344
     const-string v1, "android.provider.extra.APP_PACKAGE"
 
     invoke-virtual {p0}, Lcom/videshkarmakar/cinera/SettingsActivity;->getPackageName()Ljava/lang/String;
@@ -1164,25 +1244,25 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 341
+    .line 345
     invoke-virtual {p0, v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->startActivity(Landroid/content/Intent;)V
     :try_end_13
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_13} :catch_14
 
-    .line 349
+    .line 353
     goto :goto_41
 
-    .line 342
+    .line 346
     :catch_14
     move-exception v0
 
-    .line 344
+    .line 348
     :try_start_15
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.settings.APPLICATION_DETAILS_SETTINGS"
 
-    .line 345
+    .line 349
     invoke-virtual {p0}, Lcom/videshkarmakar/cinera/SettingsActivity;->getPackageName()Ljava/lang/String;
 
     move-result-object v2
@@ -1211,24 +1291,24 @@
 
     invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 344
+    .line 348
     invoke-virtual {p0, v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->startActivity(Landroid/content/Intent;)V
     :try_end_3a
     .catch Ljava/lang/Exception; {:try_start_15 .. :try_end_3a} :catch_3b
 
-    .line 348
+    .line 352
     goto :goto_41
 
-    .line 346
+    .line 350
     :catch_3b
     move-exception v0
 
-    .line 347
+    .line 351
     const-string v0, "Settings are not available on this device"
 
     invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->toast(Ljava/lang/String;)V
 
-    .line 350
+    .line 354
     :goto_41
     return-void
 .end method
@@ -1305,7 +1385,7 @@
 .method private toast(Ljava/lang/String;)V
     .registers 3
 
-    .line 387
+    .line 391
     const/4 v0, 0x0
 
     invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -1314,7 +1394,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 388
+    .line 392
     return-void
 .end method
 

@@ -42,12 +42,12 @@
 .method private dp(I)I
     .registers 3
 
-    .line 211
+    .line 213
     int-to-float p1, p1
 
     iget v0, p0, Lcom/videshkarmakar/cinera/AboutActivity;->density:F
 
-    mul-float/2addr p1, v0
+    mul-float p1, p1, v0
 
     float-to-int p1, p1
 
@@ -57,7 +57,7 @@
 .method private versionName()Ljava/lang/String;
     .registers 4
 
-    .line 204
+    .line 206
     :try_start_0
     invoke-virtual {p0}, Lcom/videshkarmakar/cinera/AboutActivity;->getPackageManager()Landroid/content/pm/PackageManager;
 
@@ -79,11 +79,11 @@
 
     return-object v0
 
-    .line 205
+    .line 207
     :catch_10
     move-exception v0
 
-    .line 206
+    .line 208
     const-string v0, ""
 
     return-object v0
@@ -307,82 +307,112 @@
     invoke-virtual {v8, v5}, Landroid/widget/TextView;->setFocusable(Z)V
 
     .line 73
+    const/4 v7, 0x0
+
+    invoke-virtual {v8, v7}, Landroid/widget/TextView;->setAlpha(F)V
+
+    .line 74
+    invoke-virtual {v8}, Landroid/widget/TextView;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v7
+
+    const/high16 v12, 0x3f800000    # 1.0f
+
+    invoke-virtual {v7, v12}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v7
+
+    const-wide/16 v12, 0xf0
+
+    invoke-virtual {v7, v12, v13}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v7
+
+    const-wide/16 v12, 0x64
+
+    invoke-virtual {v7, v12, v13}, Landroid/view/ViewPropertyAnimator;->setStartDelay(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    .line 75
     new-instance v7, Lcom/videshkarmakar/cinera/AboutActivity$1;
 
     invoke-direct {v7, v1}, Lcom/videshkarmakar/cinera/AboutActivity$1;-><init>(Lcom/videshkarmakar/cinera/AboutActivity;)V
 
     invoke-virtual {v8, v7}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 79
+    .line 81
     invoke-virtual {v0, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 81
+    .line 83
     new-instance v7, Landroid/widget/TextView;
 
     invoke-direct {v7, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 82
+    .line 84
     const-string v8, "Developer Credits"
 
     invoke-virtual {v7, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 83
+    .line 85
     invoke-virtual {v7, v9}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 84
+    .line 86
     const/high16 v8, 0x41e00000    # 28.0f
 
     invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 85
+    .line 87
     iget-object v8, v1, Lcom/videshkarmakar/cinera/AboutActivity;->displayTypeface:Landroid/graphics/Typeface;
 
     invoke-virtual {v7, v8, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 86
+    .line 88
     const v8, -0x435c28f6    # -0.02f
 
     invoke-virtual {v7, v8}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 87
+    .line 89
     invoke-virtual {v0, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 89
+    .line 91
     iget-object v7, v1, Lcom/videshkarmakar/cinera/AboutActivity;->root:Landroid/widget/LinearLayout;
 
     invoke-virtual {v7, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 92
+    .line 94
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 93
+    .line 95
     const-string v7, "DEVELOPER CREDITS"
 
     invoke-virtual {v0, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 94
+    .line 96
     const v7, -0xabb9
 
     invoke-virtual {v0, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 95
+    .line 97
     const/high16 v8, 0x41400000    # 12.0f
 
     invoke-virtual {v0, v8}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 96
+    .line 98
     iget-object v12, v1, Lcom/videshkarmakar/cinera/AboutActivity;->bodyTypeface:Landroid/graphics/Typeface;
 
     invoke-virtual {v0, v12, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 97
+    .line 99
     const v12, 0x3dcccccd    # 0.1f
 
     invoke-virtual {v0, v12}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 98
+    .line 100
     invoke-direct {v1, v11}, Lcom/videshkarmakar/cinera/AboutActivity;->dp(I)I
 
     move-result v12
@@ -401,20 +431,20 @@
 
     invoke-virtual {v0, v12, v13, v3, v15}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 99
+    .line 101
     iget-object v12, v1, Lcom/videshkarmakar/cinera/AboutActivity;->root:Landroid/widget/LinearLayout;
 
     invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 102
+    .line 104
     new-instance v12, Landroid/widget/LinearLayout;
 
     invoke-direct {v12, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 103
+    .line 105
     invoke-virtual {v12, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 104
+    .line 106
     invoke-virtual {v1}, Lcom/videshkarmakar/cinera/AboutActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -431,24 +461,24 @@
 
     move-result v0
 
-    .line 105
-    if-eqz v0, :cond_145
+    .line 107
+    if-eqz v0, :cond_162
 
     invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->setBackgroundResource(I)V
 
-    .line 106
-    :cond_145
+    .line 108
+    :cond_162
     invoke-virtual {v12, v5}, Landroid/widget/LinearLayout;->setClipToOutline(Z)V
 
-    .line 109
+    .line 111
     new-instance v8, Landroid/widget/FrameLayout;
 
     invoke-direct {v8, v1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 110
+    .line 112
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 111
+    .line 113
     const/16 v13, 0xc8
 
     invoke-direct {v1, v13}, Lcom/videshkarmakar/cinera/AboutActivity;->dp(I)I
@@ -459,30 +489,30 @@
 
     invoke-direct {v0, v15, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 110
+    .line 112
     invoke-virtual {v8, v0}, Landroid/widget/FrameLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 113
+    .line 115
     new-instance v13, Landroid/widget/ImageView;
 
     invoke-direct {v13, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 114
+    .line 116
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v0, v15, v15}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v13, v0}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 116
+    .line 118
     sget-object v0, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v13, v0}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 118
+    .line 120
     const v11, -0xe4e4e2
 
-    :try_start_171
+    :try_start_18e
     invoke-virtual {v1}, Lcom/videshkarmakar/cinera/AboutActivity;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object v0
@@ -493,55 +523,55 @@
 
     move-result-object v0
 
-    .line 119
+    .line 121
     invoke-static {v0}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;)Landroid/graphics/Bitmap;
 
     move-result-object v14
 
-    .line 120
-    if-eqz v14, :cond_185
+    .line 122
+    if-eqz v14, :cond_1a2
 
     invoke-virtual {v13, v14}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    goto :goto_188
-
-    .line 121
-    :cond_185
-    invoke-virtual {v13, v11}, Landroid/widget/ImageView;->setBackgroundColor(I)V
-
-    .line 122
-    :goto_188
-    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
-    :try_end_18b
-    .catch Ljava/lang/Exception; {:try_start_171 .. :try_end_18b} :catch_18c
-
-    .line 125
-    goto :goto_190
+    goto :goto_1a5
 
     .line 123
-    :catch_18c
-    move-exception v0
-
-    .line 124
+    :cond_1a2
     invoke-virtual {v13, v11}, Landroid/widget/ImageView;->setBackgroundColor(I)V
 
+    .line 124
+    :goto_1a5
+    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
+    :try_end_1a8
+    .catch Ljava/lang/Exception; {:try_start_18e .. :try_end_1a8} :catch_1a9
+
+    .line 127
+    goto :goto_1ad
+
+    .line 125
+    :catch_1a9
+    move-exception v0
+
     .line 126
-    :goto_190
+    invoke-virtual {v13, v11}, Landroid/widget/ImageView;->setBackgroundColor(I)V
+
+    .line 128
+    :goto_1ad
     invoke-virtual {v8, v13}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 129
+    .line 131
     new-instance v0, Landroid/view/View;
 
     invoke-direct {v0, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 130
+    .line 132
     new-instance v11, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v11, v15, v15}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v0, v11}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 132
+    .line 134
     new-instance v11, Landroid/graphics/drawable/GradientDrawable;
 
     sget-object v13, Landroid/graphics/drawable/GradientDrawable$Orientation;->TOP_BOTTOM:Landroid/graphics/drawable/GradientDrawable$Orientation;
@@ -556,24 +586,24 @@
 
     invoke-direct {v11, v13, v14}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
 
-    .line 134
+    .line 136
     invoke-virtual {v0, v11}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 135
+    .line 137
     invoke-virtual {v8, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 137
+    .line 139
     invoke-virtual {v12, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 140
+    .line 142
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 141
+    .line 143
     invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 142
+    .line 144
     invoke-direct {v1, v2}, Lcom/videshkarmakar/cinera/AboutActivity;->dp(I)I
 
     move-result v8
@@ -592,28 +622,28 @@
 
     invoke-virtual {v0, v8, v11, v13, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 144
+    .line 146
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 145
+    .line 147
     const-string v8, "Videsh Karmakar"
 
     invoke-virtual {v2, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 146
+    .line 148
     invoke-virtual {v2, v9}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 147
+    .line 149
     invoke-virtual {v2, v10}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 148
+    .line 150
     iget-object v8, v1, Lcom/videshkarmakar/cinera/AboutActivity;->displayTypeface:Landroid/graphics/Typeface;
 
     invoke-virtual {v2, v8, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 149
+    .line 151
     const/4 v8, 0x2
 
     invoke-direct {v1, v8}, Lcom/videshkarmakar/cinera/AboutActivity;->dp(I)I
@@ -622,33 +652,33 @@
 
     invoke-virtual {v2, v3, v3, v3, v9}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 150
+    .line 152
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 152
+    .line 154
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 153
+    .line 155
     const-string v9, "Developer & Designer"
 
     invoke-virtual {v2, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 154
+    .line 156
     invoke-virtual {v2, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 155
+    .line 157
     const/high16 v7, 0x41600000    # 14.0f
 
     invoke-virtual {v2, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 156
+    .line 158
     iget-object v9, v1, Lcom/videshkarmakar/cinera/AboutActivity;->bodyTypeface:Landroid/graphics/Typeface;
 
     invoke-virtual {v2, v9, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 157
+    .line 159
     const/16 v9, 0xc
 
     invoke-direct {v1, v9}, Lcom/videshkarmakar/cinera/AboutActivity;->dp(I)I
@@ -657,33 +687,33 @@
 
     invoke-virtual {v2, v3, v3, v3, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 158
+    .line 160
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 160
+    .line 162
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 161
+    .line 163
     const-string v9, "Building CIN\u00c9RA \u2014 a cinema experience for everyone."
 
     invoke-virtual {v2, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 162
+    .line 164
     const v9, -0x373a36
 
     invoke-virtual {v2, v9}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 163
+    .line 165
     invoke-virtual {v2, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 164
+    .line 166
     iget-object v7, v1, Lcom/videshkarmakar/cinera/AboutActivity;->bodyTypeface:Landroid/graphics/Typeface;
 
     invoke-virtual {v2, v7}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 165
+    .line 167
     const/4 v7, 0x4
 
     invoke-direct {v1, v7}, Lcom/videshkarmakar/cinera/AboutActivity;->dp(I)I
@@ -692,34 +722,34 @@
 
     int-to-float v7, v9
 
-    const/high16 v9, 0x3f800000    # 1.0f
+    const/high16 v15, 0x3f800000    # 1.0f
 
-    invoke-virtual {v2, v7, v9}, Landroid/widget/TextView;->setLineSpacing(FF)V
+    invoke-virtual {v2, v7, v15}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 166
+    .line 168
     invoke-direct {v1, v6}, Lcom/videshkarmakar/cinera/AboutActivity;->dp(I)I
 
     move-result v6
 
     invoke-virtual {v2, v3, v3, v3, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 167
+    .line 169
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 170
+    .line 172
     new-instance v2, Landroid/view/View;
 
     invoke-direct {v2, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 171
+    .line 173
     const v6, -0xcfcfcd
 
     invoke-virtual {v2, v6}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 172
+    .line 174
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 173
+    .line 175
     invoke-direct {v1, v5}, Lcom/videshkarmakar/cinera/AboutActivity;->dp(I)I
 
     move-result v7
@@ -732,30 +762,30 @@
 
     invoke-direct {v6, v7, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 172
+    .line 174
     invoke-virtual {v0, v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 175
+    .line 177
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 176
-    new-instance v5, Ljava/lang/StringBuilder;
-
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v6, "Version "
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    .line 178
+    invoke-direct {v1}, Lcom/videshkarmakar/cinera/AboutActivity;->versionName()Ljava/lang/String;
 
     move-result-object v5
 
-    invoke-direct {v1}, Lcom/videshkarmakar/cinera/AboutActivity;->versionName()Ljava/lang/String;
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v7, "Version "
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v6
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v5
 
@@ -765,22 +795,22 @@
 
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 177
+    .line 179
     const v5, -0x6d6f6c
 
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 178
+    .line 180
     const/high16 v6, 0x41500000    # 13.0f
 
     invoke-virtual {v2, v6}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 179
+    .line 181
     iget-object v6, v1, Lcom/videshkarmakar/cinera/AboutActivity;->bodyTypeface:Landroid/graphics/Typeface;
 
     invoke-virtual {v2, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 180
+    .line 182
     const/16 v9, 0xc
 
     invoke-direct {v1, v9}, Lcom/videshkarmakar/cinera/AboutActivity;->dp(I)I
@@ -793,38 +823,38 @@
 
     invoke-virtual {v2, v3, v6, v3, v7}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 181
+    .line 183
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 183
+    .line 185
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 184
+    .line 186
     const-string v6, "\u00a9 2026 CIN\u00c9RA. All rights reserved."
 
     invoke-virtual {v2, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 185
+    .line 187
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 186
+    .line 188
     const/high16 v5, 0x41400000    # 12.0f
 
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 187
+    .line 189
     iget-object v5, v1, Lcom/videshkarmakar/cinera/AboutActivity;->bodyTypeface:Landroid/graphics/Typeface;
 
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 188
+    .line 190
     const/16 v5, 0x11
 
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 189
+    .line 191
     const/16 v5, 0x8
 
     invoke-direct {v1, v5}, Lcom/videshkarmakar/cinera/AboutActivity;->dp(I)I
@@ -833,13 +863,13 @@
 
     invoke-virtual {v2, v3, v5, v3, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 190
+    .line 192
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 192
+    .line 194
     invoke-virtual {v12, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 194
+    .line 196
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x2
@@ -848,7 +878,7 @@
 
     invoke-direct {v0, v7, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 196
+    .line 198
     const/4 v7, 0x4
 
     invoke-direct {v1, v7}, Lcom/videshkarmakar/cinera/AboutActivity;->dp(I)I
@@ -857,14 +887,14 @@
 
     iput v2, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 197
+    .line 199
     iget-object v2, v1, Lcom/videshkarmakar/cinera/AboutActivity;->root:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v12, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 199
+    .line 201
     invoke-virtual {v1, v4}, Lcom/videshkarmakar/cinera/AboutActivity;->setContentView(Landroid/view/View;)V
 
-    .line 200
+    .line 202
     return-void
 .end method

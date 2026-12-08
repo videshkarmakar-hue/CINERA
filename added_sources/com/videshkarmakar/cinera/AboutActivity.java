@@ -70,6 +70,8 @@ public class AboutActivity extends Activity {
         back.setPadding(dp(4), dp(4), dp(12), dp(4));
         back.setClickable(true);
         back.setFocusable(true);
+        back.setAlpha(0f);
+        back.animate().alpha(1f).setDuration(240).setStartDelay(100).start();
         back.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
