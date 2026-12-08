@@ -106,13 +106,52 @@ public class SettingsActivity extends Activity {
         // APP INFO
         section("APP INFO");
         LinearLayout infoCard = card();
-        TextView infoItem = new TextView(this);
-        infoItem.setText("CINÉRA (The Movie App)");
-        infoItem.setTextColor(TEXT);
-        infoItem.setTextSize(16);
-        infoItem.setTypeface(bodyTypeface);
-        infoItem.setPadding(dp(16), dp(16), dp(16), dp(16));
-        infoCard.addView(infoItem);
+        infoCard.setPadding(dp(16), dp(16), dp(16), dp(16));
+
+        TextView infoTitle = new TextView(this);
+        infoTitle.setText("CINÉRA — Your Ultimate World of Entertainment.");
+        infoTitle.setTextColor(TEXT);
+        infoTitle.setTextSize(18);
+        infoTitle.setTypeface(displayTypeface, Typeface.BOLD);
+        infoTitle.setPadding(0, 0, 0, dp(8));
+        infoCard.addView(infoTitle);
+
+        body(infoCard, "Welcome to CINÉRA, an all-in-one digital entertainment destination designed to bring movies, web series, live television, sports and offline entertainment together in one seamless platform.", SUB, 13, false);
+        body(infoCard, "Experience entertainment without boundaries. Explore an extensive collection of movies and series, enjoy live television, follow exciting sports entertainment, and download your favorite movies and series to enjoy later, even when you're offline.", SUB, 13, false);
+        body(infoCard, "With a modern interface, convenient navigation and an immersive streaming experience, CINÉRA makes discovering and enjoying entertainment easier than ever.", SUB, 13, false);
+
+        label(infoCard, "FEATURES & ENTERTAINMENT");
+        feature(infoCard, "Movies Collection", "Discover movies across different genres, categories and languages. Explore cinematic experiences and find something exciting to watch.");
+        feature(infoCard, "Web Series & TV Shows", "Enjoy engaging stories, entertaining series and episodic content, all in one place.");
+        feature(infoCard, "Live Television", "Watch available live TV channels and stay connected with your favorite television entertainment.");
+        feature(infoCard, "Live Sports", "Experience the excitement of sports entertainment with available live sports coverage and programming.");
+        feature(infoCard, "Download & Watch Offline", "Download your favorite movies and series (where supported) and enjoy your selected entertainment anytime, without requiring an active internet connection.");
+        feature(infoCard, "Free Streaming Experience", "Explore available entertainment without subscription fees, making your viewing experience more accessible.");
+        feature(infoCard, "Modern User Interface", "Enjoy a clean, elegant and user-friendly interface designed for smooth navigation and convenient content discovery.");
+
+        label(infoCard, "OUR VISION");
+        body(infoCard, "At CINÉRA, our vision is to bring different forms of digital entertainment together under one roof. We believe entertainment should be convenient, accessible and enjoyable.", SUB, 13, false);
+        body(infoCard, "From cinematic masterpieces to engaging web series, live television and thrilling sports entertainment, CINÉRA aims to make every viewing moment special.", SUB, 13, false);
+
+        label(infoCard, "ENTERTAINMENT, REIMAGINED.");
+        body(infoCard, "Whether you want to discover a new movie, binge-watch your favorite series, enjoy live television, follow sports or download entertainment for offline viewing, CINÉRA brings your entertainment experience together.", SUB, 13, false);
+        TextView infoHighlight = new TextView(this);
+        infoHighlight.setText("One Platform. Multiple Experiences. Endless Entertainment.");
+        infoHighlight.setTextColor(TEXT);
+        infoHighlight.setTextSize(14);
+        infoHighlight.setTypeface(bodyTypeface, Typeface.BOLD);
+        infoHighlight.setPadding(0, dp(4), 0, dp(12));
+        infoCard.addView(infoHighlight);
+
+        TextView infoFooter = new TextView(this);
+        infoFooter.setText("CIN\u00C9RA\nSTREAM \u2022 DISCOVER \u2022 DOWNLOAD \u2022 ENJOY\nYour Entertainment. Your Choice. Your CIN\u00C9RA.");
+        infoFooter.setTextColor(MUTED);
+        infoFooter.setTextSize(12);
+        infoFooter.setTypeface(bodyTypeface);
+        infoFooter.setGravity(Gravity.CENTER);
+        infoFooter.setPadding(0, dp(8), 0, dp(4));
+        infoCard.addView(infoFooter);
+
         root.addView(infoCard, cardLp());
 
         setContentView(scroll);
@@ -133,6 +172,52 @@ public class SettingsActivity extends Activity {
         header.setLetterSpacing(0.1f);
         header.setPadding(dp(4), dp(18), 0, dp(6));
         root.addView(header);
+    }
+
+    private void body(LinearLayout parent, String text, int color, int size, boolean bold) {
+        TextView t = new TextView(this);
+        t.setText(text);
+        t.setTextColor(color);
+        t.setTextSize(size);
+        t.setTypeface(bodyTypeface, bold ? Typeface.BOLD : Typeface.NORMAL);
+        t.setLineSpacing(dp(4), 1f);
+        t.setPadding(0, 0, 0, dp(8));
+        parent.addView(t);
+    }
+
+    private void label(LinearLayout parent, String text) {
+        TextView t = new TextView(this);
+        t.setText(text);
+        t.setTextColor(ACCENT);
+        t.setTextSize(12);
+        t.setTypeface(bodyTypeface, Typeface.BOLD);
+        t.setLetterSpacing(0.1f);
+        t.setPadding(0, dp(12), 0, dp(6));
+        parent.addView(t);
+    }
+
+    private void feature(LinearLayout parent, String title, String desc) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setPadding(0, dp(4), 0, dp(8));
+
+        TextView t = new TextView(this);
+        t.setText(title);
+        t.setTextColor(TEXT);
+        t.setTextSize(14);
+        t.setTypeface(bodyTypeface, Typeface.BOLD);
+        t.setPadding(0, 0, 0, dp(2));
+        row.addView(t);
+
+        TextView d = new TextView(this);
+        d.setText(desc);
+        d.setTextColor(SUB);
+        d.setTextSize(13);
+        d.setTypeface(bodyTypeface);
+        d.setLineSpacing(dp(3), 1f);
+        row.addView(d);
+
+        parent.addView(row);
     }
 
     private LinearLayout card() {

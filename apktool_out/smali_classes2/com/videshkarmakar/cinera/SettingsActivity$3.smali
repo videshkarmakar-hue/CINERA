@@ -24,7 +24,6 @@
 # direct methods
 .method constructor <init>(Lcom/videshkarmakar/cinera/SettingsActivity;)V
     .registers 2
-    .param p1, "this$0"    # Lcom/videshkarmakar/cinera/SettingsActivity;
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010

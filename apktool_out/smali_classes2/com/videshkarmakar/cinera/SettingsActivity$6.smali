@@ -18,15 +18,12 @@
 
 
 # instance fields
-.field final synthetic this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
-
 .field final synthetic val$action:Ljava/lang/Runnable;
 
 
 # direct methods
 .method constructor <init>(Lcom/videshkarmakar/cinera/SettingsActivity;Ljava/lang/Runnable;)V
     .registers 3
-    .param p1, "this$0"    # Lcom/videshkarmakar/cinera/SettingsActivity;
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
@@ -44,10 +41,8 @@
         }
     .end annotation
 
-    .line 167
+    .line 252
     iput-object p2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$6;->val$action:Ljava/lang/Runnable;
-
-    iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$6;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -57,14 +52,13 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 3
-    .param p1, "v"    # Landroid/view/View;
+    .registers 2
 
-    .line 170
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$6;->val$action:Ljava/lang/Runnable;
+    .line 255
+    iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$6;->val$action:Ljava/lang/Runnable;
 
-    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
+    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 171
+    .line 256
     return-void
 .end method

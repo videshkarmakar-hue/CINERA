@@ -26,7 +26,6 @@
 # direct methods
 .method constructor <init>(Lcom/videshkarmakar/cinera/SettingsActivity$8;J)V
     .registers 4
-    .param p1, "this$1"    # Lcom/videshkarmakar/cinera/SettingsActivity$8;
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
@@ -44,10 +43,10 @@
         }
     .end annotation
 
-    .line 289
-    iput-wide p2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;->val$freed:J
-
+    .line 374
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;->this$1:Lcom/videshkarmakar/cinera/SettingsActivity$8;
+
+    iput-wide p2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;->val$freed:J
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -59,7 +58,7 @@
 .method public run()V
     .registers 5
 
-    .line 292
+    .line 377
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;->this$1:Lcom/videshkarmakar/cinera/SettingsActivity$8;
 
     iget-object v0, v0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
@@ -96,6 +95,6 @@
 
     invoke-static {v0, v1}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$mtoast(Lcom/videshkarmakar/cinera/SettingsActivity;Ljava/lang/String;)V
 
-    .line 293
+    .line 378
     return-void
 .end method
