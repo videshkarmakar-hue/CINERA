@@ -498,7 +498,7 @@
     .line 191
     :array_1
     .array-data 4
-        0x3f19999a    # 0.6f
+        0x3f75c28f    # 0.96f
         0x3f800000    # 1.0f
     .end array-data
 
@@ -512,7 +512,7 @@
     .line 199
     :array_2
     .array-data 4
-        0x3f19999a    # 0.6f
+        0x3f75c28f    # 0.96f
         0x3f800000    # 1.0f
     .end array-data
 
