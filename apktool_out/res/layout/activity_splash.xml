@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Full-bleed hero artwork (animated: fade + subtle scale) -->
+    <!-- Hero image: the one bright element (fades + subtle scale on load) -->
     <ImageView
         android:id="@+id/splash_icon"
         android:layout_width="match_parent"
@@ -13,110 +13,63 @@
         android:scaleType="centerCrop"
         android:alpha="0" />
 
-    <!-- Top subtle vignette -->
+    <!-- Quiet bottom scrim for text legibility only -->
     <View
         android:layout_width="match_parent"
-        android:layout_height="128dp"
-        android:background="@drawable/splash_vignette_top" />
+        android:layout_height="160dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/splash_scrim_bottom_min" />
 
-    <!-- Bottom scrim for text legibility -->
+    <!-- Single lockup + one primary action -->
     <LinearLayout
+        android:id="@+id/splash_wordmark"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:background="@drawable/splash_scrim_bottom" />
-    </LinearLayout>
-
-    <!-- Bottom brand lockup, action & credit -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="bottom|center_horizontal"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
         android:orientation="vertical"
-        android:paddingLeft="24dp"
-        android:paddingRight="24dp"
-        android:paddingBottom="48dp">
+        android:gravity="center_horizontal"
+        android:paddingLeft="32dp"
+        android:paddingRight="32dp"
+        android:paddingBottom="56dp"
+        android:alpha="0">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/afacad_flux"
+            android:textStyle="bold"
+            android:text="CINÉRA"
+            android:textColor="@color/cinera_on_surface"
+            android:textSize="40sp"
+            android:letterSpacing="-0.02" />
 
         <LinearLayout
-            android:id="@+id/splash_wordmark"
+            android:id="@+id/explore_button"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:alpha="0">
+            android:layout_height="48dp"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/btn_splash_explore"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingLeft="24dp"
+            android:paddingRight="24dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/afacad_flux"
-                android:textStyle="bold"
-                android:text="CINÉRA"
-                android:textColor="@color/cinera_on_surface"
-                android:textSize="44sp"
-                android:letterSpacing="-0.02" />
-
-            <View
-                android:layout_width="32dp"
-                android:layout_height="2dp"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/splash_accent_line" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
-
-            <LinearLayout
-                android:id="@+id/explore_button"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="@drawable/btn_splash_explore"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:paddingLeft="24dp"
-                android:paddingRight="24dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/instrument_sans"
-                    android:textStyle="bold"
-                    android:text="Explore"
-                    android:textColor="@color/cinera_background"
-                    android:textSize="15sp" />
-
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:layout_marginLeft="8dp"
-                    android:src="@drawable/ic_splash_arrow" />
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
                 android:fontFamily="@font/instrument_sans"
-                android:letterSpacing="0.08"
-                android:text="© Crafted by Videsh KARMAKAR"
-                android:textAllCaps="true"
-                android:textColor="@color/cinera_on_surface_variant"
-                android:textSize="11sp" />
+                android:textStyle="bold"
+                android:text="Explore"
+                android:textColor="@color/cinera_background"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginLeft="8dp"
+                android:src="@drawable/ic_splash_arrow" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>
