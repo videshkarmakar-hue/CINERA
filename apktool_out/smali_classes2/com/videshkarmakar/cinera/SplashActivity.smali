@@ -465,6 +465,13 @@
     .line 177
     .line 178
     invoke-virtual {v0}, Landroid/animation/AnimatorSet;->start()V
+    .line 178
+    const v0, 0x7f0a032b
+    invoke-virtual {p0, v0}, Landroidx/appcompat/app/AppCompatActivity;->findViewById(I)Landroid/view/View;
+    move-result-object v0
+    new-instance v1, Lcom/videshkarmakar/cinera/SplashActivity$b;
+    invoke-direct {v1, p0}, Lcom/videshkarmakar/cinera/SplashActivity$b;-><init>(Lcom/videshkarmakar/cinera/SplashActivity;)V
+    invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 179
     .line 180

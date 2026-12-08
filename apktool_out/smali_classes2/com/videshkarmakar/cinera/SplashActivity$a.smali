@@ -60,48 +60,9 @@
 .end method
 
 .method public onAnimationEnd(Landroid/animation/Animator;)V
-    .locals 4
+    .locals 0
 
     .line 1
-    new-instance p1, Landroid/os/Handler;
-
-    .line 2
-    .line 3
-    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
-
-    .line 4
-    .line 5
-    .line 6
-    move-result-object v0
-
-    .line 7
-    invoke-direct {p1, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
-
-    .line 8
-    .line 9
-    .line 10
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashActivity$a;->a:Lcom/videshkarmakar/cinera/SplashActivity;
-
-    .line 11
-    .line 12
-    new-instance v1, Lg5/ba;
-
-    .line 13
-    .line 14
-    invoke-direct {v1, v0}, Lg5/ba;-><init>(Lcom/videshkarmakar/cinera/SplashActivity;)V
-
-    .line 15
-    .line 16
-    .line 17
-    const-wide/16 v2, 0x15e
-
-    .line 18
-    .line 19
-    invoke-virtual {p1, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
-
-    .line 20
-    .line 21
-    .line 22
     return-void
 .end method
 

@@ -4870,6 +4870,7 @@
     <public type="id" name="splash_icon" id="0x7f0a0328" />
     <public type="id" name="splash_wordmark" id="0x7f0a0329" />
     <public type="id" name="splashscreen_icon_view" id="0x7f0a032a" />
+    <public type="id" name="explore_button" id="0x7f0a032b" />
     <public type="id" name="spline" id="0x7f0a032b" />
     <public type="id" name="split_action_bar" id="0x7f0a032c" />
     <public type="id" name="spread" id="0x7f0a032d" />

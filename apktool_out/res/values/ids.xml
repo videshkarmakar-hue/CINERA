@@ -811,6 +811,7 @@
     <id name="splash_icon" />
     <id name="splash_wordmark" />
     <id name="splashscreen_icon_view" />
+    <id name="explore_button" />
     <id name="spline" />
     <id name="split_action_bar" />
     <id name="spread" />
