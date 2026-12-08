@@ -3,12 +3,12 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/videshkarmakar/cinera/SettingsActivity;->addClearCacheRow()V
+    value = Lcom/videshkarmakar/cinera/SettingsActivity;->clearCache()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,33 +20,21 @@
 # instance fields
 .field final synthetic this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-.field final synthetic val$status:Landroid/widget/TextView;
-
 
 # direct methods
-.method constructor <init>(Lcom/videshkarmakar/cinera/SettingsActivity;Landroid/widget/TextView;)V
-    .registers 3
+.method constructor <init>(Lcom/videshkarmakar/cinera/SettingsActivity;)V
+    .registers 2
     .param p1, "this$0"    # Lcom/videshkarmakar/cinera/SettingsActivity;
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
-            0x8010,
-            0x1010
+            0x8010
         }
         names = {
-            null,
             null
         }
     .end annotation
 
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
-
-    .line 202
-    iput-object p2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$status:Landroid/widget/TextView;
-
+    .line 278
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -56,42 +44,65 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 6
-    .param p1, "v"    # Landroid/view/View;
+.method public run()V
+    .registers 8
 
-    .line 205
+    .line 281
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$mclearCache(Lcom/videshkarmakar/cinera/SettingsActivity;)V
+    invoke-virtual {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->getCacheDir()Ljava/io/File;
 
-    .line 206
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$status:Landroid/widget/TextView;
+    move-result-object v0
 
-    const-string v1, "\u2713"
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$smdirectorySize(Ljava/io/File;)J
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    move-result-wide v0
 
-    .line 207
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$status:Landroid/widget/TextView;
+    .line 282
+    .local v0, "before":J
+    iget-object v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    const v1, -0x1af6ec
+    invoke-virtual {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->getCacheDir()Ljava/io/File;
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+    move-result-object v2
 
-    .line 208
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$status:Landroid/widget/TextView;
+    invoke-static {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$smdeleteChildren(Ljava/io/File;)V
 
-    new-instance v1, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;
+    .line 283
+    iget-object v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    iget-object v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$status:Landroid/widget/TextView;
+    invoke-virtual {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->getExternalCacheDir()Ljava/io/File;
 
-    invoke-direct {v1, p0, v2}, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;-><init>(Lcom/videshkarmakar/cinera/SettingsActivity$8;Landroid/widget/TextView;)V
+    move-result-object v2
 
-    const-wide/16 v2, 0x640
+    .line 284
+    .local v2, "external":Ljava/io/File;
+    if-eqz v2, :cond_23
 
-    invoke-virtual {v0, v1, v2, v3}, Landroid/widget/TextView;->postDelayed(Ljava/lang/Runnable;J)Z
+    .line 285
+    invoke-static {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$smdirectorySize(Ljava/io/File;)J
 
-    .line 215
+    move-result-wide v3
+
+    add-long/2addr v0, v3
+
+    .line 286
+    invoke-static {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$smdeleteChildren(Ljava/io/File;)V
+
+    .line 288
+    :cond_23
+    move-wide v3, v0
+
+    .line 289
+    .local v3, "freed":J
+    iget-object v5, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
+
+    new-instance v6, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;
+
+    invoke-direct {v6, p0, v3, v4}, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;-><init>(Lcom/videshkarmakar/cinera/SettingsActivity$8;J)V
+
+    invoke-virtual {v5, v6}, Lcom/videshkarmakar/cinera/SettingsActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    .line 295
     return-void
 .end method

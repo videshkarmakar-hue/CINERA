@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 61
+    .line 79
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$2;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,7 +47,7 @@
 .method public run()V
     .registers 5
 
-    .line 64
+    .line 82
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$2;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     new-instance v1, Landroid/content/Intent;
@@ -60,6 +60,6 @@
 
     invoke-virtual {v0, v1}, Lcom/videshkarmakar/cinera/SettingsActivity;->startActivity(Landroid/content/Intent;)V
 
-    .line 65
+    .line 83
     return-void
 .end method
