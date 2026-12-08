@@ -32,6 +32,7 @@
 # direct methods
 .method constructor <init>(Lcom/videshkarmakar/cinera/UpdateManager$3;Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$Callback;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Ljava/lang/String;)V
     .registers 6
+    .param p1, "this$0"    # Lcom/videshkarmakar/cinera/UpdateManager$3;
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
@@ -55,7 +56,7 @@
         }
     .end annotation
 
-    .line 168
+    .line 172
     iput-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$activity:Landroid/app/Activity;
 
     iput-object p3, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$callback:Lcom/videshkarmakar/cinera/UpdateManager$Callback;
@@ -76,14 +77,14 @@
 .method public run()V
     .registers 4
 
-    .line 171
+    .line 175
     iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$activity:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
 
     move-result v0
 
-    if-nez v0, :cond_1a
+    if-nez v0, :cond_1b
 
     iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$activity:Landroid/app/Activity;
 
@@ -93,9 +94,9 @@
 
     if-eqz v0, :cond_11
 
-    goto :goto_1a
+    goto :goto_1b
 
-    .line 174
+    .line 178
     :cond_11
     iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$3$1;->val$callback:Lcom/videshkarmakar/cinera/UpdateManager$Callback;
 
@@ -105,7 +106,11 @@
 
     invoke-interface {v0, v1, v2}, Lcom/videshkarmakar/cinera/UpdateManager$Callback;->onComplete(Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Ljava/lang/String;)V
 
-    :cond_1a
-    :goto_1a
+    .line 179
+    return-void
+
+    .line 176
+    :cond_1b
+    :goto_1b
     return-void
 .end method

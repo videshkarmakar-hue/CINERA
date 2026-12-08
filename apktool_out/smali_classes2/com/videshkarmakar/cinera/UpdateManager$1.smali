@@ -24,7 +24,7 @@
 
 
 # direct methods
-.method constructor <init>(ZLandroid/app/Activity;)V
+.method constructor <init>(Landroid/app/Activity;Z)V
     .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -33,9 +33,9 @@
     .end annotation
 
     .line 103
-    iput-boolean p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$1;->val$manual:Z
+    iput-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$1;->val$activity:Landroid/app/Activity;
 
-    iput-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$1;->val$activity:Landroid/app/Activity;
+    iput-boolean p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$1;->val$manual:Z
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -45,52 +45,72 @@
 
 # virtual methods
 .method public onComplete(Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Ljava/lang/String;)V
-    .registers 4
-
-    const/4 p2, 0x0
+    .registers 6
+    .param p1, "info"    # Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
+    .param p2, "error"    # Ljava/lang/String;
 
     .line 106
-    # setter for: Lcom/videshkarmakar/cinera/UpdateManager;->checking:Z
-    invoke-static {p2}, Lcom/videshkarmakar/cinera/UpdateManager;->access$002(Z)Z
+    const/4 v0, 0x0
 
-    if-eqz p1, :cond_13
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/UpdateManager;->-$$Nest$sfputchecking(Z)V
 
     .line 107
-    iget-boolean v0, p1, Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;->newer:Z
-
-    if-nez v0, :cond_b
-
-    goto :goto_13
-
-    .line 113
-    :cond_b
-    iget-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$1;->val$activity:Landroid/app/Activity;
-
-    iget-boolean v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$1;->val$manual:Z
-
-    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->showUpdateDialog(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
-    invoke-static {p2, p1, v0}, Lcom/videshkarmakar/cinera/UpdateManager;->access$100(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
-
-    return-void
+    if-eqz p2, :cond_12
 
     .line 108
-    :cond_13
-    :goto_13
-    iget-boolean p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$1;->val$manual:Z
+    iget-object v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$1;->val$activity:Landroid/app/Activity;
 
-    if-eqz p1, :cond_22
+    const-string v2, "Could not check for updates. Please try again."
+
+    invoke-static {v1, v2, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
     .line 109
-    iget-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$1;->val$activity:Landroid/app/Activity;
+    return-void
 
-    const-string v0, "You are using the latest version of CIN?RA"
+    .line 111
+    :cond_12
+    if-eqz p1, :cond_21
 
-    invoke-static {p1, v0, p2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    iget-boolean v1, p1, Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;->newer:Z
 
-    move-result-object p1
+    if-nez v1, :cond_19
 
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+    goto :goto_21
 
-    :cond_22
+    .line 117
+    :cond_19
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$1;->val$activity:Landroid/app/Activity;
+
+    iget-boolean v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$1;->val$manual:Z
+
+    invoke-static {v0, p1, v1}, Lcom/videshkarmakar/cinera/UpdateManager;->-$$Nest$smshowUpdateDialog(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
+
+    .line 118
+    return-void
+
+    .line 112
+    :cond_21
+    :goto_21
+    iget-boolean v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$1;->val$manual:Z
+
+    if-eqz v1, :cond_30
+
+    .line 113
+    iget-object v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$1;->val$activity:Landroid/app/Activity;
+
+    const-string v2, "You are using the latest version of CIN\u00c9RA"
+
+    invoke-static {v1, v2, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    .line 115
+    :cond_30
     return-void
 .end method

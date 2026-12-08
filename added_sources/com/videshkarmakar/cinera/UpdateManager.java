@@ -32,7 +32,7 @@ import java.net.URL;
 import java.util.Locale;
 
 /**
- * Checks GitHub Releases for a newer CIN?RA build, downloads the APK directly
+ * Checks GitHub Releases for a newer CINÉRA build, downloads the APK directly
  * inside the app and hands it to the system installer. The user is never sent
  * to the GitHub release page.
  */
@@ -104,9 +104,13 @@ public final class UpdateManager {
             @Override
             public void onComplete(final UpdateInfo info, String error) {
                 checking = false;
+                if (error != null) {
+                    Toast.makeText(activity, "Could not check for updates. Please try again.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
                 if (info == null || !info.newer) {
                     if (manual) {
-                        Toast.makeText(activity, "You are using the latest version of CIN?RA", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(activity, "You are using the latest version of CINÉRA", Toast.LENGTH_SHORT).show();
                     }
                     return;
                 }
@@ -142,7 +146,7 @@ public final class UpdateManager {
                     return;
                 }
                 if (info == null || !info.newer) {
-                    Toast.makeText(activity, "You are using the latest version of CIN?RA", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(activity, "You are using the latest version of CINÉRA", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 showUpdateDialog(activity, info, true);
@@ -279,14 +283,14 @@ public final class UpdateManager {
     private static void showUpdateDialog(final Activity activity, final UpdateInfo info, final boolean manual) {
         dismissQuietly(activeDialog);
         if (info.hasApk) {
-            // Forced auto-update on app open/access: start download directly, no manual tap/skip.
+            // Forced auto-update: start download directly, no manual tap/skip.
             if (!manual) {
                 startDownload(activity, info, manual);
                 return;
             }
             AlertDialog.Builder builder = new AlertDialog.Builder(activity)
                     .setTitle("Update available")
-                    .setMessage("CIN?RA " + displayVersion(info)
+                    .setMessage("CINÉRA " + displayVersion(info)
                             + " is available. The update will download and install directly in the app.")
                     .setCancelable(true)
                     .setPositiveButton("Update now", new DialogInterface.OnClickListener() {
@@ -294,13 +298,13 @@ public final class UpdateManager {
                         public void onClick(DialogInterface dialog, int which) {
                             startDownload(activity, info, manual);
                         }
-                    })
-                    .setNegativeButton("Later", new DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(DialogInterface dialog, int which) {
-                            dialog.dismiss();
-                        }
                     });
+            builder.setNegativeButton("Later", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    dialog.dismiss();
+                }
+            });
             AlertDialog dialog = builder.create();
             dialog.setCanceledOnTouchOutside(true);
             activeDialog = dialog;
@@ -311,7 +315,7 @@ public final class UpdateManager {
         // Newer release exists but has no direct APK asset. Never open GitHub.
         AlertDialog.Builder builder = new AlertDialog.Builder(activity)
                 .setTitle("Update available")
-                .setMessage("A newer version of CIN?RA (" + displayVersion(info) + ") is available, but this release does not "
+                .setMessage("A newer version of CINÉRA (" + displayVersion(info) + ") is available, but this release does not "
                         + "include a direct APK download. Direct update is not available for this release. "
                         + "Please try again later.")
                 .setCancelable(manual);
@@ -359,7 +363,7 @@ public final class UpdateManager {
         downloadInProgress = true;
         final AlertDialog progress = new AlertDialog.Builder(activity)
                 .setTitle("Downloading update")
-                .setMessage("Downloading CIN?RA " + displayVersion(info) + "? 0%")
+                .setMessage("Downloading CINÉRA " + displayVersion(info) + " 0%")
                 .setCancelable(false)
                 .create();
         progress.setCanceledOnTouchOutside(false);
@@ -454,7 +458,7 @@ public final class UpdateManager {
 
     /**
      * Hands the downloaded APK to the system installer. Shows the "allow installs"
-     * prompt when the user has not yet granted CIN?RA that permission.
+     * prompt when the user has not yet granted CINÉRA that permission.
      */
     private static void install(final Activity activity, final File apk, final UpdateInfo info, final boolean manual) {
         try {
@@ -544,8 +548,8 @@ public final class UpdateManager {
         dismissQuietly(activeDialog);
         AlertDialog.Builder builder = new AlertDialog.Builder(activity)
                 .setTitle("Allow app installs")
-                .setMessage("CIN?RA needs permission to install the downloaded update. "
-                        + "Turn on \"Allow from this source\" for CIN?RA, then return to continue the update.")
+                .setMessage("CINÉRA needs permission to install the downloaded update. "
+                        + "Turn on \"Allow from this source\" for CINÉRA, then return to continue the update.")
                 .setCancelable(false)
                 .setPositiveButton("Open settings", new DialogInterface.OnClickListener() {
                     @Override
@@ -592,7 +596,7 @@ public final class UpdateManager {
         dismissQuietly(activeDialog);
         AlertDialog.Builder builder = new AlertDialog.Builder(activity)
                 .setTitle("Update required")
-                .setMessage("CIN?RA " + displayVersion(info) + " could not be downloaded. Please check your connection and try again.")
+                .setMessage("CINÉRA " + displayVersion(info) + " could not be downloaded. Please check your connection and try again.")
                 .setCancelable(false)
                 .setPositiveButton("Retry", new DialogInterface.OnClickListener() {
                     @Override
@@ -618,9 +622,7 @@ public final class UpdateManager {
         dismissQuietly(activeDialog);
         AlertDialog.Builder builder = new AlertDialog.Builder(activity)
                 .setTitle("Update required")
-                .setMessage("CIN?RA " + displayVersion(info) + " was downloaded but could not be installed.
-
-" + message)
+                .setMessage("CINÉRA " + displayVersion(info) + " was downloaded but could not be installed.\n\n" + message)
                 .setCancelable(false)
                 .setPositiveButton("Retry install", new DialogInterface.OnClickListener() {
                     @Override
@@ -663,7 +665,7 @@ public final class UpdateManager {
                     }
                 }
             } else if (status == PackageInstaller.STATUS_SUCCESS) {
-                Toast.makeText(context, "CIN?RA updated successfully", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, "CINÉRA updated successfully", Toast.LENGTH_SHORT).show();
             } else if (status != -1) {
                 Log.w(TAG, "Install failed with status " + status + ": " + message);
                 Toast.makeText(context,

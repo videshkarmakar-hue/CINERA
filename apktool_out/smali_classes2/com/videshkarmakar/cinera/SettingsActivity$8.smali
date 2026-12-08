@@ -26,6 +26,7 @@
 # direct methods
 .method constructor <init>(Lcom/videshkarmakar/cinera/SettingsActivity;Landroid/widget/TextView;)V
     .registers 3
+    .param p1, "this$0"    # Lcom/videshkarmakar/cinera/SettingsActivity;
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
@@ -56,39 +57,40 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 5
+    .registers 6
+    .param p1, "v"    # Landroid/view/View;
 
     .line 205
-    iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    invoke-static {p1}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$mclearCache(Lcom/videshkarmakar/cinera/SettingsActivity;)V
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$mclearCache(Lcom/videshkarmakar/cinera/SettingsActivity;)V
 
     .line 206
-    iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$status:Landroid/widget/TextView;
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$status:Landroid/widget/TextView;
 
-    const-string v0, "\u2713"
+    const-string v1, "\u2713"
 
-    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 207
-    iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$status:Landroid/widget/TextView;
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$status:Landroid/widget/TextView;
 
-    const v0, -0x1af6ec
+    const v1, -0x1af6ec
 
-    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 208
-    iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$status:Landroid/widget/TextView;
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$status:Landroid/widget/TextView;
 
-    new-instance v0, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;
+    new-instance v1, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;
 
-    iget-object v1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$status:Landroid/widget/TextView;
+    iget-object v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->val$status:Landroid/widget/TextView;
 
-    invoke-direct {v0, p0, v1}, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;-><init>(Lcom/videshkarmakar/cinera/SettingsActivity$8;Landroid/widget/TextView;)V
+    invoke-direct {v1, p0, v2}, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;-><init>(Lcom/videshkarmakar/cinera/SettingsActivity$8;Landroid/widget/TextView;)V
 
-    const-wide/16 v1, 0x640
+    const-wide/16 v2, 0x640
 
-    invoke-virtual {p1, v0, v1, v2}, Landroid/widget/TextView;->postDelayed(Ljava/lang/Runnable;J)Z
+    invoke-virtual {v0, v1, v2, v3}, Landroid/widget/TextView;->postDelayed(Ljava/lang/Runnable;J)Z
 
     .line 215
     return-void

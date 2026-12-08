@@ -3,7 +3,7 @@
 .source "UpdateManager.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # annotations
@@ -20,30 +20,18 @@
 # instance fields
 .field final synthetic val$activity:Landroid/app/Activity;
 
-.field final synthetic val$dialog:Landroid/app/AlertDialog;
-
-.field final synthetic val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
-
-.field final synthetic val$manual:Z
-
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;Landroid/app/AlertDialog;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
-    .registers 5
+.method constructor <init>(Landroid/app/Activity;)V
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 322
+    .line 330
     iput-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$7;->val$activity:Landroid/app/Activity;
-
-    iput-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$7;->val$dialog:Landroid/app/AlertDialog;
-
-    iput-object p3, p0, Lcom/videshkarmakar/cinera/UpdateManager$7;->val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
-
-    iput-boolean p4, p0, Lcom/videshkarmakar/cinera/UpdateManager$7;->val$manual:Z
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -52,57 +40,24 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 4
+.method public onClick(Landroid/content/DialogInterface;I)V
+    .registers 5
+    .param p1, "dialog"    # Landroid/content/DialogInterface;
+    .param p2, "which"    # I
 
-    .line 325
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$7;->val$activity:Landroid/app/Activity;
+    .line 333
+    invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
 
-    invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
+    .line 334
+    const/4 v0, 0x0
 
-    move-result v0
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/UpdateManager;->-$$Nest$sfputchecking(Z)V
 
-    if-nez v0, :cond_26
+    .line 335
+    iget-object v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$7;->val$activity:Landroid/app/Activity;
 
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$7;->val$activity:Landroid/app/Activity;
+    invoke-static {v1, v0}, Lcom/videshkarmakar/cinera/UpdateManager;->-$$Nest$smcheckForUpdate(Landroid/app/Activity;Z)V
 
-    invoke-virtual {v0}, Landroid/app/Activity;->isDestroyed()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_11
-
-    goto :goto_26
-
-    .line 328
-    :cond_11
-    # getter for: Lcom/videshkarmakar/cinera/UpdateManager;->downloadInProgress:Z
-    invoke-static {}, Lcom/videshkarmakar/cinera/UpdateManager;->access$600()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_18
-
-    goto :goto_26
-
-    .line 331
-    :cond_18
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$7;->val$dialog:Landroid/app/AlertDialog;
-
-    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->dismissQuietly(Landroid/app/AlertDialog;)V
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/UpdateManager;->access$200(Landroid/app/AlertDialog;)V
-
-    .line 332
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$7;->val$activity:Landroid/app/Activity;
-
-    iget-object v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$7;->val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
-
-    iget-boolean v2, p0, Lcom/videshkarmakar/cinera/UpdateManager$7;->val$manual:Z
-
-    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->startDownload(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
-    invoke-static {v0, v1, v2}, Lcom/videshkarmakar/cinera/UpdateManager;->access$500(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
-
-    :cond_26
-    :goto_26
+    .line 336
     return-void
 .end method

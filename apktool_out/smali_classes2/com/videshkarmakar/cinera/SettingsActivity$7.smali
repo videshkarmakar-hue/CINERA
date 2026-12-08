@@ -26,6 +26,7 @@
 # direct methods
 .method constructor <init>(Lcom/videshkarmakar/cinera/SettingsActivity;Ljava/lang/Runnable;)V
     .registers 3
+    .param p1, "this$0"    # Lcom/videshkarmakar/cinera/SettingsActivity;
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
@@ -56,12 +57,13 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 2
+    .registers 3
+    .param p1, "v"    # Landroid/view/View;
 
     .line 143
-    iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$7;->val$action:Ljava/lang/Runnable;
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$7;->val$action:Ljava/lang/Runnable;
 
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
     .line 144
     return-void

@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 307
+    .line 323
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -31,9 +31,12 @@
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
     .registers 3
+    .param p1, "dialog"    # Landroid/content/DialogInterface;
+    .param p2, "which"    # I
 
-    .line 310
+    .line 326
     invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
 
+    .line 327
     return-void
 .end method

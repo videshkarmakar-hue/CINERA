@@ -26,6 +26,7 @@
 # direct methods
 .method constructor <init>(Lcom/videshkarmakar/cinera/SettingsActivity$8;Landroid/widget/TextView;)V
     .registers 3
+    .param p1, "this$1"    # Lcom/videshkarmakar/cinera/SettingsActivity$8;
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,

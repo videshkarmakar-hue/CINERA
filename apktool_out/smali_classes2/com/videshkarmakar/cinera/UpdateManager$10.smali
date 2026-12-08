@@ -3,12 +3,12 @@
 .source "UpdateManager.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/videshkarmakar/cinera/UpdateManager;->showInstallPermissionDialog(Landroid/app/Activity;Ljava/io/File;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
+    value = Lcom/videshkarmakar/cinera/UpdateManager;->download(Landroid/content/Context;Ljava/lang/String;Landroid/app/AlertDialog;)Ljava/io/File;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,32 +18,24 @@
 
 
 # instance fields
-.field final synthetic val$activity:Landroid/app/Activity;
+.field final synthetic val$percent:I
 
-.field final synthetic val$apk:Ljava/io/File;
-
-.field final synthetic val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
-
-.field final synthetic val$manual:Z
+.field final synthetic val$progress:Landroid/app/AlertDialog;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;Ljava/io/File;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
-    .registers 5
+.method constructor <init>(Landroid/app/AlertDialog;I)V
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 545
-    iput-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$10;->val$activity:Landroid/app/Activity;
+    .line 437
+    iput-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$10;->val$progress:Landroid/app/AlertDialog;
 
-    iput-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$10;->val$apk:Ljava/io/File;
-
-    iput-object p3, p0, Lcom/videshkarmakar/cinera/UpdateManager$10;->val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
-
-    iput-boolean p4, p0, Lcom/videshkarmakar/cinera/UpdateManager$10;->val$manual:Z
+    iput p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$10;->val$percent:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -52,23 +44,40 @@
 
 
 # virtual methods
-.method public onClick(Landroid/content/DialogInterface;I)V
+.method public run()V
     .registers 5
 
-    .line 548
-    invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
+    .line 440
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$10;->val$progress:Landroid/app/AlertDialog;
 
-    .line 549
-    iget-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$10;->val$activity:Landroid/app/Activity;
+    iget v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$10;->val$percent:I
 
-    iget-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$10;->val$apk:Ljava/io/File;
+    new-instance v2, Ljava/lang/StringBuilder;
 
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$10;->val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget-boolean v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$10;->val$manual:Z
+    const-string v3, "Downloading update? "
 
-    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->install(Landroid/app/Activity;Ljava/io/File;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
-    invoke-static {p1, p2, v0, v1}, Lcom/videshkarmakar/cinera/UpdateManager;->access$800(Landroid/app/Activity;Ljava/io/File;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "%"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog;->setMessage(Ljava/lang/CharSequence;)V
+
+    .line 441
     return-void
 .end method
