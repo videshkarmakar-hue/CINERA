@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <!-- CINÉRA splash screen color palette adapted from the Tailwind design -->
-  <color name="cinera_background">#0b0b0f</color>
-  <color name="cinera_on_background">#fafafa</color>
-  <color name="cinera_primary">#fcd34d</color>
-  <color name="cinera_on_primary">#111821</color>
-  <color name="cinera_surface">#121216</color>
-  <color name="cinera_on_surface">#e4e1e6</color>
-  <color name="cinera_muted">#6b7280</color>
-  <color name="cinera_on_surface_variant">#c8c5ca</color>
-  <color name="cinera_accent">#ff5447</color>
+  <color name="cinera_background">#131316</color>
+  <color name="cinera_on_background">#E4E1E6</color>
+  <color name="cinera_primary">#FF5447</color>
+  <color name="cinera_on_primary">#690003</color>
+  <color name="cinera_surface">#131316</color>
+  <color name="cinera_on_surface">#E4E1E6</color>
+  <color name="cinera_muted">#C8C5CA</color>
+  <color name="cinera_on_surface_variant">#C8C5CA</color>
+  <color name="cinera_accent">#FF5447</color>
+  <color name="cinera_scrim">#131316</color>
 </resources>
