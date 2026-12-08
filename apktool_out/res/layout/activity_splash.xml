@@ -1,11 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:background="#000000" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
-        <ImageView android:id="@id/splash_icon" android:layout_width="160.0dp" android:layout_height="160.0dp" android:src="@drawable/splash_icon" android:scaleType="fitCenter" android:alpha="0.0" />
-        <LinearLayout android:orientation="horizontal" android:id="@id/splash_wordmark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dp" android:alpha="0.0">
-            <TextView android:textSize="32.0sp" android:textStyle="bold" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pvr" android:fontFamily="@font/lexend" />
-            <TextView android:textSize="32.0sp" android:textStyle="bold" android:textColor="#e50914" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Play" android:fontFamily="@font/lexend" />
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="#0b0b0f"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@id/splash_icon"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:src="@drawable/splash_icon"
+            android:scaleType="fitCenter"
+            android:alpha="0.0" />
+
+        <LinearLayout
+            android:id="@id/splash_wordmark"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="#ffffff"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CINÉRA"
+                android:fontFamily="@font/lexend" />
+
+            <TextView
+                android:textSize="20sp"
+                android:textColor="#fcd34d"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Now showing"
+                android:fontFamily="@font/lexend"
+                android:alpha="0.8"/>
         </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="40dp"
+                android:paddingLeft="24dp"
+                android:paddingRight="24dp"
+                android:background="#fcd34d"
+                android:textColor="#111821"
+                android:textStyle="bold"
+                android:text="Explore"
+                android:textSize="15sp"
+                android:fontFamily="@font/lexend"
+                android:shadowColor="#1afcd34d"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="1"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:textColor="#c8c5ca"
+            android:alpha="0.7"
+            android:text="v2.0.2.4"
+            android:textSize="12sp"
+            android:fontFamily="@font/lexend"/>
     </LinearLayout>
 </FrameLayout>

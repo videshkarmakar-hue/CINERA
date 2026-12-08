@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- CINÉRA splash screen theme colors adapted from the Tailwind design -->
+  <item type="color" name="android:colorBackground">#0b0b0f</item>
+  <item type="color" name="android:colorOnBackground">#fafafa</item>
+  <item type="color" name="android:colorPrimary">#fcd34d</item>
+  <item type="color" name="android:colorOnPrimary">#111821</item>
+  <item type="color" name="android:colorSurface">#121216</item>
+  <item type="color" name="android:colorSurfaceVariant">#2a2a2d</item>
+  <item type="color" name="android:colorMuted">#6b7280</item>
+  <item type="color" name="android:colorAccent">#ff5447</item>
+</resources>
