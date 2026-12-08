@@ -1,24 +1,14 @@
 package com.videshkarmakar.cinera;
 
 import android.app.Activity;
-import android.content.Intent;
 import android.graphics.Typeface;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
-import android.view.View;
-import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-public class AboutActivity extends Activity implements View.OnClickListener {
-
-    private static final String[][] LINKS = {
-            {"Instagram", "https://instagram.com/cinera"},
-            {"X", "https://x.com/cinera"},
-            {"YouTube", "https://youtube.com/@cinera"}
-    };
+public class AboutActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,14 +39,6 @@ public class AboutActivity extends Activity implements View.OnClickListener {
         tagline.setPadding(0, pad / 2, 0, pad);
         root.addView(tagline);
 
-        for (String[] link : LINKS) {
-            Button button = new Button(this);
-            button.setText(link[0] + "  ·  " + link[1]);
-            button.setTag(link[1]);
-            button.setOnClickListener(this);
-            root.addView(button);
-        }
-
         TextView copyright = new TextView(this);
         copyright.setText("© 2026 CINÉRA. All rights reserved.");
         copyright.setTextSize(12);
@@ -72,17 +54,6 @@ public class AboutActivity extends Activity implements View.OnClickListener {
             return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
         } catch (Exception e) {
             return "";
-        }
-    }
-
-    @Override
-    public void onClick(View v) {
-        Object tag = v.getTag();
-        if (tag != null) {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(tag.toString())));
-            } catch (Exception ignored) {
-            }
         }
     }
 }
