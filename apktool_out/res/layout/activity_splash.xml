@@ -4,21 +4,26 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Retained for SplashActivity animation (kept invisible) -->
+    <!-- Animation targets retained for SplashActivity (kept invisible) -->
     <View
-        android:id="@id/splash_wordmark"
+        android:id="@+id/splash_icon"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <View
+        android:id="@+id/splash_wordmark"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:visibility="gone" />
 
     <!-- Full-bleed reference artwork -->
     <ImageView
-        android:id="@id/splash_icon"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:src="@drawable/splash_icon"
         android:scaleType="centerCrop"
-        android:alpha="0.95" />
+        android:alpha="1.0" />
 
     <!-- Top subtle vignette -->
     <View
@@ -26,11 +31,23 @@
         android:layout_height="128dp"
         android:background="@drawable/splash_vignette_top" />
 
-    <!-- Bottom deep obsidian scrim -->
-    <View
+    <!-- Bottom half deep obsidian scrim -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/splash_scrim_bottom" />
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/splash_scrim_bottom" />
+    </LinearLayout>
 
     <!-- Bottom brand lockup, action & credit -->
     <LinearLayout
@@ -56,7 +73,7 @@
                 android:textStyle="bold"
                 android:text="CINÉRA"
                 android:textColor="@color/cinera_on_surface"
-                android:textSize="32sp"
+                android:textSize="44sp"
                 android:letterSpacing="-0.02" />
 
             <View
@@ -74,21 +91,16 @@
             android:orientation="vertical">
 
             <LinearLayout
-                android:id="@id/explore_button"
+                android:id="@+id/explore_button"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="32dp"
-                android:layout_marginRight="32dp"
+                android:layout_height="40dp"
                 android:background="@drawable/btn_splash_explore"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
-                android:minHeight="40dp"
                 android:orientation="horizontal"
-                android:paddingLeft="24dp"
-                android:paddingTop="8dp"
-                android:paddingRight="24dp"
-                android:paddingBottom="8dp">
+                android:paddingLeft="32dp"
+                android:paddingRight="32dp">
 
                 <TextView
                     android:layout_width="wrap_content"
