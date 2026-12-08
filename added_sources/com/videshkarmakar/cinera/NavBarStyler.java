@@ -62,7 +62,23 @@ public final class NavBarStyler {
                     if (label != null) {
                         label.setTextColor(ON_PILL_COLOR);
                     }
+                    if (icon != null) {
+                        icon.animate().cancel();
+                        icon.setScaleX(1f);
+                        icon.setScaleY(1f);
+                        icon.animate().scaleX(1.18f).scaleY(1.18f).setDuration(130).withEndAction(new Runnable() {
+                            @Override
+                            public void run() {
+                                icon.animate().scaleX(1f).scaleY(1f).setDuration(160).start();
+                            }
+                        }).start();
+                    }
                 } else {
+                    if (icon != null) {
+                        icon.animate().cancel();
+                        icon.setScaleX(1f);
+                        icon.setScaleY(1f);
+                    }
                     pill.setBackground(null);
                     applyColor(icon, INK_COLOR);
                     if (label != null) {

@@ -32,6 +32,19 @@ public class SettingsButtonView extends ImageView implements View.OnClickListene
 
     @Override
     public void onClick(View v) {
-        getContext().startActivity(new Intent(getContext(), SettingsActivity.class));
+        animate().cancel();
+        setScaleX(1f);
+        setScaleY(1f);
+        animate().scaleX(0.85f).scaleY(0.85f).setDuration(90).withEndAction(new Runnable() {
+            @Override
+            public void run() {
+                animate().scaleX(1f).scaleY(1f).setDuration(150).withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        getContext().startActivity(new Intent(getContext(), SettingsActivity.class));
+                    }
+                }).start();
+            }
+        }).start();
     }
 }
