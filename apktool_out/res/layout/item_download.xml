@@ -1,12 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/download_card_bg" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <ImageView android:id="@id/dl_item_poster" android:background="@drawable/poster_placeholder_bg" android:layout_width="66.0dp" android:layout_height="99.0dp" android:scaleType="centerCrop" android:contentDescription="@null" android:layout_marginEnd="12.0dp" />
-    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
-        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/text_primary" android:ellipsize="end" android:id="@id/dl_item_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:fontFamily="@font/lexend" />
-        <TextView android:textSize="12.0sp" android:textColor="@color/text_tertiary" android:id="@id/dl_item_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:fontFamily="@font/lexend" />
-        <ProgressBar android:id="@id/dl_item_progress" android:visibility="gone" android:layout_width="match_parent" android:layout_height="5.0dp" android:layout_marginTop="10.0dp" android:max="100" android:progressDrawable="@drawable/progress_rounded_red" style="?android:progressBarStyleHorizontal" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:layout_marginStart="0dp"
+    android:layout_marginEnd="0dp"
+    android:background="@drawable/download_card_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="10dp">
+
+    <ImageView
+        android:id="@id/dl_item_poster"
+        android:layout_width="66dp"
+        android:layout_height="99dp"
+        android:layout_marginEnd="12dp"
+        android:background="#1F1F22"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@id/dl_item_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/afacad_flux_bold"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="#E4E1E6"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@id/dl_item_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/instrument_sans_medium"
+            android:includeFontPadding="false"
+            android:textColor="#C8C5CA"
+            android:textSize="12sp" />
+
+        <ProgressBar
+            android:id="@id/dl_item_progress"
+            android:layout_width="match_parent"
+            android:layout_height="5dp"
+            android:layout_marginTop="10dp"
+            android:max="100"
+            android:progressDrawable="@drawable/progress_rounded_red"
+            android:visibility="gone"
+            style="?android:progressBarStyleHorizontal" />
     </LinearLayout>
-    <TextView android:textSize="13.0sp" android:textColor="#0a0a0b" android:gravity="center" android:id="@id/dl_item_play" android:background="@drawable/btn_primary_pill" android:paddingLeft="16.0dp" android:paddingRight="16.0dp" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="34.0dp" android:foreground="?selectableItemBackground" android:text="Play" android:fontFamily="@font/lexend" android:layout_marginStart="12.0dp" android:paddingHorizontal="16.0dp" />
-    <TextView android:textSize="13.0sp" android:textColor="@color/brand_red_bright" android:gravity="center" android:id="@id/dl_item_delete" android:background="?android:selectableItemBackgroundBorderless" android:paddingLeft="10.0dp" android:paddingRight="10.0dp" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="34.0dp" android:text="Delete" android:fontFamily="@font/lexend" android:layout_marginStart="8.0dp" android:paddingHorizontal="10.0dp" />
+
+    <TextView
+        android:id="@id/dl_item_play"
+        android:layout_width="wrap_content"
+        android:layout_height="34dp"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/btn_primary_pill"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?selectableItemBackground"
+        android:gravity="center"
+        android:fontFamily="@font/instrument_sans_bold"
+        android:paddingHorizontal="16dp"
+        android:text="Play"
+        android:textColor="#131316"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@id/dl_item_delete"
+        android:layout_width="wrap_content"
+        android:layout_height="34dp"
+        android:layout_marginStart="8dp"
+        android:background="?android:selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?selectableItemBackgroundBorderless"
+        android:gravity="center"
+        android:fontFamily="@font/instrument_sans_bold"
+        android:paddingHorizontal="10dp"
+        android:text="Delete"
+        android:textColor="#FF5447"
+        android:textSize="13sp" />
 </LinearLayout>

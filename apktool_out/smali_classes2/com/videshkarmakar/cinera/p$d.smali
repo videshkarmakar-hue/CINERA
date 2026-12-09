@@ -437,6 +437,41 @@
 
     .line 47
     invoke-virtual {p2, v1, v3, v2, v5}, Landroid/view/View;->setPadding(IIII)V
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v2, -0x1
+    const/4 v3, -0x2
+    invoke-direct {v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    iget-object v2, p0, Lcom/videshkarmakar/cinera/p$d;->a:Lcom/videshkarmakar/cinera/p;
+    const/16 v3, 0x14
+    invoke-static {v2, v3}, Lcom/videshkarmakar/cinera/p;->C(Lcom/videshkarmakar/cinera/p;I)I
+    move-result v2
+    iget-object v6, p0, Lcom/videshkarmakar/cinera/p$d;->a:Lcom/videshkarmakar/cinera/p;
+    const/4 v3, 0x4
+    invoke-static {v6, v3}, Lcom/videshkarmakar/cinera/p;->C(Lcom/videshkarmakar/cinera/p;I)I
+    move-result v3
+    iget-object v4, p0, Lcom/videshkarmakar/cinera/p$d;->a:Lcom/videshkarmakar/cinera/p;
+    const/16 v5, 0x14
+    invoke-static {v4, v5}, Lcom/videshkarmakar/cinera/p;->C(Lcom/videshkarmakar/cinera/p;I)I
+    move-result v4
+    iget-object v5, p0, Lcom/videshkarmakar/cinera/p$d;->a:Lcom/videshkarmakar/cinera/p;
+    const/4 v6, 0x4
+    invoke-static {v5, v6}, Lcom/videshkarmakar/cinera/p;->C(Lcom/videshkarmakar/cinera/p;I)I
+    move-result v5
+    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
+    invoke-virtual {p2, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    iget-object v1, p0, Lcom/videshkarmakar/cinera/p$d;->a:Lcom/videshkarmakar/cinera/p;
+    const/16 v2, 0x10
+    const-string v3, "#1B1B1E"
+    invoke-static {v3}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+    move-result v3
+    invoke-static {v1, v2, v3}, Lcom/videshkarmakar/cinera/p;->G(Lcom/videshkarmakar/cinera/p;II)Landroid/graphics/drawable/GradientDrawable;
+    move-result-object v1
+    const-string v2, "#303033"
+    invoke-static {v2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+    move-result v2
+    const/4 v3, 0x1
+    invoke-virtual {v1, v3, v2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+    invoke-virtual {p2, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 48
     .line 49
@@ -513,7 +548,7 @@
 
     .line 87
     .line 88
-    const-string v3, "#222222"
+    const-string v3, "#1B1B1E"
 
     .line 89
     .line 90
@@ -564,13 +599,9 @@
 
     .line 114
     invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 115
-    .line 116
-    .line 117
-    const/4 v2, -0x1
-
-    .line 118
+    const-string v2, "#E4E1E6"
+    invoke-static {v2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+    move-result v2
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 119
@@ -649,7 +680,7 @@
     .line 158
     .line 159
     .line 160
-    const-string p1, "#bbbbbb"
+    const-string p1, "#C8C5CA"
 
     .line 161
     .line 162

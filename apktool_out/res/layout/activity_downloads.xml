@@ -1,13 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:background="@drawable/native_home_bg" android:id="@id/dl_root" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:textSize="32.0sp" android:textColor="@color/text_primary" android:paddingTop="8.0dp" android:paddingBottom="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/downloads" android:fontFamily="@font/lexend" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" android:letterSpacing="-0.5" />
-    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/dl_empty" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
-        <LinearLayout android:layout_width="80.0dp" android:layout_height="80.0dp" android:layout_gravity="center_horizontal" android:background="@drawable/ml_empty_box" android:gravity="center">
-            <ImageView android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/ic_nav_download" android:contentDescription="@null" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@id/dl_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#131316"
+    android:orientation="vertical"
+    android:paddingLeft="20dp"
+    android:paddingRight="20dp"
+    android:paddingTop="32dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/instrument_sans_bold"
+        android:includeFontPadding="false"
+        android:letterSpacing="0.1"
+        android:text="CINÉRA"
+        android:textColor="#FF5447"
+        android:textSize="11sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/afacad_flux_extrabold"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.015"
+        android:text="Downloads"
+        android:textColor="#E4E1E6"
+        android:textSize="32sp" />
+
+    <LinearLayout
+        android:id="@id/dl_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingTop="40dp"
+        android:paddingBottom="40dp"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@drawable/ml_empty_circle">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/dl_download_icon" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:fontFamily="@font/afacad_flux_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.01"
+            android:text="No downloads yet"
+            android:textColor="#E4E1E6"
+            android:textSize="22sp" />
+
+        <TextView
+            android:layout_width="280dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/instrument_sans_medium"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="Movies &amp; shows you download will appear here"
+            android:textColor="#C8C5CA"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/dl_explore_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/ml_browse_btn_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingLeft="32dp"
+            android:paddingRight="32dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/instrument_sans_bold"
+                android:includeFontPadding="false"
+                android:text="Explore Library"
+                android:textColor="#E4E1E6"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="4dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_mylist_arrow" />
         </LinearLayout>
-        <TextView android:textSize="22.0sp" android:textColor="@color/text_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="No downloads yet" android:fontFamily="@font/lexend" />
-        <TextView android:textSize="14.0sp" android:textColor="@color/text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="Movies &amp; shows you download will appear here" android:fontFamily="@font/lexend" />
     </LinearLayout>
-    <androidx.recyclerview.widget.RecyclerView android:id="@id/dl_list" android:paddingBottom="24.0dp" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@id/dl_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="24dp" />
 </LinearLayout>

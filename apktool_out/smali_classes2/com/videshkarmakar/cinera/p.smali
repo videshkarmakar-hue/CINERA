@@ -330,7 +330,7 @@
     .line 65
     .line 66
     .line 67
-    const-string v5, "#0e0e0e"
+    const-string v5, "#131316"
 
     .line 68
     .line 69
@@ -356,7 +356,8 @@
     .line 79
     .line 80
     .line 81
-    invoke-virtual {v5, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    const/4 v6, 0x1
+    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 82
     .line 83
@@ -370,10 +371,7 @@
     .line 87
     .line 88
     .line 89
-    const/16 v6, 0xc
-
-    .line 90
-    .line 91
+    const/16 v6, 0x14
     invoke-virtual {p0, v6}, Lcom/videshkarmakar/cinera/p;->M(I)I
 
     .line 92
@@ -382,10 +380,7 @@
     move-result v7
 
     .line 95
-    const/16 v8, 0xe
-
-    .line 96
-    .line 97
+    const/16 v8, 0x20
     invoke-virtual {p0, v8}, Lcom/videshkarmakar/cinera/p;->M(I)I
 
     .line 98
@@ -402,9 +397,7 @@
     move-result v10
 
     .line 105
-    const/4 v11, 0x6
-
-    .line 106
+    const/4 v11, 0x4
     invoke-virtual {p0, v11}, Lcom/videshkarmakar/cinera/p;->M(I)I
 
     .line 107
@@ -419,9 +412,7 @@
     .line 112
     .line 113
     const/4 v7, -0x1
-
-    .line 114
-    const/16 v9, 0xa
+    const/16 v9, 0xe
 
     .line 115
     .line 116
@@ -486,7 +477,7 @@
     .line 147
     .line 148
     :cond_0
-    const-string p2, "#E50914"
+    const-string p2, "#FF5447"
 
     .line 149
     .line 150
@@ -498,11 +489,8 @@
     move-result p2
 
     .line 154
-    const-string v10, "CINÉRA LIVE TV"
-
-    .line 155
-    .line 156
-    const/16 v11, 0x12
+    const-string v10, "CINÉRA"
+    const/16 v11, 0xb
 
     .line 157
     .line 158
@@ -514,6 +502,18 @@
     move-result-object p2
 
     .line 162
+    invoke-virtual {v5, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+    const-string p2, "#E4E1E6"
+    invoke-static {p2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+    move-result p2
+    const-string v10, "Live TV"
+    const/16 v11, 0x20
+    invoke-virtual {p0, v10, v11, p2, v1}, Lcom/videshkarmakar/cinera/p;->B0(Ljava/lang/String;IIZ)Landroid/widget/TextView;
+    move-result-object p2
+    const/4 v10, 0x4
+    invoke-virtual {p0, v10}, Lcom/videshkarmakar/cinera/p;->M(I)I
+    move-result v10
+    invoke-virtual {p2, v0, v10, v0, v0}, Landroid/view/View;->setPadding(IIII)V
     invoke-virtual {v5, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 163
@@ -537,7 +537,7 @@
 
     .line 174
     .line 175
-    const-string v5, "Search channels\u2026"
+    const-string v5, "Search channels..."
 
     .line 176
     .line 177
@@ -550,7 +550,7 @@
 
     .line 181
     .line 182
-    const-string v5, "#777777"
+    const-string v5, "#C8C5CA"
 
     .line 183
     .line 184
@@ -568,10 +568,10 @@
     .line 190
     .line 191
     iget-object p2, p0, Lcom/videshkarmakar/cinera/p;->g:Landroid/widget/EditText;
-
-    .line 192
-    .line 193
-    invoke-virtual {p2, v7}, Landroid/widget/TextView;->setTextColor(I)V
+    const-string v5, "#E4E1E6"
+    invoke-static {v5}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+    move-result v5
+    invoke-virtual {p2, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 194
     .line 195
@@ -643,7 +643,7 @@
 
     .line 230
     .line 231
-    const-string v1, "#1c1c1c"
+    const-string v1, "#1B1B1E"
 
     .line 232
     .line 233

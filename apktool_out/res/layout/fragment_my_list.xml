@@ -1,13 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:background="@drawable/native_home_bg" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:textSize="32.0sp" android:textColor="@color/text_primary" android:paddingTop="8.0dp" android:paddingBottom="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="My List" android:fontFamily="@font/lexend" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" android:letterSpacing="-0.5" />
-    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ml_empty" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
-        <LinearLayout android:layout_width="80.0dp" android:layout_height="80.0dp" android:layout_gravity="center_horizontal" android:background="@drawable/ml_empty_box" android:gravity="center">
-            <ImageView android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/ic_nav_mylist" android:contentDescription="@null" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="#131316"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingLeft="20dp"
+    android:paddingRight="20dp"
+    android:paddingTop="32dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/instrument_sans_bold"
+        android:includeFontPadding="false"
+        android:letterSpacing="0.1"
+        android:text="CINÉRA"
+        android:textColor="#FF5447"
+        android:textSize="11sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/afacad_flux_extrabold"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.015"
+        android:text="My List"
+        android:textColor="#E4E1E6"
+        android:textSize="32sp" />
+
+    <LinearLayout
+        android:id="@id/ml_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingTop="40dp"
+        android:paddingBottom="40dp"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@drawable/ml_empty_circle">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_mylist_empty" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:fontFamily="@font/afacad_flux_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.01"
+            android:text="Your list is empty"
+            android:textColor="#E4E1E6"
+            android:textSize="22sp" />
+
+        <TextView
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/instrument_sans_medium"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="Tap the + on any title to add it here"
+            android:textColor="#C8C5CA"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/ml_browse_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/ml_browse_btn_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingLeft="32dp"
+            android:paddingRight="32dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/instrument_sans_bold"
+                android:includeFontPadding="false"
+                android:text="Browse Titles"
+                android:textColor="#E4E1E6"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="4dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_mylist_arrow" />
         </LinearLayout>
-        <TextView android:textSize="22.0sp" android:textColor="@color/text_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="Your list is empty" android:fontFamily="@font/lexend" />
-        <TextView android:textSize="14.0sp" android:textColor="@color/text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="Tap the + on any title to add it here" android:fontFamily="@font/lexend" />
     </LinearLayout>
-    <androidx.recyclerview.widget.RecyclerView android:id="@id/ml_grid" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@id/ml_grid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false" />
 </LinearLayout>
