@@ -3,12 +3,12 @@
 .source "SplashAnimator.java"
 
 # interfaces
-.implements Landroid/view/View$OnAttachStateChangeListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/videshkarmakar/cinera/SplashAnimator;->animateHint()V
+    value = Lcom/videshkarmakar/cinera/SplashAnimator;->leave()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 241
+    .line 256
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$4;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,20 +43,14 @@
 
 
 # virtual methods
-.method public onViewAttachedToWindow(Landroid/view/View;)V
+.method public run()V
     .registers 2
 
-    return-void
-.end method
+    .line 259
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$4;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
-.method public onViewDetachedFromWindow(Landroid/view/View;)V
-    .registers 2
-
-    .line 248
-    iget-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$4;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
-
-    # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->stopHint()V
-    invoke-static {p1}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$500(Lcom/videshkarmakar/cinera/SplashAnimator;)V
+    # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->continueToMain()V
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$1000(Lcom/videshkarmakar/cinera/SplashAnimator;)V
 
     return-void
 .end method

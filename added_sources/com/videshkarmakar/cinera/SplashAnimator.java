@@ -1,6 +1,5 @@
 package com.videshkarmakar.cinera;
 
-import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Typeface;
@@ -13,46 +12,40 @@ import android.text.style.CharacterStyle;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.TextView;
 
 /**
  * Motion for the CINERA splash screen.
  *
- * One entrance sequence, one easing curve, no loops except the swipe-up hint.
- * Also owns the swipe-up gesture: drag the Explore pill (or anywhere on the
- * screen) up to continue into the app.
+ * One entrance, one shared curve (Motion), small rises, no bounce, no loops.
+ * Swipe up on the pill or anywhere on the screen to continue.
  */
 public final class SplashAnimator {
 
-    private static final DecelerateInterpolator DECEL = new DecelerateInterpolator(1.6f);
-    private static final AccelerateDecelerateInterpolator IN_OUT = new AccelerateDecelerateInterpolator();
+    private static final DecelerateInterpolator CURVE = new DecelerateInterpolator(1.6f);
 
-    private static final long D_WORDMARK = 220L;
-    private static final long D_RULE = 560L;
-    private static final long D_TAGLINE = 680L;
-    private static final long D_PILL = 820L;
-    private static final long D_CREDIT = 1040L;
-    private static final long D_HINT = 1200L;
+    private static final long D_HERO = 0L;
+    private static final long D_WORDMARK = 120L;
+    private static final long D_TAGLINE = 240L;
+    private static final long D_PILL = 360L;
+    private static final long D_PLAY = 440L;
+    private static final long D_LABEL = 500L;
+    private static final long D_LINE = 560L;
+    private static final long D_HINT = 640L;
+    private static final long D_CREDIT = 720L;
+    private static final long D_NUDGE = 1400L;
 
     private final Activity activity;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final float density;
 
     private TextView wordmark;
-    private View rule;
-    private View tagline;
     private View pill;
-    private View pillLight;
-    private View credit;
-    private View hint;
     private View root;
+    private View hintIcon;
 
-    private ValueAnimator hintAnimator;
     private boolean leaving;
-
     private float pillTouchStart;
     private VelocityTracker tracker;
     private float screenTouchStart;
@@ -77,60 +70,64 @@ public final class SplashAnimator {
     private void start() {
         root = find("splash_root");
         wordmark = (TextView) find("splash_wordmark_text");
-        rule = find("splash_rule");
-        tagline = find("splash_tagline");
         pill = find("explore_button");
-        pillLight = find("splash_pill_light");
-        credit = find("splash_credit");
-        hint = find("splash_swipe_hint");
+        hintIcon = find("splash_swipe_hint");
         if (wordmark == null || pill == null) {
             return;
         }
 
         applyWordmarkSpan();
 
-        // Initial states are set here, not in XML, so a failure leaves a readable screen.
-        wordmark.setAlpha(0f);
-        wordmark.setTranslationY(dp(12f));
-        wordmark.setLetterSpacing(0.32f);
-
-        if (rule != null) {
-            rule.setPivotX(dp(100f));
-            rule.setScaleX(0f);
-        }
-        if (tagline != null) {
-            tagline.setAlpha(0f);
-            tagline.setTranslationY(dp(6f));
-        }
-        if (pillLight != null) {
-            pillLight.setPivotX(dp(60f));
-            pillLight.setScaleX(0f);
-        }
-        if (credit != null) {
-            credit.setAlpha(0f);
-        }
-        if (hint != null) {
-            hint.setAlpha(0f);
+        View hero = find("splash_icon");
+        if (hero != null) {
+            hero.setAlpha(0f);
+            hero.setScaleX(1.03f);
+            hero.setScaleY(1.03f);
+            hero.animate().alpha(1f).scaleX(1f).scaleY(1f)
+                    .setStartDelay(D_HERO).setDuration(700L).setInterpolator(CURVE).start();
         }
 
-        enter(wordmark, D_WORDMARK, 12f, 700L);
-        trackLetterSpacing();
-        enter(rule, D_RULE, 0f, 320L);
-        drawLine(rule, D_RULE);
-        enter(tagline, D_TAGLINE, 6f, 480L);
-        enter(pill, D_PILL, 10f, 560L);
-        drawLine(pillLight, D_PILL + 120L);
-        enter(credit, D_CREDIT, 0f, 420L);
+        Motion.rise(wordmark, D_WORDMARK, Motion.RISE, Motion.ENTER);
+        Motion.rise(find("splash_tagline"), D_TAGLINE, Motion.RISE, Motion.ENTER);
+        Motion.rise(pill, D_PILL, Motion.RISE, Motion.ENTER);
 
+        Motion.rise(find("splash_play_icon"), D_PLAY, 4f, Motion.ENTER);
+        Motion.rise(find("splash_explore_label"), D_LABEL, 4f, Motion.ENTER);
+
+        View line = find("splash_pill_line");
+        if (line != null) {
+            line.setAlpha(0f);
+            line.setScaleX(0f);
+            line.setPivotX(dp(60f));
+            line.animate().alpha(1f).scaleX(1f)
+                    .setStartDelay(D_LINE).setDuration(420L).setInterpolator(CURVE).start();
+        }
+
+        Motion.rise(find("splash_swipe_hint"), D_HINT, Motion.RISE, Motion.ENTER);
+        Motion.rise(find("splash_hint_text"), D_HINT + 60L, Motion.RISE, Motion.ENTER);
+        Motion.rise(find("splash_credit"), D_CREDIT, Motion.RISE, Motion.ENTER);
+
+        // One gentle "swipe up" nudge after the hint appears. No loop.
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
-                if (hint != null && !leaving) {
-                    hint.setAlpha(0f);
-                    animateHint();
+                if (leaving || hintIcon == null) {
+                    return;
                 }
+                hintIcon.animate().translationY(-dp(6f))
+                        .setDuration(280L).setInterpolator(CURVE)
+                        .withEndAction(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (hintIcon == null || leaving) {
+                                    return;
+                                }
+                                hintIcon.animate().translationY(0f)
+                                        .setDuration(320L).setInterpolator(CURVE).start();
+                            }
+                        }).start();
             }
-        }, D_HINT);
+        }, D_NUDGE);
 
         attachGestures();
     }
@@ -144,7 +141,7 @@ public final class SplashAnimator {
         return value * density;
     }
 
-    /** Paint only the E-acute red, with a soft glow on that glyph alone. */
+    /** Paint only the E-acute flat red. No glow. */
     private void applyWordmarkSpan() {
         String text = "CIN\u00c9RA";
         int index = text.indexOf('\u00c9');
@@ -153,7 +150,7 @@ public final class SplashAnimator {
             return;
         }
         SpannableString span = new SpannableString(text);
-        span.setSpan(new AccentSpan(dp(10f)), index, index + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        span.setSpan(new AccentSpan(), index, index + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         Typeface face = wordmark.getTypeface();
         wordmark.setText(span);
         if (face != null) {
@@ -162,104 +159,9 @@ public final class SplashAnimator {
     }
 
     private static final class AccentSpan extends CharacterStyle {
-        private final float glow;
-
-        AccentSpan(float glow) {
-            this.glow = glow;
-        }
-
         @Override
         public void updateDrawState(TextPaint paint) {
             paint.setColor(0xFFFF3B30);
-            paint.setShadowLayer(glow, 0f, 0f, 0x66FF3B30);
-        }
-    }
-
-    private void enter(View view, long delay, float riseDp, long duration) {
-        if (view == null) {
-            return;
-        }
-        view.setAlpha(0f);
-        if (riseDp > 0f) {
-            view.setTranslationY(dp(riseDp));
-        }
-        view.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .setStartDelay(delay)
-                .setDuration(duration)
-                .setInterpolator(DECEL)
-                .start();
-    }
-
-    private void trackLetterSpacing() {
-        ValueAnimator animator = ValueAnimator.ofFloat(0.32f, 0.24f);
-        animator.setStartDelay(D_WORDMARK);
-        animator.setDuration(900L);
-        animator.setInterpolator(DECEL);
-        animator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-            @Override
-            public void onAnimationUpdate(ValueAnimator animation) {
-                wordmark.setLetterSpacing((Float) animation.getAnimatedValue());
-            }
-        });
-        animator.start();
-    }
-
-    private void drawLine(View view, long delay) {
-        if (view == null) {
-            return;
-        }
-        view.animate()
-                .scaleX(1f)
-                .setStartDelay(delay)
-                .setDuration(600L)
-                .setInterpolator(DECEL)
-                .start();
-    }
-
-    /** The swipe-up hint: one chevron rising and fading, then again. */
-    private void animateHint() {
-        hintAnimator = ValueAnimator.ofFloat(0f, 1f);
-        hintAnimator.setDuration(1600L);
-        hintAnimator.setRepeatCount(ValueAnimator.INFINITE);
-        hintAnimator.setInterpolator(IN_OUT);
-        hintAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-            @Override
-            public void onAnimationUpdate(ValueAnimator animation) {
-                float t = (Float) animation.getAnimatedValue();
-                if (hint == null) {
-                    return;
-                }
-                hint.setTranslationY(dp(4f) - dp(10f) * t);
-                hint.setAlpha((float) (Math.sin(Math.PI * t) * 0.9));
-            }
-        });
-        hintAnimator.start();
-
-        if (root != null) {
-            root.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-                @Override
-                public void onViewAttachedToWindow(View v) {
-                }
-
-                @Override
-                public void onViewDetachedFromWindow(View v) {
-                    stopHint();
-                }
-            });
-        }
-    }
-
-    private void stopHint() {
-        handler.removeCallbacksAndMessages(null);
-        if (hintAnimator != null) {
-            hintAnimator.removeAllUpdateListeners();
-            hintAnimator.cancel();
-            hintAnimator = null;
-        }
-        if (hint != null) {
-            hint.setAlpha(0f);
         }
     }
 
@@ -271,7 +173,8 @@ public final class SplashAnimator {
                     switch (event.getActionMasked()) {
                         case MotionEvent.ACTION_DOWN:
                             pillTouchStart = event.getY();
-                            view.animate().scaleX(0.98f).scaleY(0.98f).setDuration(120L).start();
+                            view.animate().scaleX(0.98f).scaleY(0.98f)
+                                    .setDuration(Motion.FAST).setInterpolator(CURVE).start();
                             if (tracker != null) {
                                 tracker.recycle();
                             }
@@ -291,7 +194,8 @@ public final class SplashAnimator {
                             return false;
                         case MotionEvent.ACTION_UP:
                         case MotionEvent.ACTION_CANCEL:
-                            view.animate().scaleX(1f).scaleY(1f).setDuration(120L).start();
+                            view.animate().scaleX(1f).scaleY(1f)
+                                    .setDuration(Motion.FAST).setInterpolator(CURVE).start();
                             float velocity = 0f;
                             if (tracker != null) {
                                 tracker.addMovement(event);
@@ -332,7 +236,8 @@ public final class SplashAnimator {
     }
 
     private void settle(View view) {
-        view.animate().translationY(0f).alpha(1f).setDuration(200L).setInterpolator(DECEL).start();
+        view.animate().translationY(0f).alpha(1f)
+                .setDuration(200L).setInterpolator(CURVE).start();
     }
 
     /** Fade out, then continue on the same path the pill click uses. */
@@ -341,13 +246,13 @@ public final class SplashAnimator {
             return;
         }
         leaving = true;
-        stopHint();
+        handler.removeCallbacksAndMessages(null);
         View content = activity.findViewById(android.R.id.content);
         if (content == null) {
             continueToMain();
             return;
         }
-        content.animate().alpha(0f).setDuration(220L).setInterpolator(DECEL).start();
+        content.animate().alpha(0f).setDuration(200L).setInterpolator(CURVE).start();
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {

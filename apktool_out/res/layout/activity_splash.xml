@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="#0B0B0D">
 
-    <!-- The one bright element: the falling-silhouette poster -->
+    <!-- The bright element: the falling-silhouette poster -->
     <ImageView
         android:id="@+id/splash_icon"
         android:layout_width="match_parent"
@@ -14,13 +14,7 @@
         android:scaleType="centerCrop"
         android:src="@drawable/splash_icon" />
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="280dp"
-        android:layout_gravity="bottom"
-        android:background="@drawable/splash_scrim_bottom_min" />
-
-    <!-- Lockup: wordmark, light line, tagline, one action -->
+    <!-- One column at the bottom: wordmark, tagline, one action, hint, credit -->
     <LinearLayout
         android:id="@+id/splash_wordmark"
         android:layout_width="match_parent"
@@ -30,7 +24,7 @@
         android:orientation="vertical"
         android:paddingLeft="32dp"
         android:paddingRight="32dp"
-        android:paddingBottom="104dp">
+        android:paddingBottom="24dp">
 
         <TextView
             android:id="@+id/splash_wordmark_text"
@@ -38,85 +32,104 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/netflix_sans"
             android:includeFontPadding="false"
-            android:letterSpacing="0.24"
+            android:letterSpacing="0.18"
             android:text="CINÉRA"
             android:textColor="#F4F1F5"
             android:textSize="46sp" />
-
-        <View
-            android:id="@+id/splash_rule"
-            android:layout_width="200dp"
-            android:layout_height="1dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/splash_divider_glow" />
 
         <TextView
             android:id="@+id/splash_tagline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="8dp"
             android:fontFamily="@font/instrument_sans"
             android:letterSpacing="0.16"
             android:text="MOVIES · SERIES · LIVE TV · SPORTS"
             android:textColor="#9A96A0"
             android:textSize="11sp" />
 
-        <LinearLayout
+        <FrameLayout
             android:id="@+id/explore_button"
             android:layout_width="wrap_content"
             android:layout_height="52dp"
-            android:layout_marginTop="40dp"
-            android:background="@drawable/btn_splash_explore"
+            android:layout_marginTop="32dp"
             android:clickable="true"
-            android:focusable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:id="@+id/splash_pill_inner"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/btn_splash_explore"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingLeft="28dp"
+                android:paddingRight="28dp">
+
+                <ImageView
+                    android:id="@+id/splash_play_icon"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_splash_play" />
+
+                <TextView
+                    android:id="@+id/splash_explore_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dp"
+                    android:fontFamily="@font/instrument_sans"
+                    android:text="Explore"
+                    android:textColor="#FFFFFF"
+                    android:textSize="17sp" />
+            </LinearLayout>
+
+            <!-- One thin red line inside the pill, like light on a screen edge -->
+            <View
+                android:id="@+id/splash_pill_line"
+                android:layout_width="120dp"
+                android:layout_height="1dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/splash_divider_glow" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/splash_hint_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingLeft="28dp"
-            android:paddingRight="28dp">
+            android:orientation="horizontal">
 
             <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
+                android:id="@+id/splash_swipe_hint"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
                 android:contentDescription="@null"
-                android:src="@drawable/ic_splash_play" />
+                android:src="@drawable/ic_splash_chevron_up" />
 
             <TextView
+                android:id="@+id/splash_hint_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
+                android:layout_marginLeft="8dp"
                 android:fontFamily="@font/instrument_sans"
-                android:text="Explore"
-                android:textColor="#FFFFFF"
-                android:textSize="17sp" />
+                android:letterSpacing="0.02"
+                android:text="Swipe up to start"
+                android:textColor="#8E8A94"
+                android:textSize="11sp" />
         </LinearLayout>
 
-        <View
-            android:id="@+id/splash_pill_light"
-            android:layout_width="120dp"
-            android:layout_height="1dp"
+        <TextView
+            android:id="@+id/splash_credit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:background="@drawable/splash_pill_light" />
+            android:fontFamily="@font/instrument_sans"
+            android:letterSpacing="0.02"
+            android:text="© Crafted By VIDESH KARMAKAR"
+            android:textColor="#6B6772"
+            android:textSize="11sp" />
     </LinearLayout>
-
-    <!-- Gesture hint: swipe up -->
-    <ImageView
-        android:id="@+id/splash_swipe_hint"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="52dp"
-        android:contentDescription="@null"
-        android:src="@drawable/ic_splash_chevron_up" />
-
-    <TextView
-        android:id="@+id/splash_credit"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="24dp"
-        android:fontFamily="@font/instrument_sans"
-        android:letterSpacing="0.02"
-        android:text="© Crafted by Videsh Karmakar"
-        android:textColor="#6B6772"
-        android:textSize="11sp" />
 </FrameLayout>
