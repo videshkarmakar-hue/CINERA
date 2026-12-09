@@ -1,7 +1,12 @@
 package com.videshkarmakar.cinera;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.Outline;
 import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
@@ -11,35 +16,46 @@ import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.TextView;
+
+import java.util.ArrayList;
 
 /**
  * Motion for the CINERA splash screen.
  *
- * One entrance, one shared curve (Motion), small rises, no bounce, no loops.
- * Swipe up anywhere on the screen to continue.
+ * Entrance: each element fades/rises in with one shared curve, staggered.
+ * Idle: swipe hint loops softly to show the gesture.
+ * Exit: on swipe up, the screen fades and moves up slowly, then the app opens.
  */
 public final class SplashAnimator {
 
     private static final DecelerateInterpolator CURVE = new DecelerateInterpolator(1.6f);
 
-    private static final long D_HERO = 0L;
-    private static final long D_WORDMARK = 120L;
-    private static final long D_TAGLINE = 240L;
-    private static final long D_HINT = 400L;
-    private static final long D_CREDIT = 480L;
-    private static final long D_NUDGE = 1200L;
+    private static final long D_LOGO = 60L;
+    private static final long D_WORDMARK = 200L;
+    private static final long D_CREDIT = 340L;
+    private static final long D_CHEVRON = 500L;
+    private static final long D_HINT = 580L;
+    private static final long D_BAR = 640L;
+    private static final long D_LOOP = 980L;
+
+    private static final long EXIT_MS = 720L;
 
     private final Activity activity;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final float density;
+    private final ArrayList<ValueAnimator> loops = new ArrayList<ValueAnimator>();
 
     private TextView wordmark;
     private View root;
     private View hintIcon;
+    private View hintText;
 
     private boolean leaving;
+    private boolean navigated;
     private float screenTouchStart;
 
     private SplashAnimator(Activity activity) {
@@ -63,50 +79,106 @@ public final class SplashAnimator {
         root = find("splash_root");
         wordmark = (TextView) find("splash_wordmark_text");
         hintIcon = find("splash_swipe_hint");
+        hintText = find("splash_hint_text");
         if (wordmark == null) {
             return;
         }
 
         applyWordmarkSpan();
+        clipLogo();
 
-        View hero = find("splash_icon");
-        if (hero != null) {
-            hero.setAlpha(0f);
-            hero.setScaleX(1.03f);
-            hero.setScaleY(1.03f);
-            hero.animate().alpha(1f).scaleX(1f).scaleY(1f)
-                    .setStartDelay(D_HERO).setDuration(700L).setInterpolator(CURVE).start();
+        if (root instanceof ViewGroup) {
+            View topGlow = ((ViewGroup) root).getChildAt(0);
+            if (topGlow != null) {
+                topGlow.setAlpha(0f);
+                topGlow.animate().alpha(1f).setStartDelay(0L).setDuration(900L).setInterpolator(CURVE).start();
+            }
         }
 
-        Motion.rise(wordmark, D_WORDMARK, Motion.RISE, Motion.ENTER);
-        Motion.rise(find("splash_tagline"), D_TAGLINE, Motion.RISE, Motion.ENTER);
-        Motion.rise(find("splash_swipe_hint"), D_HINT, Motion.RISE, Motion.ENTER);
-        Motion.rise(find("splash_hint_text"), D_HINT + 60L, Motion.RISE, Motion.ENTER);
-        Motion.rise(find("splash_credit"), D_CREDIT, Motion.RISE, Motion.ENTER);
+        View logo = find("splash_logo_frame");
+        if (logo != null) {
+            logo.setAlpha(0f);
+            logo.setScaleX(0.94f);
+            logo.setScaleY(0.94f);
+            logo.setTranslationY(dp(10f));
+            logo.animate().alpha(1f).scaleX(1f).scaleY(1f).translationY(0f)
+                    .setStartDelay(D_LOGO).setDuration(560L).setInterpolator(CURVE).start();
+        }
 
-        // One gentle "swipe up" nudge after the hint appears. No loop.
+        Motion.rise(wordmark, D_WORDMARK, 8f, 420L);
+        Motion.rise(find("splash_credit"), D_CREDIT, 8f, 420L);
+        Motion.rise(hintIcon, D_CHEVRON, 6f, 360L);
+        Motion.rise(hintText, D_HINT, 6f, 360L);
+        Motion.rise(find("splash_home_bar"), D_BAR, 4f, 320L);
+
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
-                if (leaving || hintIcon == null) {
-                    return;
-                }
-                hintIcon.animate().translationY(-dp(6f))
-                        .setDuration(280L).setInterpolator(CURVE)
-                        .withEndAction(new Runnable() {
-                            @Override
-                            public void run() {
-                                if (hintIcon == null || leaving) {
-                                    return;
-                                }
-                                hintIcon.animate().translationY(0f)
-                                        .setDuration(320L).setInterpolator(CURVE).start();
-                            }
-                        }).start();
+                startLoops();
             }
-        }, D_NUDGE);
+        }, D_LOOP);
 
         attachSwipe();
+    }
+
+    private void clipLogo() {
+        final View icon = find("splash_icon");
+        if (icon == null) {
+            return;
+        }
+        icon.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, Outline outline) {
+                int r = Math.round(dp(11f));
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), r);
+            }
+        });
+        icon.setClipToOutline(true);
+    }
+
+    private void startLoops() {
+        if (leaving) {
+            return;
+        }
+        if (hintIcon != null) {
+            hintIcon.animate().cancel();
+            ValueAnimator chev = ValueAnimator.ofFloat(0f, 1f);
+            chev.setDuration(900L);
+            chev.setRepeatCount(ValueAnimator.INFINITE);
+            chev.setRepeatMode(ValueAnimator.REVERSE);
+            chev.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
+                public void onAnimationUpdate(ValueAnimator animation) {
+                    if (leaving || hintIcon == null) {
+                        return;
+                    }
+                    float t = (Float) animation.getAnimatedValue();
+                    hintIcon.setTranslationY(-dp(6f) * t);
+                    hintIcon.setAlpha(1f - 0.28f * t);
+                }
+            });
+            loops.add(chev);
+            chev.start();
+        }
+        if (hintText != null) {
+            hintText.animate().cancel();
+            ValueAnimator lab = ValueAnimator.ofFloat(0f, 1f);
+            lab.setDuration(1100L);
+            lab.setRepeatCount(ValueAnimator.INFINITE);
+            lab.setRepeatMode(ValueAnimator.REVERSE);
+            lab.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
+                public void onAnimationUpdate(ValueAnimator animation) {
+                    if (leaving || hintText == null) {
+                        return;
+                    }
+                    float t = (Float) animation.getAnimatedValue();
+                    hintText.setAlpha(1f - 0.28f * t);
+                }
+            });
+            loops.add(lab);
+            lab.start();
+        }
     }
 
     private View find(String name) {
@@ -118,7 +190,7 @@ public final class SplashAnimator {
         return value * density;
     }
 
-    /** Paint only the E-acute flat red. No glow. */
+    /** Paint only the E-acute in the accent red. No glow. */
     private void applyWordmarkSpan() {
         String text = "CIN\u00c9RA";
         int index = text.indexOf('\u00c9');
@@ -138,7 +210,7 @@ public final class SplashAnimator {
     private static final class AccentSpan extends CharacterStyle {
         @Override
         public void updateDrawState(TextPaint paint) {
-            paint.setColor(0xFFFF3B30);
+            paint.setColor(0xFFFF5447);
         }
     }
 
@@ -152,7 +224,7 @@ public final class SplashAnimator {
                 if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
                     screenTouchStart = event.getY();
                 } else if (event.getActionMasked() == MotionEvent.ACTION_UP) {
-                    if (screenTouchStart - event.getY() > dp(96f)) {
+                    if (screenTouchStart - event.getY() > dp(40f)) {
                         leave();
                     }
                 }
@@ -161,33 +233,53 @@ public final class SplashAnimator {
         });
     }
 
-    /** Fade up, then continue into the app. */
+    /** Slow, smooth fade-up exit, then continue into the app. */
     private void leave() {
         if (leaving) {
             return;
         }
         leaving = true;
         handler.removeCallbacksAndMessages(null);
+        for (ValueAnimator animator : loops) {
+            animator.cancel();
+        }
+        loops.clear();
+        cancelAnim(hintIcon);
+        cancelAnim(hintText);
+
         View content = activity.findViewById(android.R.id.content);
         if (content == null) {
             continueToMain();
             return;
         }
-        content.animate()
-                .alpha(0f)
-                .translationY(-dp(24f))
-                .setDuration(280L)
-                .setInterpolator(CURVE)
-                .start();
-        handler.postDelayed(new Runnable() {
+
+        ObjectAnimator fade = ObjectAnimator.ofFloat(content, View.ALPHA, 1f, 0f);
+        ObjectAnimator rise = ObjectAnimator.ofFloat(content, View.TRANSLATION_Y, 0f, -dp(56f));
+        fade.setDuration(EXIT_MS);
+        rise.setDuration(EXIT_MS);
+        fade.setInterpolator(CURVE);
+        rise.setInterpolator(CURVE);
+        fade.addListener(new AnimatorListenerAdapter() {
             @Override
-            public void run() {
+            public void onAnimationEnd(Animator animation) {
                 continueToMain();
             }
-        }, 260L);
+        });
+        fade.start();
+        rise.start();
+    }
+
+    private void cancelAnim(View view) {
+        if (view != null) {
+            view.animate().cancel();
+        }
     }
 
     private void continueToMain() {
+        if (navigated) {
+            return;
+        }
+        navigated = true;
         try {
             Intent intent = new Intent(activity, Class.forName("com.videshkarmakar.cinera.NativeMainActivity"));
             Intent from = activity.getIntent();

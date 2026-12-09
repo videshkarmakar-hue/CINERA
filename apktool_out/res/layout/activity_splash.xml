@@ -3,87 +3,102 @@
     android:id="@+id/splash_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0B0D">
+    android:background="#131316">
 
-    <!-- The bright element: the falling-silhouette poster -->
-    <ImageView
-        android:id="@+id/splash_icon"
+    <!-- Subtle crimson glow fading down from the top -->
+    <View
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:contentDescription="@null"
-        android:scaleType="centerCrop"
-        android:src="@drawable/splash_icon" />
+        android:layout_height="320dp"
+        android:background="@drawable/splash_top_glow" />
 
-    <!-- One column at the bottom: wordmark, tagline, swipe hint, credit -->
+    <!-- Center brand lockup: logo, wordmark, developer credit -->
     <LinearLayout
-        android:id="@+id/splash_wordmark"
+        android:id="@+id/splash_lockup"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
+        android:layout_gravity="center"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingLeft="32dp"
-        android:paddingRight="32dp"
-        android:paddingBottom="24dp">
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp">
+
+        <FrameLayout
+            android:id="@+id/splash_logo_frame"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:background="@drawable/splash_logo_frame">
+
+            <ImageView
+                android:id="@+id/splash_icon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="1dp"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:src="@drawable/splash_icon" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/splash_wordmark_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/netflix_sans"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/afacad_flux_extrabold"
             android:includeFontPadding="false"
-            android:letterSpacing="0.18"
+            android:letterSpacing="-0.017"
             android:text="CINÉRA"
-            android:textColor="#F4F1F5"
-            android:textSize="46sp" />
-
-        <TextView
-            android:id="@+id/splash_tagline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:fontFamily="@font/instrument_sans"
-            android:letterSpacing="0.16"
-            android:text="MOVIES · SERIES · LIVE TV · SPORTS"
-            android:textColor="#9A96A0"
-            android:textSize="11sp" />
-
-        <LinearLayout
-            android:id="@+id/splash_hint_row"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="40dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:id="@+id/splash_swipe_hint"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_splash_chevron_up" />
-
-            <TextView
-                android:id="@+id/splash_hint_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="8dp"
-                android:fontFamily="@font/instrument_sans"
-                android:letterSpacing="0.02"
-                android:text="Swipe up to start"
-                android:textColor="#8E8A94"
-                android:textSize="11sp" />
-        </LinearLayout>
+            android:textColor="#E4E1E6"
+            android:textSize="44sp" />
 
         <TextView
             android:id="@+id/splash_credit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/instrument_sans_bold"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.1"
+            android:text="© CRAFTED BY VIDESH KARMAKAR"
+            android:textColor="#FF5447"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Bottom swipe-up prompt -->
+    <LinearLayout
+        android:id="@+id/splash_footer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingBottom="40dp"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp">
+
+        <ImageView
+            android:id="@+id/splash_swipe_hint"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_splash_double_chevron_up" />
+
+        <TextView
+            android:id="@+id/splash_hint_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/instrument_sans_bold"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.1"
+            android:text="SWIPE UP TO ACCESS"
+            android:textColor="#E4E1E6"
+            android:textSize="12sp" />
+
+        <View
+            android:id="@+id/splash_home_bar"
+            android:layout_width="48dp"
+            android:layout_height="4dp"
             android:layout_marginTop="8dp"
-            android:fontFamily="@font/instrument_sans"
-            android:letterSpacing="0.02"
-            android:text="© Crafted By VIDESH KARMAKAR"
-            android:textColor="#6B6772"
-            android:textSize="11sp" />
+            android:background="@drawable/splash_home_bar" />
     </LinearLayout>
 </FrameLayout>

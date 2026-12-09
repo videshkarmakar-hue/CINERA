@@ -1,14 +1,11 @@
 .class Lcom/videshkarmakar/cinera/SplashAnimator$2;
-.super Ljava/lang/Object;
+.super Landroid/view/ViewOutlineProvider;
 .source "SplashAnimator.java"
-
-# interfaces
-.implements Landroid/view/View$OnTouchListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/videshkarmakar/cinera/SplashAnimator;->attachSwipe()V
+    value = Lcom/videshkarmakar/cinera/SplashAnimator;->clipLogo()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -33,82 +30,51 @@
         }
     .end annotation
 
-    .line 149
+    .line 129
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$2;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0}, Landroid/view/ViewOutlineProvider;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .registers 5
+.method public getOutline(Landroid/view/View;Landroid/graphics/Outline;)V
+    .registers 10
 
-    .line 152
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
+    .line 132
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$2;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
-    move-result p1
-
-    const/4 v0, 0x1
-
-    if-nez p1, :cond_11
-
-    .line 153
-    iget-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$2;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
-
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
-
-    move-result p2
-
-    # setter for: Lcom/videshkarmakar/cinera/SplashAnimator;->screenTouchStart:F
-    invoke-static {p1, p2}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$502(Lcom/videshkarmakar/cinera/SplashAnimator;F)F
-
-    goto :goto_33
-
-    .line 154
-    :cond_11
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
-
-    move-result p1
-
-    if-ne p1, v0, :cond_33
-
-    .line 155
-    iget-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$2;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
-
-    # getter for: Lcom/videshkarmakar/cinera/SplashAnimator;->screenTouchStart:F
-    invoke-static {p1}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$500(Lcom/videshkarmakar/cinera/SplashAnimator;)F
-
-    move-result p1
-
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
-
-    move-result p2
-
-    sub-float/2addr p1, p2
-
-    iget-object p2, p0, Lcom/videshkarmakar/cinera/SplashAnimator$2;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
-
-    const/high16 v1, 0x42c00000    # 96.0f
+    const/high16 v1, 0x41300000    # 11.0f
 
     # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->dp(F)F
-    invoke-static {p2, v1}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$300(Lcom/videshkarmakar/cinera/SplashAnimator;F)F
+    invoke-static {v0, v1}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$100(Lcom/videshkarmakar/cinera/SplashAnimator;F)F
 
-    move-result p2
+    move-result v0
 
-    cmpl-float p1, p1, p2
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
 
-    if-lez p1, :cond_33
+    move-result v0
 
-    .line 156
-    iget-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$2;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
+    .line 133
+    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
 
-    # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->leave()V
-    invoke-static {p1}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$600(Lcom/videshkarmakar/cinera/SplashAnimator;)V
+    move-result v4
 
-    :cond_33
-    :goto_33
-    return v0
+    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
+
+    move-result v5
+
+    int-to-float v6, v0
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    move-object v1, p2
+
+    invoke-virtual/range {v1 .. v6}, Landroid/graphics/Outline;->setRoundRect(IIIIF)V
+
+    return-void
 .end method

@@ -18,7 +18,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 138
+    .line 210
     invoke-direct {p0}, Landroid/text/style/CharacterStyle;-><init>()V
 
     return-void
@@ -27,7 +27,7 @@
 .method synthetic constructor <init>(Lcom/videshkarmakar/cinera/SplashAnimator$1;)V
     .registers 2
 
-    .line 138
+    .line 210
     invoke-direct {p0}, Lcom/videshkarmakar/cinera/SplashAnimator$AccentSpan;-><init>()V
 
     return-void
@@ -38,9 +38,9 @@
 .method public updateDrawState(Landroid/text/TextPaint;)V
     .registers 3
 
-    const v0, -0xc4d0
+    const v0, -0xabb9
 
-    .line 141
+    .line 213
     invoke-virtual {p1, v0}, Landroid/text/TextPaint;->setColor(I)V
 
     return-void
