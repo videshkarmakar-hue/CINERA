@@ -18,6 +18,8 @@
 
 
 # instance fields
+.field final synthetic this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
+
 .field final synthetic val$action:Ljava/lang/Runnable;
 
 
@@ -41,7 +43,9 @@
         }
     .end annotation
 
-    .line 252
+    .line 261
+    iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$6;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
+
     iput-object p2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$6;->val$action:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -54,11 +58,10 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 255
+    .line 264
     iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$6;->val$action:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 256
     return-void
 .end method

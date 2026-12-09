@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 378
+    .line 383
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;->this$1:Lcom/videshkarmakar/cinera/SettingsActivity$8;
 
     iput-wide p2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;->val$freed:J
@@ -58,43 +58,36 @@
 .method public run()V
     .registers 5
 
-    .line 381
+    .line 386
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;->this$1:Lcom/videshkarmakar/cinera/SettingsActivity$8;
 
     iget-object v0, v0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    iget-wide v1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;->val$freed:J
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-static {v1, v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$smformatSize(J)Ljava/lang/String;
+    const-string v2, "Cache cleared \u00b7 "
 
-    move-result-object v1
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    new-instance v2, Ljava/lang/StringBuilder;
+    iget-wide v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;->val$freed:J
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, "Cache cleared \u00b7 "
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->formatSize(J)Ljava/lang/String;
+    invoke-static {v2, v3}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$500(J)Ljava/lang/String;
 
     move-result-object v2
 
-    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string v2, " freed"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v1
-
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-static {v0, v1}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$mtoast(Lcom/videshkarmakar/cinera/SettingsActivity;Ljava/lang/String;)V
+    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->toast(Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$600(Lcom/videshkarmakar/cinera/SettingsActivity;Ljava/lang/String;)V
 
-    .line 382
     return-void
 .end method

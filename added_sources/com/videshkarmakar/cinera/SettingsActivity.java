@@ -155,6 +155,15 @@ public class SettingsActivity extends Activity {
         root.addView(infoCard, cardLp());
 
         setContentView(scroll);
+        revealContent();
+    }
+
+    /** One calm entrance for the whole screen: title, sections and cards, small rise, one curve. */
+    private void revealContent() {
+        final int count = root.getChildCount();
+        for (int i = 0; i < count; i++) {
+            Motion.rise(root.getChildAt(i), Motion.step(i), Motion.RISE, Motion.ENTER);
+        }
     }
 
     // ---------- UI helpers ----------
@@ -269,8 +278,6 @@ public class SettingsActivity extends Activity {
         chevron.setText("\u203A");
         chevron.setTextColor(SUB);
         chevron.setTextSize(22);
-        chevron.setAlpha(0f);
-        chevron.animate().alpha(1f).setDuration(220).setStartDelay(80 + (long)(Math.random() * 120)).start();
         row.addView(chevron);
 
         card.addView(row);
@@ -308,8 +315,6 @@ public class SettingsActivity extends Activity {
         status.setText("\u203A");
         status.setTextColor(SUB);
         status.setTextSize(22);
-        status.setAlpha(0f);
-        status.animate().alpha(1f).setDuration(220).setStartDelay(80 + (long)(Math.random() * 120)).start();
         row.addView(status);
 
         row.setOnClickListener(new View.OnClickListener() {

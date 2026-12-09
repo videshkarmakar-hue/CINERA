@@ -44,9 +44,9 @@
     .line 60
     iput-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;->apkUrl:Ljava/lang/String;
 
-    .line 61
     const/4 v0, 0x0
 
+    .line 61
     iput-boolean v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;->hasApk:Z
 
     .line 62

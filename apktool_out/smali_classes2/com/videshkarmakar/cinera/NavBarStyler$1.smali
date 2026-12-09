@@ -68,6 +68,5 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 73
     return-void
 .end method

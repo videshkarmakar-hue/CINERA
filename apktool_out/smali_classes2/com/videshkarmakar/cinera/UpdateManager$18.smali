@@ -49,24 +49,22 @@
 
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
-    .registers 7
-    .param p1, "dialog"    # Landroid/content/DialogInterface;
-    .param p2, "which"    # I
+    .registers 5
 
     .line 630
     invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
 
     .line 631
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$18;->val$activity:Landroid/app/Activity;
+    iget-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$18;->val$activity:Landroid/app/Activity;
 
-    iget-object v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$18;->val$apk:Ljava/io/File;
+    iget-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$18;->val$apk:Ljava/io/File;
 
-    iget-object v2, p0, Lcom/videshkarmakar/cinera/UpdateManager$18;->val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$18;->val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
 
-    const/4 v3, 0x0
+    const/4 v1, 0x0
 
-    invoke-static {v0, v1, v2, v3}, Lcom/videshkarmakar/cinera/UpdateManager;->-$$Nest$sminstall(Landroid/app/Activity;Ljava/io/File;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
+    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->install(Landroid/app/Activity;Ljava/io/File;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
+    invoke-static {p1, p2, v0, v1}, Lcom/videshkarmakar/cinera/UpdateManager;->access$1000(Landroid/app/Activity;Ljava/io/File;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
 
-    .line 632
     return-void
 .end method

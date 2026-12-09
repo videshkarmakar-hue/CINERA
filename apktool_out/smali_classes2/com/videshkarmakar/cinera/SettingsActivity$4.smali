@@ -51,6 +51,5 @@
 
     invoke-static {v0}, Lcom/videshkarmakar/cinera/UpdateManager;->checkFromSettings(Landroid/app/Activity;)V
 
-    .line 95
     return-void
 .end method

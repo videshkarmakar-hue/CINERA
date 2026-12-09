@@ -98,6 +98,9 @@ public final class NavBarStyler {
                 applyColor(icon, railColor);
             }
         }
+
+        // Same calm entrance as the splash, applied to the home header once.
+        HeaderReveal.reveal(group);
     }
 
     private static void applyColor(ImageView icon, int color) {

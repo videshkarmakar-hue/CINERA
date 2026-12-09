@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 321
+    .line 326
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$7$1;->this$1:Lcom/videshkarmakar/cinera/SettingsActivity$7;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public run()V
     .registers 3
 
-    .line 324
+    .line 329
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$7$1;->this$1:Lcom/videshkarmakar/cinera/SettingsActivity$7;
 
     iget-object v0, v0, Lcom/videshkarmakar/cinera/SettingsActivity$7;->val$status:Landroid/widget/TextView;
@@ -55,7 +55,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 325
+    .line 330
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$7$1;->this$1:Lcom/videshkarmakar/cinera/SettingsActivity$7;
 
     iget-object v0, v0, Lcom/videshkarmakar/cinera/SettingsActivity$7;->val$status:Landroid/widget/TextView;
@@ -64,6 +64,5 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 326
     return-void
 .end method

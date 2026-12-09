@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 367
+    .line 372
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,51 +46,51 @@
 .method public run()V
     .registers 6
 
-    .line 370
+    .line 375
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-virtual {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->getCacheDir()Ljava/io/File;
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$smdirectorySize(Ljava/io/File;)J
+    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->directorySize(Ljava/io/File;)J
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$300(Ljava/io/File;)J
 
     move-result-wide v0
 
-    .line 371
+    .line 376
     iget-object v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-virtual {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->getCacheDir()Ljava/io/File;
 
     move-result-object v2
 
-    invoke-static {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$smdeleteChildren(Ljava/io/File;)V
+    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->deleteChildren(Ljava/io/File;)V
+    invoke-static {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$400(Ljava/io/File;)V
 
-    .line 372
+    .line 377
     iget-object v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-virtual {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->getExternalCacheDir()Ljava/io/File;
 
     move-result-object v2
 
-    .line 373
     if-eqz v2, :cond_23
 
-    .line 374
-    invoke-static {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$smdirectorySize(Ljava/io/File;)J
+    .line 379
+    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->directorySize(Ljava/io/File;)J
+    invoke-static {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$300(Ljava/io/File;)J
 
     move-result-wide v3
 
     add-long/2addr v0, v3
 
-    .line 375
-    invoke-static {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$smdeleteChildren(Ljava/io/File;)V
+    .line 380
+    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->deleteChildren(Ljava/io/File;)V
+    invoke-static {v2}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$400(Ljava/io/File;)V
 
-    .line 377
+    .line 383
     :cond_23
-    nop
-
-    .line 378
     iget-object v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$8;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     new-instance v3, Lcom/videshkarmakar/cinera/SettingsActivity$8$1;
@@ -99,6 +99,5 @@
 
     invoke-virtual {v2, v3}, Lcom/videshkarmakar/cinera/SettingsActivity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 384
     return-void
 .end method

@@ -59,6 +59,5 @@
 
     invoke-virtual {v0, v1}, Lcom/videshkarmakar/cinera/SettingsActivity;->startActivity(Landroid/content/Intent;)V
 
-    .line 72
     return-void
 .end method

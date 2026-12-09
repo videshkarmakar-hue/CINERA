@@ -49,8 +49,8 @@
     .line 101
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$5;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$mopenAppInfo(Lcom/videshkarmakar/cinera/SettingsActivity;)V
+    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->openAppInfo()V
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$100(Lcom/videshkarmakar/cinera/SettingsActivity;)V
 
-    .line 102
     return-void
 .end method

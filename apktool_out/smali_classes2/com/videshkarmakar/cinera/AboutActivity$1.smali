@@ -51,6 +51,5 @@
 
     invoke-virtual {p1}, Lcom/videshkarmakar/cinera/AboutActivity;->finish()V
 
-    .line 79
     return-void
 .end method

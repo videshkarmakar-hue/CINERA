@@ -41,23 +41,22 @@
 
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
-    .registers 5
-    .param p1, "dialog"    # Landroid/content/DialogInterface;
-    .param p2, "which"    # I
+    .registers 3
 
     .line 333
     invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
 
-    .line 334
-    const/4 v0, 0x0
+    const/4 p1, 0x0
 
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/UpdateManager;->-$$Nest$sfputchecking(Z)V
+    .line 334
+    # setter for: Lcom/videshkarmakar/cinera/UpdateManager;->checking:Z
+    invoke-static {p1}, Lcom/videshkarmakar/cinera/UpdateManager;->access$002(Z)Z
 
     .line 335
-    iget-object v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$7;->val$activity:Landroid/app/Activity;
+    iget-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$7;->val$activity:Landroid/app/Activity;
 
-    invoke-static {v1, v0}, Lcom/videshkarmakar/cinera/UpdateManager;->-$$Nest$smcheckForUpdate(Landroid/app/Activity;Z)V
+    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->checkForUpdate(Landroid/app/Activity;Z)V
+    invoke-static {p2, p1}, Lcom/videshkarmakar/cinera/UpdateManager;->access$600(Landroid/app/Activity;Z)V
 
-    .line 336
     return-void
 .end method

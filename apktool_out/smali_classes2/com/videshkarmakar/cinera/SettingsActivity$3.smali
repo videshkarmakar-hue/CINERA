@@ -49,8 +49,8 @@
     .line 88
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$3;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->-$$Nest$mopenNotificationSettings(Lcom/videshkarmakar/cinera/SettingsActivity;)V
+    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->openNotificationSettings()V
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$000(Lcom/videshkarmakar/cinera/SettingsActivity;)V
 
-    .line 89
     return-void
 .end method

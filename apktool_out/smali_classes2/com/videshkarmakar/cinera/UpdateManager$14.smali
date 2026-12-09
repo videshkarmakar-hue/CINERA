@@ -41,18 +41,15 @@
 
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
-    .registers 4
-    .param p1, "dialog"    # Landroid/content/DialogInterface;
-    .param p2, "which"    # I
+    .registers 3
 
     .line 584
     invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
 
     .line 585
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$14;->val$activity:Landroid/app/Activity;
+    iget-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$14;->val$activity:Landroid/app/Activity;
 
-    invoke-virtual {v0}, Landroid/app/Activity;->finishAffinity()V
+    invoke-virtual {p1}, Landroid/app/Activity;->finishAffinity()V
 
-    .line 586
     return-void
 .end method

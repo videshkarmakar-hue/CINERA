@@ -31,12 +31,9 @@
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
     .registers 3
-    .param p1, "dialog"    # Landroid/content/DialogInterface;
-    .param p2, "which"    # I
 
     .line 577
     invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
 
-    .line 578
     return-void
 .end method

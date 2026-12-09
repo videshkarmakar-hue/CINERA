@@ -53,78 +53,47 @@
 
 # virtual methods
 .method public run()V
-    .registers 12
-
-    .line 376
-    const/4 v1, 0x0
-
-    .line 377
-    .local v1, "apk":Ljava/io/File;
-    const/4 v2, 0x0
+    .registers 4
 
     .line 379
-    .local v2, "error":Ljava/lang/String;
-    :try_start_2
+    :try_start_0
     iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$9;->val$activity:Landroid/app/Activity;
 
-    iget-object v3, p0, Lcom/videshkarmakar/cinera/UpdateManager$9;->val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
+    iget-object v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$9;->val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
 
-    iget-object v3, v3, Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;->apkUrl:Ljava/lang/String;
+    iget-object v1, v1, Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;->apkUrl:Ljava/lang/String;
 
-    iget-object v4, p0, Lcom/videshkarmakar/cinera/UpdateManager$9;->val$progress:Landroid/app/AlertDialog;
+    iget-object v2, p0, Lcom/videshkarmakar/cinera/UpdateManager$9;->val$progress:Landroid/app/AlertDialog;
 
-    invoke-static {v0, v3, v4}, Lcom/videshkarmakar/cinera/UpdateManager;->-$$Nest$smdownload(Landroid/content/Context;Ljava/lang/String;Landroid/app/AlertDialog;)Ljava/io/File;
+    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->download(Landroid/content/Context;Ljava/lang/String;Landroid/app/AlertDialog;)Ljava/io/File;
+    invoke-static {v0, v1, v2}, Lcom/videshkarmakar/cinera/UpdateManager;->access$700(Landroid/content/Context;Ljava/lang/String;Landroid/app/AlertDialog;)Ljava/io/File;
 
     move-result-object v0
-    :try_end_e
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_e} :catch_10
+    :try_end_c
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_c} :catch_d
 
-    move-object v1, v0
+    goto :goto_12
 
-    .line 382
-    goto :goto_15
-
-    .line 380
-    :catch_10
+    :catch_d
     move-exception v0
 
     .line 381
-    .local v0, "e":Ljava/lang/Exception;
     invoke-virtual {v0}, Ljava/lang/Exception;->toString()Ljava/lang/String;
 
-    move-result-object v2
-
-    .line 383
-    .end local v0    # "e":Ljava/lang/Exception;
-    :goto_15
-    move-object v7, v1
-
-    .line 384
-    .local v7, "file":Ljava/io/File;
-    move-object v0, v2
+    const/4 v0, 0x0
 
     .line 385
-    .local v0, "failure":Ljava/lang/String;
-    invoke-static {}, Lcom/videshkarmakar/cinera/UpdateManager;->-$$Nest$sfgetMAIN()Landroid/os/Handler;
+    :goto_12
+    # getter for: Lcom/videshkarmakar/cinera/UpdateManager;->MAIN:Landroid/os/Handler;
+    invoke-static {}, Lcom/videshkarmakar/cinera/UpdateManager;->access$400()Landroid/os/Handler;
 
-    move-result-object v10
+    move-result-object v1
 
-    new-instance v3, Lcom/videshkarmakar/cinera/UpdateManager$9$1;
+    new-instance v2, Lcom/videshkarmakar/cinera/UpdateManager$9$1;
 
-    iget-object v5, p0, Lcom/videshkarmakar/cinera/UpdateManager$9;->val$progress:Landroid/app/AlertDialog;
+    invoke-direct {v2, p0, v0}, Lcom/videshkarmakar/cinera/UpdateManager$9$1;-><init>(Lcom/videshkarmakar/cinera/UpdateManager$9;Ljava/io/File;)V
 
-    iget-object v6, p0, Lcom/videshkarmakar/cinera/UpdateManager$9;->val$activity:Landroid/app/Activity;
+    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    iget-boolean v8, p0, Lcom/videshkarmakar/cinera/UpdateManager$9;->val$manual:Z
-
-    iget-object v9, p0, Lcom/videshkarmakar/cinera/UpdateManager$9;->val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
-
-    move-object v4, p0
-
-    invoke-direct/range {v3 .. v9}, Lcom/videshkarmakar/cinera/UpdateManager$9$1;-><init>(Lcom/videshkarmakar/cinera/UpdateManager$9;Landroid/app/AlertDialog;Landroid/app/Activity;Ljava/io/File;ZLcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;)V
-
-    invoke-virtual {v10, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-
-    .line 405
     return-void
 .end method

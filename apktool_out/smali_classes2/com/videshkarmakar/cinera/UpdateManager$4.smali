@@ -49,19 +49,17 @@
 
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
-    .registers 6
-    .param p1, "dialog"    # Landroid/content/DialogInterface;
-    .param p2, "which"    # I
+    .registers 4
 
     .line 299
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$4;->val$activity:Landroid/app/Activity;
+    iget-object p1, p0, Lcom/videshkarmakar/cinera/UpdateManager$4;->val$activity:Landroid/app/Activity;
 
-    iget-object v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$4;->val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
+    iget-object p2, p0, Lcom/videshkarmakar/cinera/UpdateManager$4;->val$info:Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
 
-    iget-boolean v2, p0, Lcom/videshkarmakar/cinera/UpdateManager$4;->val$manual:Z
+    iget-boolean v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$4;->val$manual:Z
 
-    invoke-static {v0, v1, v2}, Lcom/videshkarmakar/cinera/UpdateManager;->-$$Nest$smstartDownload(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
+    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->startDownload(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
+    invoke-static {p1, p2, v0}, Lcom/videshkarmakar/cinera/UpdateManager;->access$500(Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Z)V
 
-    .line 300
     return-void
 .end method

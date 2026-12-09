@@ -25,61 +25,50 @@
 .end method
 
 .method private static describe(Ljava/lang/Exception;)Ljava/lang/String;
-    .registers 4
-    .param p0, "e"    # Ljava/lang/Exception;
+    .registers 3
 
     .line 678
     invoke-virtual {p0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
+
+    if-eqz p0, :cond_1c
 
     .line 679
-    .local v0, "detail":Ljava/lang/String;
-    if-eqz v0, :cond_21
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
 
-    invoke-virtual {v0}, Ljava/lang/String;->length()I
+    move-result v0
 
-    move-result v1
+    if-nez v0, :cond_d
 
-    if-nez v1, :cond_d
-
-    goto :goto_21
+    goto :goto_1c
 
     :cond_d
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v1, ": "
 
-    const-string v2, ": "
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v1
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object p0
 
-    move-result-object v1
+    return-object p0
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    :cond_1c
+    :goto_1c
+    const-string p0, ""
 
-    move-result-object v1
-
-    goto :goto_23
-
-    :cond_21
-    :goto_21
-    const-string v1, ""
-
-    :goto_23
-    return-object v1
+    return-object p0
 .end method
 
 
 # virtual methods
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
-    .registers 11
-    .param p1, "context"    # Landroid/content/Context;
-    .param p2, "intent"    # Landroid/content/Intent;
+    .registers 8
 
     .line 651
     const-string v0, "android.content.pm.extra.STATUS"
@@ -91,216 +80,170 @@
     move-result v0
 
     .line 652
-    .local v0, "status":I
     const-string v2, "android.content.pm.extra.STATUS_MESSAGE"
 
     invoke-virtual {p2, v2}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 654
-    .local v2, "message":Ljava/lang/String;
     const/4 v3, 0x1
 
+    .line 654
     const-string v4, "CineraUpdate"
 
-    if-ne v0, v1, :cond_4b
+    if-ne v0, v1, :cond_46
 
     .line 655
-    const-string v1, "android.intent.extra.INTENT"
+    const-string v0, "android.intent.extra.INTENT"
 
-    invoke-virtual {p2, v1}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
+    invoke-virtual {p2, v0}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
 
-    move-result-object v1
+    move-result-object p2
 
-    check-cast v1, Landroid/content/Intent;
+    check-cast p2, Landroid/content/Intent;
 
-    .line 656
-    .local v1, "confirm":Landroid/content/Intent;
-    if-eqz v1, :cond_4a
+    if-eqz p2, :cond_9b
+
+    const/high16 v0, 0x10000000
 
     .line 657
-    const/high16 v5, 0x10000000
-
-    invoke-virtual {v1, v5}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+    invoke-virtual {p2, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
     .line 659
     :try_start_21
-    invoke-virtual {p1, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    invoke-virtual {p1, p2}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
     :try_end_24
-    .catch Ljava/lang/Exception; {:try_start_21 .. :try_end_24} :catch_25
+    .catch Ljava/lang/Exception; {:try_start_21 .. :try_end_24} :catch_26
 
-    .line 665
-    goto :goto_4a
+    goto/16 :goto_9b
 
-    .line 660
-    :catch_25
-    move-exception v5
+    :catch_26
+    move-exception p2
 
     .line 661
-    .local v5, "e":Ljava/lang/Exception;
-    const-string v6, "Could not open the system installer prompt"
+    const-string v0, "Could not open the system installer prompt"
 
-    invoke-static {v4, v6, v5}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    invoke-static {v4, v0, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 662
-    nop
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "Could not open the installer"
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     .line 663
-    invoke-static {v5}, Lcom/videshkarmakar/cinera/UpdateManager$InstallReceiver;->describe(Ljava/lang/Exception;)Ljava/lang/String;
+    invoke-static {p2}, Lcom/videshkarmakar/cinera/UpdateManager$InstallReceiver;->describe(Ljava/lang/Exception;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object p2
 
-    new-instance v6, Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    const-string v7, "Could not open the installer"
-
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v6
-
-    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
+    move-result-object p2
 
     .line 662
-    invoke-static {p1, v4, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p1, p2, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
-    move-result-object v3
+    move-result-object p1
 
     .line 664
-    invoke-virtual {v3}, Landroid/widget/Toast;->show()V
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 667
-    .end local v1    # "confirm":Landroid/content/Intent;
-    .end local v5    # "e":Ljava/lang/Exception;
-    :cond_4a
-    :goto_4a
-    goto :goto_b2
+    goto :goto_9b
 
-    :cond_4b
-    if-nez v0, :cond_58
+    :cond_46
+    if-nez v0, :cond_53
 
     .line 668
-    const-string v1, "CIN\u00c9RA updated successfully"
+    const-string p2, "CIN\u00c9RA updated successfully"
 
-    const/4 v3, 0x0
+    const/4 v0, 0x0
 
-    invoke-static {p1, v1, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p1, p2, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
-    move-result-object v1
+    move-result-object p1
 
-    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    goto :goto_b2
+    return-void
 
-    .line 669
-    :cond_58
-    if-eq v0, v1, :cond_b2
+    :cond_53
+    if-eq v0, v1, :cond_9b
 
     .line 670
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance p2, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v1, "Install failed with status "
 
-    const-string v5, "Install failed with status "
+    invoke-direct {p2, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move-result-object v1
+    const-string v0, ": "
 
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v1
+    invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v5, ": "
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object p2
 
-    move-result-object v1
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v4, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v4, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 671
-    nop
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    const-string v1, "Update failed"
+
+    invoke-direct {p2, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    if-eqz v2, :cond_8b
 
     .line 672
-    if-eqz v2, :cond_96
-
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
     move-result v1
 
-    if-nez v1, :cond_84
+    if-nez v1, :cond_7e
 
-    goto :goto_96
+    goto :goto_8b
 
-    :cond_84
+    :cond_7e
     new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v1
-
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
-    goto :goto_98
+    goto :goto_8d
 
-    :cond_96
-    :goto_96
-    const-string v1, ""
+    :cond_8b
+    :goto_8b
+    const-string v0, ""
 
-    :goto_98
-    new-instance v4, Ljava/lang/StringBuilder;
+    :goto_8d
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    const-string v5, "Update failed"
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
+    move-result-object p2
 
     .line 671
-    invoke-static {p1, v1, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p1, p2, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
-    move-result-object v1
+    move-result-object p1
 
     .line 673
-    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 675
-    :cond_b2
-    :goto_b2
+    :cond_9b
+    :goto_9b
     return-void
 .end method

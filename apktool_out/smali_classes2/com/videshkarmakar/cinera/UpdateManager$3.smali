@@ -45,68 +45,49 @@
 
 # virtual methods
 .method public run()V
-    .registers 10
+    .registers 6
 
-    .line 163
-    const/4 v1, 0x0
-
-    .line 164
-    .local v1, "info":Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
-    const/4 v2, 0x0
+    const/4 v0, 0x0
 
     .line 166
-    .local v2, "error":Ljava/lang/String;
-    :try_start_2
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/UpdateManager$3;->val$activity:Landroid/app/Activity;
+    :try_start_1
+    iget-object v1, p0, Lcom/videshkarmakar/cinera/UpdateManager$3;->val$activity:Landroid/app/Activity;
 
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/UpdateManager;->-$$Nest$smfetchLatest(Landroid/content/Context;)Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
+    # invokes: Lcom/videshkarmakar/cinera/UpdateManager;->fetchLatest(Landroid/content/Context;)Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
+    invoke-static {v1}, Lcom/videshkarmakar/cinera/UpdateManager;->access$300(Landroid/content/Context;)Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
 
-    move-result-object v0
-    :try_end_8
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_8} :catch_a
+    move-result-object v1
+    :try_end_7
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_7} :catch_b
+
+    move-object v4, v1
 
     move-object v1, v0
 
-    .line 169
-    goto :goto_f
+    move-object v0, v4
 
-    .line 167
-    :catch_a
-    move-exception v0
+    goto :goto_10
+
+    :catch_b
+    move-exception v1
 
     .line 168
-    .local v0, "e":Ljava/lang/Exception;
-    invoke-virtual {v0}, Ljava/lang/Exception;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Ljava/lang/Exception;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 172
+    :goto_10
+    # getter for: Lcom/videshkarmakar/cinera/UpdateManager;->MAIN:Landroid/os/Handler;
+    invoke-static {}, Lcom/videshkarmakar/cinera/UpdateManager;->access$400()Landroid/os/Handler;
 
     move-result-object v2
 
-    .line 170
-    .end local v0    # "e":Ljava/lang/Exception;
-    :goto_f
-    move-object v7, v1
-
-    .line 171
-    .local v7, "result":Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;
-    move-object v8, v2
-
-    .line 172
-    .local v8, "failure":Ljava/lang/String;
-    invoke-static {}, Lcom/videshkarmakar/cinera/UpdateManager;->-$$Nest$sfgetMAIN()Landroid/os/Handler;
-
-    move-result-object v0
-
     new-instance v3, Lcom/videshkarmakar/cinera/UpdateManager$3$1;
 
-    iget-object v5, p0, Lcom/videshkarmakar/cinera/UpdateManager$3;->val$activity:Landroid/app/Activity;
+    invoke-direct {v3, p0, v0, v1}, Lcom/videshkarmakar/cinera/UpdateManager$3$1;-><init>(Lcom/videshkarmakar/cinera/UpdateManager$3;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Ljava/lang/String;)V
 
-    iget-object v6, p0, Lcom/videshkarmakar/cinera/UpdateManager$3;->val$callback:Lcom/videshkarmakar/cinera/UpdateManager$Callback;
+    invoke-virtual {v2, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    move-object v4, p0
-
-    invoke-direct/range {v3 .. v8}, Lcom/videshkarmakar/cinera/UpdateManager$3$1;-><init>(Lcom/videshkarmakar/cinera/UpdateManager$3;Landroid/app/Activity;Lcom/videshkarmakar/cinera/UpdateManager$Callback;Lcom/videshkarmakar/cinera/UpdateManager$UpdateInfo;Ljava/lang/String;)V
-
-    invoke-virtual {v0, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-
-    .line 181
     return-void
 .end method
