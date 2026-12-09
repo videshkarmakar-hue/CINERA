@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 119
+    .line 96
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$1$1;->this$1:Lcom/videshkarmakar/cinera/SplashAnimator$1;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public run()V
     .registers 4
 
-    .line 122
+    .line 99
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$1$1;->this$1:Lcom/videshkarmakar/cinera/SplashAnimator$1;
 
     iget-object v0, v0, Lcom/videshkarmakar/cinera/SplashAnimator$1;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
@@ -71,7 +71,7 @@
 
     goto :goto_37
 
-    .line 125
+    .line 102
     :cond_15
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$1$1;->this$1:Lcom/videshkarmakar/cinera/SplashAnimator$1;
 
@@ -94,7 +94,7 @@
 
     const-wide/16 v1, 0x140
 
-    .line 126
+    .line 103
     invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0

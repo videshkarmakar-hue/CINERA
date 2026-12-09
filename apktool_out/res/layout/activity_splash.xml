@@ -14,7 +14,7 @@
         android:scaleType="centerCrop"
         android:src="@drawable/splash_icon" />
 
-    <!-- One column at the bottom: wordmark, tagline, one action, hint, credit -->
+    <!-- One column at the bottom: wordmark, tagline, swipe hint, credit -->
     <LinearLayout
         android:id="@+id/splash_wordmark"
         android:layout_width="match_parent"
@@ -48,57 +48,11 @@
             android:textColor="#9A96A0"
             android:textSize="11sp" />
 
-        <FrameLayout
-            android:id="@+id/explore_button"
-            android:layout_width="wrap_content"
-            android:layout_height="52dp"
-            android:layout_marginTop="32dp"
-            android:clickable="true"
-            android:focusable="true">
-
-            <LinearLayout
-                android:id="@+id/splash_pill_inner"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/btn_splash_explore"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:paddingLeft="28dp"
-                android:paddingRight="28dp">
-
-                <ImageView
-                    android:id="@+id/splash_play_icon"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_splash_play" />
-
-                <TextView
-                    android:id="@+id/splash_explore_label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="8dp"
-                    android:fontFamily="@font/instrument_sans"
-                    android:text="Explore"
-                    android:textColor="#FFFFFF"
-                    android:textSize="17sp" />
-            </LinearLayout>
-
-            <!-- One thin red line inside the pill, like light on a screen edge -->
-            <View
-                android:id="@+id/splash_pill_line"
-                android:layout_width="120dp"
-                android:layout_height="1dp"
-                android:layout_gravity="bottom|center_horizontal"
-                android:layout_marginBottom="8dp"
-                android:background="@drawable/splash_divider_glow" />
-        </FrameLayout>
-
         <LinearLayout
             android:id="@+id/splash_hint_row"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="40dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 

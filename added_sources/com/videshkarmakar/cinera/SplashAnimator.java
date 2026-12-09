@@ -10,7 +10,6 @@ import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 import android.view.MotionEvent;
-import android.view.VelocityTracker;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.TextView;
@@ -19,7 +18,7 @@ import android.widget.TextView;
  * Motion for the CINERA splash screen.
  *
  * One entrance, one shared curve (Motion), small rises, no bounce, no loops.
- * Swipe up on the pill or anywhere on the screen to continue.
+ * Swipe up anywhere on the screen to continue.
  */
 public final class SplashAnimator {
 
@@ -28,26 +27,19 @@ public final class SplashAnimator {
     private static final long D_HERO = 0L;
     private static final long D_WORDMARK = 120L;
     private static final long D_TAGLINE = 240L;
-    private static final long D_PILL = 360L;
-    private static final long D_PLAY = 440L;
-    private static final long D_LABEL = 500L;
-    private static final long D_LINE = 560L;
-    private static final long D_HINT = 640L;
-    private static final long D_CREDIT = 720L;
-    private static final long D_NUDGE = 1400L;
+    private static final long D_HINT = 400L;
+    private static final long D_CREDIT = 480L;
+    private static final long D_NUDGE = 1200L;
 
     private final Activity activity;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final float density;
 
     private TextView wordmark;
-    private View pill;
     private View root;
     private View hintIcon;
 
     private boolean leaving;
-    private float pillTouchStart;
-    private VelocityTracker tracker;
     private float screenTouchStart;
 
     private SplashAnimator(Activity activity) {
@@ -63,16 +55,15 @@ public final class SplashAnimator {
         try {
             new SplashAnimator(activity).start();
         } catch (Throwable ignored) {
-            // Splash stays usable: the click listener on the pill still continues.
+            // Splash stays usable even if animation setup fails.
         }
     }
 
     private void start() {
         root = find("splash_root");
         wordmark = (TextView) find("splash_wordmark_text");
-        pill = find("explore_button");
         hintIcon = find("splash_swipe_hint");
-        if (wordmark == null || pill == null) {
+        if (wordmark == null) {
             return;
         }
 
@@ -89,20 +80,6 @@ public final class SplashAnimator {
 
         Motion.rise(wordmark, D_WORDMARK, Motion.RISE, Motion.ENTER);
         Motion.rise(find("splash_tagline"), D_TAGLINE, Motion.RISE, Motion.ENTER);
-        Motion.rise(pill, D_PILL, Motion.RISE, Motion.ENTER);
-
-        Motion.rise(find("splash_play_icon"), D_PLAY, 4f, Motion.ENTER);
-        Motion.rise(find("splash_explore_label"), D_LABEL, 4f, Motion.ENTER);
-
-        View line = find("splash_pill_line");
-        if (line != null) {
-            line.setAlpha(0f);
-            line.setScaleX(0f);
-            line.setPivotX(dp(60f));
-            line.animate().alpha(1f).scaleX(1f)
-                    .setStartDelay(D_LINE).setDuration(420L).setInterpolator(CURVE).start();
-        }
-
         Motion.rise(find("splash_swipe_hint"), D_HINT, Motion.RISE, Motion.ENTER);
         Motion.rise(find("splash_hint_text"), D_HINT + 60L, Motion.RISE, Motion.ENTER);
         Motion.rise(find("splash_credit"), D_CREDIT, Motion.RISE, Motion.ENTER);
@@ -129,7 +106,7 @@ public final class SplashAnimator {
             }
         }, D_NUDGE);
 
-        attachGestures();
+        attachSwipe();
     }
 
     private View find(String name) {
@@ -165,82 +142,26 @@ public final class SplashAnimator {
         }
     }
 
-    private void attachGestures() {
-        if (pill != null) {
-            pill.setOnTouchListener(new View.OnTouchListener() {
-                @Override
-                public boolean onTouch(View view, MotionEvent event) {
-                    switch (event.getActionMasked()) {
-                        case MotionEvent.ACTION_DOWN:
-                            pillTouchStart = event.getY();
-                            view.animate().scaleX(0.98f).scaleY(0.98f)
-                                    .setDuration(Motion.FAST).setInterpolator(CURVE).start();
-                            if (tracker != null) {
-                                tracker.recycle();
-                            }
-                            tracker = VelocityTracker.obtain();
-                            tracker.addMovement(event);
-                            return false;
-                        case MotionEvent.ACTION_MOVE:
-                            if (tracker != null) {
-                                tracker.addMovement(event);
-                            }
-                            float dy = event.getY() - pillTouchStart;
-                            if (dy < 0f) {
-                                float lift = Math.max(dy * 0.55f, -dp(32f));
-                                view.setTranslationY(lift);
-                                view.setAlpha(1f + lift / dp(64f));
-                            }
-                            return false;
-                        case MotionEvent.ACTION_UP:
-                        case MotionEvent.ACTION_CANCEL:
-                            view.animate().scaleX(1f).scaleY(1f)
-                                    .setDuration(Motion.FAST).setInterpolator(CURVE).start();
-                            float velocity = 0f;
-                            if (tracker != null) {
-                                tracker.addMovement(event);
-                                tracker.computeCurrentVelocity(1000);
-                                velocity = tracker.getYVelocity();
-                                tracker.recycle();
-                                tracker = null;
-                            }
-                            boolean up = view.getTranslationY() < -dp(48f) || velocity < -800f;
-                            if (up) {
-                                leave();
-                            } else {
-                                settle(view);
-                            }
-                            return false;
-                        default:
-                            return false;
+    private void attachSwipe() {
+        if (root == null) {
+            return;
+        }
+        root.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View view, MotionEvent event) {
+                if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                    screenTouchStart = event.getY();
+                } else if (event.getActionMasked() == MotionEvent.ACTION_UP) {
+                    if (screenTouchStart - event.getY() > dp(96f)) {
+                        leave();
                     }
                 }
-            });
-        }
-
-        if (root != null) {
-            root.setOnTouchListener(new View.OnTouchListener() {
-                @Override
-                public boolean onTouch(View view, MotionEvent event) {
-                    if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
-                        screenTouchStart = event.getY();
-                    } else if (event.getActionMasked() == MotionEvent.ACTION_UP) {
-                        if (screenTouchStart - event.getY() > dp(96f)) {
-                            leave();
-                        }
-                    }
-                    return false;
-                }
-            });
-        }
+                return true;
+            }
+        });
     }
 
-    private void settle(View view) {
-        view.animate().translationY(0f).alpha(1f)
-                .setDuration(200L).setInterpolator(CURVE).start();
-    }
-
-    /** Fade out, then continue on the same path the pill click uses. */
+    /** Fade up, then continue into the app. */
     private void leave() {
         if (leaving) {
             return;
@@ -252,13 +173,18 @@ public final class SplashAnimator {
             continueToMain();
             return;
         }
-        content.animate().alpha(0f).setDuration(200L).setInterpolator(CURVE).start();
+        content.animate()
+                .alpha(0f)
+                .translationY(-dp(24f))
+                .setDuration(280L)
+                .setInterpolator(CURVE)
+                .start();
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
                 continueToMain();
             }
-        }, 200L);
+        }, 260L);
     }
 
     private void continueToMain() {
@@ -278,7 +204,7 @@ public final class SplashAnimator {
             try {
                 activity.getClass().getMethod("K").invoke(activity);
             } catch (Throwable alsoIgnored) {
-                // Nothing left to try; the pill click still works.
+                // No action left.
             }
         }
     }
