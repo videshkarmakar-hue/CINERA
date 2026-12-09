@@ -2,6 +2,7 @@
 <resources>
   <!-- CINÉRA splash screen color palette adapted from the Tailwind design -->
   <color name="cinera_background">#131316</color>
+  <color name="cinera_splash_bg">#0E0E11</color>
   <color name="cinera_on_background">#E4E1E6</color>
   <color name="cinera_primary">#FF5447</color>
   <color name="cinera_on_primary">#690003</color>

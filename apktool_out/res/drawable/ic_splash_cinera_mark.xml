@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+
+    <!-- Outer C ribbon -->
+    <path android:pathData="M119.5,47.2C109.7,36.1 95.4,29 79.4,29C49.9,29 26,52.9 26,82.4C26,111.9 49.9,135.8 79.4,135.8C95.9,135.8 110.7,128.3 120.5,116.5C124.4,111.8 121.1,104.7 115,104.7H102.3C99.3,104.7 96.4,106 94.3,108.1C90.4,112 85.2,114.3 79.4,114.3C61.8,114.3 47.5,100 47.5,82.4C47.5,64.8 61.8,50.5 79.4,50.5C85.5,50.5 91.2,52.2 96,55.2C98.2,56.6 100.7,57.3 103.3,57.3H114.5C120.7,57.3 123.7,51.9 119.5,47.2Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="20"
+                android:startY="20"
+                android:endX="135"
+                android:endY="145">
+                <item android:offset="0" android:color="#E879F9" />
+                <item android:offset="0.45" android:color="#7C3AED" />
+                <item android:offset="0.75" android:color="#3B82F6" />
+                <item android:offset="1" android:color="#38BDF8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Inner ribbon depth -->
+    <path
+        android:fillAlpha="0.7"
+        android:pathData="M47.5,82.4C47.5,64.8 61.8,50.5 79.4,50.5C68,54.5 59.5,67.2 59.5,82.4C59.5,97.6 68,110.3 79.4,114.3C61.8,114.3 47.5,100 47.5,82.4Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="25"
+                android:startY="50"
+                android:endX="130"
+                android:endY="130">
+                <item android:offset="0" android:color="#A855F7" />
+                <item android:offset="0.5" android:color="#4F46E5" />
+                <item android:offset="1" android:color="#22D3EE" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Center play triangle -->
+    <path android:pathData="M73.5,64.8C73.5,61.9 76.7,60.1 79.2,61.6L101.4,75.2C103.8,76.7 103.8,80.1 101.4,81.6L79.2,95.2C76.7,96.7 73.5,94.9 73.5,92V64.8Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="68"
+                android:startY="58"
+                android:endX="102"
+                android:endY="96">
+                <item android:offset="0" android:color="#C084FC" />
+                <item android:offset="1" android:color="#60A5FA" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

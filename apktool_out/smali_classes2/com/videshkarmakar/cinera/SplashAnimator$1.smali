@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 114
+    .line 116
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$1;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public run()V
     .registers 2
 
-    .line 117
+    .line 119
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$1;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->startLoops()V

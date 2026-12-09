@@ -18,11 +18,11 @@ import android.widget.TextView;
  */
 public final class NavBarStyler {
 
-    private static final int PILL_COLOR = 0xFF111827;
-    private static final int INK_COLOR = 0xFF1C2029;
-    private static final int ON_PILL_COLOR = 0xFFFFFFFF;
-    private static final int RAIL_ACTIVE_COLOR = 0xFFE50914;
-    private static final int RAIL_INACTIVE_COLOR = 0xFF8E8E94;
+    private static final int PILL_COLOR = 0xFFFFFFFF;
+    private static final int INK_COLOR = 0xFFE4E1E6;
+    private static final int ON_PILL_COLOR = 0xFF131316;
+    private static final int RAIL_ACTIVE_COLOR = 0xFFFF5447;
+    private static final int RAIL_INACTIVE_COLOR = 0xFFC8C5CA;
 
     private NavBarStyler() {
     }
@@ -62,23 +62,7 @@ public final class NavBarStyler {
                     if (label != null) {
                         label.setTextColor(ON_PILL_COLOR);
                     }
-                    if (icon != null) {
-                        icon.animate().cancel();
-                        icon.setScaleX(1f);
-                        icon.setScaleY(1f);
-                        icon.animate().scaleX(1.18f).scaleY(1.18f).setDuration(130).withEndAction(new Runnable() {
-                            @Override
-                            public void run() {
-                                icon.animate().scaleX(1f).scaleY(1f).setDuration(160).start();
-                            }
-                        }).start();
-                    }
                 } else {
-                    if (icon != null) {
-                        icon.animate().cancel();
-                        icon.setScaleX(1f);
-                        icon.setScaleY(1f);
-                    }
                     pill.setBackground(null);
                     applyColor(icon, INK_COLOR);
                     if (label != null) {

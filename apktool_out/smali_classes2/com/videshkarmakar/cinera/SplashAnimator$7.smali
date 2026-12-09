@@ -1,9 +1,6 @@
 .class Lcom/videshkarmakar/cinera/SplashAnimator$7;
-.super Ljava/lang/Object;
+.super Landroid/animation/AnimatorListenerAdapter;
 .source "SplashAnimator.java"
-
-# interfaces
-.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -33,24 +30,24 @@
         }
     .end annotation
 
-    .line 351
+    .line 311
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$7;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public run()V
+.method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 2
 
-    .line 354
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$7;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
+    .line 314
+    iget-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$7;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->continueToMain()V
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$1100(Lcom/videshkarmakar/cinera/SplashAnimator;)V
+    invoke-static {p1}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$800(Lcom/videshkarmakar/cinera/SplashAnimator;)V
 
     return-void
 .end method

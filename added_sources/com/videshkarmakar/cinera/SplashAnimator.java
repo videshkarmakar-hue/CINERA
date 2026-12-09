@@ -6,7 +6,6 @@ import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Intent;
-import android.graphics.Outline;
 import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
@@ -17,7 +16,6 @@ import android.text.style.CharacterStyle;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewOutlineProvider;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.TextView;
 
@@ -27,20 +25,26 @@ import java.util.ArrayList;
  * Motion for the CINERA splash screen.
  *
  * Entrance: each element fades/rises in with one shared curve, staggered.
- * Idle: swipe hint loops softly to show the gesture.
+ * Idle: the two chevrons cascade upward and the label pulses softly.
  * Exit: on swipe up, the screen fades and moves up slowly, then the app opens.
  */
 public final class SplashAnimator {
 
     private static final DecelerateInterpolator CURVE = new DecelerateInterpolator(1.6f);
 
-    private static final long D_LOGO = 60L;
+    private static final long D_MARK = 60L;
     private static final long D_WORDMARK = 200L;
+    private static final long D_DIVIDER = 280L;
     private static final long D_CREDIT = 340L;
     private static final long D_CHEVRON = 500L;
     private static final long D_HINT = 580L;
     private static final long D_BAR = 640L;
     private static final long D_LOOP = 980L;
+
+    private static final long CHEVRON_MS = 1600L;
+    private static final long CHEVRON_OFFSET_MS = 280L;
+    private static final long LABEL_MS = 2000L;
+    private static final float LABEL_ALPHA_LOW = 0.68f;
 
     private static final long EXIT_MS = 720L;
 
@@ -51,7 +55,8 @@ public final class SplashAnimator {
 
     private TextView wordmark;
     private View root;
-    private View hintIcon;
+    private View chevronTop;
+    private View chevronBottom;
     private View hintText;
 
     private boolean leaving;
@@ -78,36 +83,33 @@ public final class SplashAnimator {
     private void start() {
         root = find("splash_root");
         wordmark = (TextView) find("splash_wordmark_text");
-        hintIcon = find("splash_swipe_hint");
+        chevronTop = find("splash_chevron_1");
+        chevronBottom = find("splash_chevron_2");
         hintText = find("splash_hint_text");
         if (wordmark == null) {
             return;
         }
 
         applyWordmarkSpan();
-        clipLogo();
 
-        if (root instanceof ViewGroup) {
-            View topGlow = ((ViewGroup) root).getChildAt(0);
-            if (topGlow != null) {
-                topGlow.setAlpha(0f);
-                topGlow.animate().alpha(1f).setStartDelay(0L).setDuration(900L).setInterpolator(CURVE).start();
-            }
-        }
+        fadeInWave("splash_wave_top", 0L, 1100L);
+        fadeInWave("splash_wave_bottom", 160L, 1300L);
 
-        View logo = find("splash_logo_frame");
-        if (logo != null) {
-            logo.setAlpha(0f);
-            logo.setScaleX(0.94f);
-            logo.setScaleY(0.94f);
-            logo.setTranslationY(dp(10f));
-            logo.animate().alpha(1f).scaleX(1f).scaleY(1f).translationY(0f)
-                    .setStartDelay(D_LOGO).setDuration(560L).setInterpolator(CURVE).start();
+        View mark = find("splash_mark");
+        if (mark != null) {
+            mark.setAlpha(0f);
+            mark.setScaleX(0.9f);
+            mark.setScaleY(0.9f);
+            mark.setTranslationY(dp(12f));
+            mark.animate().alpha(1f).scaleX(1f).scaleY(1f).translationY(0f)
+                    .setStartDelay(D_MARK).setDuration(620L).setInterpolator(CURVE).start();
         }
 
         Motion.rise(wordmark, D_WORDMARK, 8f, 420L);
+        Motion.rise(find("splash_divider"), D_DIVIDER, 6f, 400L);
         Motion.rise(find("splash_credit"), D_CREDIT, 8f, 420L);
-        Motion.rise(hintIcon, D_CHEVRON, 6f, 360L);
+        Motion.rise(chevronTop, D_CHEVRON, 6f, 360L);
+        Motion.rise(chevronBottom, D_CHEVRON + 60L, 6f, 360L);
         Motion.rise(hintText, D_HINT, 6f, 360L);
         Motion.rise(find("splash_home_bar"), D_BAR, 4f, 320L);
 
@@ -121,51 +123,29 @@ public final class SplashAnimator {
         attachSwipe();
     }
 
-    private void clipLogo() {
-        final View icon = find("splash_icon");
-        if (icon == null) {
+    private void fadeInWave(String idName, long delay, long duration) {
+        View wave = find(idName);
+        if (wave == null) {
             return;
         }
-        icon.setOutlineProvider(new ViewOutlineProvider() {
-            @Override
-            public void getOutline(View view, Outline outline) {
-                int r = Math.round(dp(11f));
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), r);
-            }
-        });
-        icon.setClipToOutline(true);
+        wave.setAlpha(0f);
+        wave.animate().alpha(1f).setStartDelay(delay).setDuration(duration).setInterpolator(CURVE).start();
     }
 
     private void startLoops() {
         if (leaving) {
             return;
         }
-        if (hintIcon != null) {
-            hintIcon.animate().cancel();
-            ValueAnimator chev = ValueAnimator.ofFloat(0f, 1f);
-            chev.setDuration(900L);
-            chev.setRepeatCount(ValueAnimator.INFINITE);
-            chev.setRepeatMode(ValueAnimator.REVERSE);
-            chev.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                @Override
-                public void onAnimationUpdate(ValueAnimator animation) {
-                    if (leaving || hintIcon == null) {
-                        return;
-                    }
-                    float t = (Float) animation.getAnimatedValue();
-                    hintIcon.setTranslationY(-dp(6f) * t);
-                    hintIcon.setAlpha(1f - 0.28f * t);
-                }
-            });
-            loops.add(chev);
-            chev.start();
-        }
+        startChevronLoop(chevronTop, 0L, 1f);
+        startChevronLoop(chevronBottom, CHEVRON_OFFSET_MS, 0.8f);
+
         if (hintText != null) {
             hintText.animate().cancel();
             ValueAnimator lab = ValueAnimator.ofFloat(0f, 1f);
-            lab.setDuration(1100L);
+            lab.setDuration(LABEL_MS);
             lab.setRepeatCount(ValueAnimator.INFINITE);
             lab.setRepeatMode(ValueAnimator.REVERSE);
+            lab.setInterpolator(CURVE);
             lab.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
                 @Override
                 public void onAnimationUpdate(ValueAnimator animation) {
@@ -173,12 +153,40 @@ public final class SplashAnimator {
                         return;
                     }
                     float t = (Float) animation.getAnimatedValue();
-                    hintText.setAlpha(1f - 0.28f * t);
+                    hintText.setAlpha(LABEL_ALPHA_LOW + (1f - LABEL_ALPHA_LOW) * (1f - t));
+                    hintText.setTranslationY(-dp(2f) * t);
                 }
             });
             loops.add(lab);
             lab.start();
         }
+    }
+
+    /** One chevron: rises 12dp and fades from 0.25 to full, then back. */
+    private void startChevronLoop(final View chevron, long delay, final float peakAlpha) {
+        if (chevron == null) {
+            return;
+        }
+        chevron.animate().cancel();
+        ValueAnimator anim = ValueAnimator.ofFloat(0f, 1f);
+        anim.setDuration(CHEVRON_MS);
+        anim.setStartDelay(delay);
+        anim.setRepeatCount(ValueAnimator.INFINITE);
+        anim.setRepeatMode(ValueAnimator.REVERSE);
+        anim.setInterpolator(CURVE);
+        anim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(ValueAnimator animation) {
+                if (leaving || chevron == null) {
+                    return;
+                }
+                float t = (Float) animation.getAnimatedValue();
+                chevron.setTranslationY(dp(4f) - dp(12f) * t);
+                chevron.setAlpha(0.25f + (peakAlpha - 0.25f) * t);
+            }
+        });
+        loops.add(anim);
+        anim.start();
     }
 
     private View find(String name) {
@@ -215,6 +223,7 @@ public final class SplashAnimator {
     }
 
     private void attachSwipe() {
+        attachHintTap();
         if (root == null) {
             return;
         }
@@ -233,6 +242,45 @@ public final class SplashAnimator {
         });
     }
 
+    /** The swipe prompt is also a button: tap it, or swipe up on it, to enter. */
+    private void attachHintTap() {
+        final View hint = find("splash_swipe_hint");
+        if (hint == null) {
+            return;
+        }
+        hint.setClickable(true);
+        hint.setFocusable(true);
+        hint.setContentDescription("Swipe up to access");
+        hint.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                leave();
+            }
+        });
+        hint.setOnTouchListener(new View.OnTouchListener() {
+            private float downY;
+
+            @Override
+            public boolean onTouch(View view, MotionEvent event) {
+                if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                    downY = event.getY();
+                    view.animate().scaleX(0.95f).scaleY(0.95f)
+                            .setDuration(110L).setInterpolator(CURVE).start();
+                } else if (event.getActionMasked() == MotionEvent.ACTION_UP
+                        || event.getActionMasked() == MotionEvent.ACTION_CANCEL) {
+                    view.animate().scaleX(1f).scaleY(1f)
+                            .setDuration(180L).setInterpolator(CURVE).start();
+                    if (event.getActionMasked() == MotionEvent.ACTION_UP
+                            && downY - event.getY() > dp(40f)) {
+                        leave();
+                        return true;
+                    }
+                }
+                return false;
+            }
+        });
+    }
+
     /** Slow, smooth fade-up exit, then continue into the app. */
     private void leave() {
         if (leaving) {
@@ -244,7 +292,8 @@ public final class SplashAnimator {
             animator.cancel();
         }
         loops.clear();
-        cancelAnim(hintIcon);
+        cancelAnim(chevronTop);
+        cancelAnim(chevronBottom);
         cancelAnim(hintText);
 
         View content = activity.findViewById(android.R.id.content);
