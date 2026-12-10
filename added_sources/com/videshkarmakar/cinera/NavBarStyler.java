@@ -85,6 +85,9 @@ public final class NavBarStyler {
 
         // Same calm entrance as the splash, applied to the home header once.
         HeaderReveal.reveal(group);
+
+        // Quiet developer credit, shown at a random moment in the main app.
+        CreditPopup.arm(navRoot.getContext());
     }
 
     private static void applyColor(ImageView icon, int color) {
