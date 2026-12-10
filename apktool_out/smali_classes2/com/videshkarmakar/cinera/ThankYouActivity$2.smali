@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 192
+    .line 219
     iput-object p1, p0, Lcom/videshkarmakar/cinera/ThankYouActivity$2;->this$0:Lcom/videshkarmakar/cinera/ThankYouActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,14 +46,14 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .registers 5
 
-    .line 195
+    .line 222
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result p2
 
     if-nez p2, :cond_1f
 
-    .line 197
+    .line 224
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -87,7 +87,7 @@
 
     if-ne p2, v0, :cond_3c
 
-    .line 200
+    .line 227
     :cond_25
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 

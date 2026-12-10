@@ -351,17 +351,16 @@ public final class SplashAnimator {
             Intent from = activity.getIntent();
             String tab = from == null ? null : from.getStringExtra("preselect_tab");
 
-            // First launch only: show the thank-you screen after this splash.
-            boolean seen = false;
+            // First launch, then again every 5 to 6 days.
+            boolean showThankYou = false;
             try {
-                seen = activity.getSharedPreferences(ThankYouActivity.PREFS, Activity.MODE_PRIVATE)
-                        .getBoolean(ThankYouActivity.KEY_SEEN, false);
+                showThankYou = ThankYouActivity.shouldShow(activity);
             } catch (Throwable ignored) {
-                seen = true;
+                showThankYou = false;
             }
 
             Intent intent;
-            if (!seen) {
+            if (showThankYou) {
                 intent = new Intent(activity, ThankYouActivity.class);
             } else {
                 intent = new Intent(activity, Class.forName("com.videshkarmakar.cinera.NativeMainActivity"));

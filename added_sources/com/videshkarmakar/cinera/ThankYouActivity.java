@@ -19,13 +19,40 @@ import android.widget.TextView;
 import java.io.InputStream;
 
 /**
- * One-time thank-you screen, shown after the splash on first launch only.
- * "Continue" marks it seen and opens the app.
+ * Thank-you screen, shown after the splash on first launch, then again
+ * every 5 to 6 days. "Continue" saves the next show date and opens the app.
  */
 public class ThankYouActivity extends Activity {
 
     public static final String PREFS = "cinera_first_launch";
     public static final String KEY_SEEN = "thankyou_seen";
+    public static final String KEY_NEXT = "next_show_ms";
+    public static final String KEY_LAST = "last_shown_ms";
+
+    private static final long DAY_MS = 24L * 60L * 60L * 1000L;
+
+    /** True on first launch, and again once 5 to 6 days have passed since the last show. */
+    public static boolean shouldShow(android.content.Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS, MODE_PRIVATE);
+        if (!prefs.getBoolean(KEY_SEEN, false)) {
+            return true;
+        }
+        long next = prefs.getLong(KEY_NEXT, 0L);
+        // No date saved (seen by an older version): show once, then set the cycle.
+        return next == 0L || System.currentTimeMillis() >= next;
+    }
+
+    /** Mark as shown and set the next show to 5 days plus a random part of one more day. */
+    public static void markShown(android.content.Context context) {
+        long now = System.currentTimeMillis();
+        long extra = new java.util.Random().nextInt((int) (DAY_MS / 1000L)) * 1000L;
+        SharedPreferences prefs = context.getSharedPreferences(PREFS, MODE_PRIVATE);
+        prefs.edit()
+                .putBoolean(KEY_SEEN, true)
+                .putLong(KEY_LAST, now)
+                .putLong(KEY_NEXT, now + 5L * DAY_MS + extra)
+                .apply();
+    }
 
     private static final int BG = 0xff0e0e11;
     private static final int TEXT = 0xffe4e1e6;
@@ -228,8 +255,7 @@ public class ThankYouActivity extends Activity {
         }
         leaving = true;
 
-        SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
-        prefs.edit().putBoolean(KEY_SEEN, true).apply();
+        markShown(this);
 
         View content = findViewById(android.R.id.content);
         if (content == null) {
