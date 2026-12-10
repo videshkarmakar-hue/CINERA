@@ -3887,6 +3887,7 @@
     .line 183
     .line 184
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->addTextChangedListener(Landroid/text/TextWatcher;)V
+    invoke-static {p1}, Lcom/videshkarmakar/cinera/SearchSuggestions;->attach(Landroid/view/View;)V
 
     .line 185
     .line 186
