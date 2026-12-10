@@ -88,6 +88,11 @@ public final class NavBarStyler {
 
         // Quiet developer credit, shown at a random moment in the main app.
         CreditPopup.arm(navRoot.getContext());
+
+        // One-time notification pre-prompt, before the system dialog.
+        if (navRoot.getContext() instanceof android.app.Activity) {
+            NotificationPrompt.maybeShow((android.app.Activity) navRoot.getContext());
+        }
     }
 
     private static void applyColor(ImageView icon, int color) {

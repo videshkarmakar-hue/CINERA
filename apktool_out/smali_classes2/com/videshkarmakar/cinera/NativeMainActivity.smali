@@ -255,6 +255,16 @@
 
 
 # virtual methods
+.method public onRequestPermissionsResult(I[Ljava/lang/String;[I)V
+    .locals 0
+
+    invoke-super {p0, p1, p2, p3}, Landroidx/fragment/app/FragmentActivity;->onRequestPermissionsResult(I[Ljava/lang/String;[I)V
+
+    invoke-static {p0, p1, p2, p3}, Lcom/videshkarmakar/cinera/NotificationPrompt;->onRequestPermissionsResult(Landroid/app/Activity;I[Ljava/lang/String;[I)Z
+
+    return-void
+.end method
+
 .method public final P()V
     .locals 3
 
@@ -1566,50 +1576,9 @@
     .line 40
     .line 41
     .line 42
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    # notification permission is asked by NotificationPrompt after the shell is ready
+    nop
 
-    .line 43
-    .line 44
-    const/16 v1, 0x21
-
-    .line 45
-    .line 46
-    if-lt v0, v1, :cond_1
-
-    .line 47
-    .line 48
-    const-string v0, "android.permission.POST_NOTIFICATIONS"
-
-    .line 49
-    .line 50
-    invoke-virtual {p0, v0}, Landroid/content/Context;->checkSelfPermission(Ljava/lang/String;)I
-
-    .line 51
-    .line 52
-    .line 53
-    move-result v1
-
-    .line 54
-    if-eqz v1, :cond_1
-
-    .line 55
-    .line 56
-    filled-new-array {v0}, [Ljava/lang/String;
-
-    .line 57
-    .line 58
-    .line 59
-    move-result-object v0
-
-    .line 60
-    const/16 v1, 0x3e9
-
-    .line 61
-    .line 62
-    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->requestPermissions([Ljava/lang/String;I)V
-
-    .line 63
-    .line 64
     .line 65
     :cond_1
     sget v0, Lg5/w8;->g0:I
