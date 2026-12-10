@@ -18,7 +18,7 @@
     <color name="bg_surface">#16161a</color>
     <color name="bg_surface_hi">#1f1f24</color>
     <color name="bg_true">#000000</color>
-    <color name="brand_red">#e50914</color>
+    <color name="brand_red">#FF5447</color>
     <color name="brand_red_bright">#ff4750</color>
     <color name="brand_red_deep">#7e090f</color>
     <color name="bright_foreground_disabled_material_dark">#80ffffff</color>
