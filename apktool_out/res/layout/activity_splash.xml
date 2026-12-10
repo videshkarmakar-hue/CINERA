@@ -57,7 +57,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/afacad_flux_extrabold"
                 android:includeFontPadding="false"
-                android:letterSpacing="0.16"
+                android:letterSpacing="0.1"
                 android:text="CINÉRA"
                 android:textColor="#E4E1E6"
                 android:textSize="44sp" />
@@ -111,7 +111,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingBottom="80dp">
 
             <TextView
                 android:layout_width="wrap_content"
