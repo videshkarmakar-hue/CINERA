@@ -18,27 +18,27 @@
 
 .field private static final CURVE:Landroid/view/animation/DecelerateInterpolator;
 
-.field private static final D_BAR:J = 0x280L
+.field private static final D_BAR:J = 0x2a8L
 
-.field private static final D_CHEVRON:J = 0x1f4L
+.field private static final D_CATEGORIES:J = 0x17cL
 
-.field private static final D_CREDIT:J = 0x154L
+.field private static final D_CHEVRON:J = 0x21cL
 
-.field private static final D_DIVIDER:J = 0x118L
+.field private static final D_CREDIT:J = 0x1ccL
 
-.field private static final D_HINT:J = 0x244L
+.field private static final D_DASH:J = 0xdcL
+
+.field private static final D_HEADLINE:J = 0x118L
+
+.field private static final D_HINT:J = 0x26cL
 
 .field private static final D_LOOP:J = 0x3d4L
 
 .field private static final D_MARK:J = 0x3cL
 
-.field private static final D_WORDMARK:J = 0xc8L
+.field private static final D_WORDMARK:J = 0xa0L
 
 .field private static final EXIT_MS:J = 0x2d0L
-
-.field private static final LABEL_ALPHA_LOW:F = 0.68f
-
-.field private static final LABEL_MS:J = 0x7d0L
 
 
 # instance fields
@@ -79,7 +79,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 33
+    .line 34
     new-instance v0, Landroid/view/animation/DecelerateInterpolator;
 
     const v1, 0x3fcccccd    # 1.6f
@@ -137,7 +137,7 @@
 .method static synthetic access$000(Lcom/videshkarmakar/cinera/SplashAnimator;)V
     .registers 1
 
-    .line 31
+    .line 32
     invoke-direct {p0}, Lcom/videshkarmakar/cinera/SplashAnimator;->startLoops()V
 
     return-void
@@ -146,25 +146,25 @@
 .method static synthetic access$100(Lcom/videshkarmakar/cinera/SplashAnimator;)Z
     .registers 1
 
-    .line 31
+    .line 32
     iget-boolean p0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->leaving:Z
 
     return p0
 .end method
 
-.method static synthetic access$200(Lcom/videshkarmakar/cinera/SplashAnimator;)Landroid/view/View;
+.method static synthetic access$200()Landroid/view/animation/DecelerateInterpolator;
     .registers 1
 
-    .line 31
-    iget-object p0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->hintText:Landroid/view/View;
+    .line 32
+    sget-object v0, Lcom/videshkarmakar/cinera/SplashAnimator;->CURVE:Landroid/view/animation/DecelerateInterpolator;
 
-    return-object p0
+    return-object v0
 .end method
 
 .method static synthetic access$300(Lcom/videshkarmakar/cinera/SplashAnimator;F)F
     .registers 2
 
-    .line 31
+    .line 32
     invoke-direct {p0, p1}, Lcom/videshkarmakar/cinera/SplashAnimator;->dp(F)F
 
     move-result p0
@@ -172,62 +172,143 @@
     return p0
 .end method
 
-.method static synthetic access$400()Landroid/view/animation/DecelerateInterpolator;
+.method static synthetic access$500(Lcom/videshkarmakar/cinera/SplashAnimator;)F
     .registers 1
 
-    .line 31
-    sget-object v0, Lcom/videshkarmakar/cinera/SplashAnimator;->CURVE:Landroid/view/animation/DecelerateInterpolator;
-
-    return-object v0
-.end method
-
-.method static synthetic access$600(Lcom/videshkarmakar/cinera/SplashAnimator;)F
-    .registers 1
-
-    .line 31
+    .line 32
     iget p0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->screenTouchStart:F
 
     return p0
 .end method
 
-.method static synthetic access$602(Lcom/videshkarmakar/cinera/SplashAnimator;F)F
+.method static synthetic access$502(Lcom/videshkarmakar/cinera/SplashAnimator;F)F
     .registers 2
 
-    .line 31
+    .line 32
     iput p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->screenTouchStart:F
 
     return p1
 .end method
 
-.method static synthetic access$700(Lcom/videshkarmakar/cinera/SplashAnimator;)V
+.method static synthetic access$600(Lcom/videshkarmakar/cinera/SplashAnimator;)V
     .registers 1
 
-    .line 31
+    .line 32
     invoke-direct {p0}, Lcom/videshkarmakar/cinera/SplashAnimator;->leave()V
 
     return-void
 .end method
 
-.method static synthetic access$800(Lcom/videshkarmakar/cinera/SplashAnimator;)V
+.method static synthetic access$700(Lcom/videshkarmakar/cinera/SplashAnimator;)V
     .registers 1
 
-    .line 31
+    .line 32
     invoke-direct {p0}, Lcom/videshkarmakar/cinera/SplashAnimator;->continueToMain()V
 
+    return-void
+.end method
+
+.method private applyHeadlineAccent()V
+    .registers 7
+
+    .line 217
+    const-string v0, "splash_divider"
+
+    invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/SplashAnimator;->find(Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v0
+
+    .line 218
+    instance-of v1, v0, Landroid/widget/TextView;
+
+    if-nez v1, :cond_b
+
+    goto :goto_45
+
+    .line 221
+    :cond_b
+    check-cast v0, Landroid/widget/TextView;
+
+    .line 222
+    invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    if-nez v1, :cond_16
+
+    const-string v1, ""
+
+    goto :goto_1e
+
+    :cond_16
+    invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 223
+    :goto_1e
+    const-string v2, "BOUNDARIES."
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+
+    move-result v2
+
+    if-gez v2, :cond_27
+
+    goto :goto_45
+
+    .line 227
+    :cond_27
+    new-instance v3, Landroid/text/SpannableString;
+
+    invoke-direct {v3, v1}, Landroid/text/SpannableString;-><init>(Ljava/lang/CharSequence;)V
+
+    .line 228
+    new-instance v1, Lcom/videshkarmakar/cinera/SplashAnimator$AccentSpan;
+
+    const/4 v4, 0x0
+
+    invoke-direct {v1, v4}, Lcom/videshkarmakar/cinera/SplashAnimator$AccentSpan;-><init>(Lcom/videshkarmakar/cinera/SplashAnimator$1;)V
+
+    add-int/lit8 v4, v2, 0xb
+
+    const/16 v5, 0x21
+
+    invoke-virtual {v3, v1, v2, v4, v5}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
+
+    .line 229
+    invoke-virtual {v0}, Landroid/widget/TextView;->getTypeface()Landroid/graphics/Typeface;
+
+    move-result-object v1
+
+    .line 230
+    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    if-eqz v1, :cond_45
+
+    .line 232
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    :cond_45
+    :goto_45
     return-void
 .end method
 
 .method private applyWordmarkSpan()V
     .registers 6
 
-    .line 227
+    .line 206
     new-instance v0, Landroid/text/SpannableString;
 
     const-string v1, "CIN\u00c9RA"
 
     invoke-direct {v0, v1}, Landroid/text/SpannableString;-><init>(Ljava/lang/CharSequence;)V
 
-    .line 228
+    .line 207
     new-instance v1, Lcom/videshkarmakar/cinera/SplashAnimator$AccentSpan;
 
     const/4 v2, 0x0
@@ -242,21 +323,21 @@
 
     invoke-virtual {v0, v1, v4, v2, v3}, Landroid/text/SpannableString;->setSpan(Ljava/lang/Object;III)V
 
-    .line 229
+    .line 208
     iget-object v1, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->wordmark:Landroid/widget/TextView;
 
     invoke-virtual {v1}, Landroid/widget/TextView;->getTypeface()Landroid/graphics/Typeface;
 
     move-result-object v1
 
-    .line 230
+    .line 209
     iget-object v2, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->wordmark:Landroid/widget/TextView;
 
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     if-eqz v1, :cond_26
 
-    .line 232
+    .line 211
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->wordmark:Landroid/widget/TextView;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
@@ -294,16 +375,16 @@
     invoke-virtual {v0, v1}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 272
-    new-instance v1, Lcom/videshkarmakar/cinera/SplashAnimator$5;
+    new-instance v1, Lcom/videshkarmakar/cinera/SplashAnimator$4;
 
-    invoke-direct {v1, p0}, Lcom/videshkarmakar/cinera/SplashAnimator$5;-><init>(Lcom/videshkarmakar/cinera/SplashAnimator;)V
+    invoke-direct {v1, p0}, Lcom/videshkarmakar/cinera/SplashAnimator$4;-><init>(Lcom/videshkarmakar/cinera/SplashAnimator;)V
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 278
-    new-instance v1, Lcom/videshkarmakar/cinera/SplashAnimator$6;
+    new-instance v1, Lcom/videshkarmakar/cinera/SplashAnimator$5;
 
-    invoke-direct {v1, p0}, Lcom/videshkarmakar/cinera/SplashAnimator$6;-><init>(Lcom/videshkarmakar/cinera/SplashAnimator;)V
+    invoke-direct {v1, p0}, Lcom/videshkarmakar/cinera/SplashAnimator$5;-><init>(Lcom/videshkarmakar/cinera/SplashAnimator;)V
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
@@ -325,9 +406,9 @@
 
     .line 248
     :cond_8
-    new-instance v1, Lcom/videshkarmakar/cinera/SplashAnimator$4;
+    new-instance v1, Lcom/videshkarmakar/cinera/SplashAnimator$3;
 
-    invoke-direct {v1, p0}, Lcom/videshkarmakar/cinera/SplashAnimator$4;-><init>(Lcom/videshkarmakar/cinera/SplashAnimator;)V
+    invoke-direct {v1, p0}, Lcom/videshkarmakar/cinera/SplashAnimator$3;-><init>(Lcom/videshkarmakar/cinera/SplashAnimator;)V
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
@@ -499,7 +580,7 @@
 .method private dp(F)F
     .registers 3
 
-    .line 216
+    .line 195
     iget v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->density:F
 
     mul-float/2addr p1, v0
@@ -558,7 +639,7 @@
 .method private find(Ljava/lang/String;)Landroid/view/View;
     .registers 5
 
-    .line 211
+    .line 190
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->activity:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -583,7 +664,7 @@
 
     return-object p1
 
-    .line 212
+    .line 191
     :cond_16
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->activity:Landroid/app/Activity;
 
@@ -735,9 +816,9 @@
     invoke-virtual {v0, v1}, Landroid/animation/ObjectAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
     .line 329
-    new-instance v1, Lcom/videshkarmakar/cinera/SplashAnimator$7;
+    new-instance v1, Lcom/videshkarmakar/cinera/SplashAnimator$6;
 
-    invoke-direct {v1, p0}, Lcom/videshkarmakar/cinera/SplashAnimator$7;-><init>(Lcom/videshkarmakar/cinera/SplashAnimator;)V
+    invoke-direct {v1, p0}, Lcom/videshkarmakar/cinera/SplashAnimator$6;-><init>(Lcom/videshkarmakar/cinera/SplashAnimator;)V
 
     invoke-virtual {v2, v1}, Landroid/animation/ObjectAnimator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
@@ -842,119 +923,64 @@
     :cond_2f
     invoke-direct {p0}, Lcom/videshkarmakar/cinera/SplashAnimator;->applyWordmarkSpan()V
 
+    .line 94
+    invoke-direct {p0}, Lcom/videshkarmakar/cinera/SplashAnimator;->applyHeadlineAccent()V
+
     const-wide/16 v3, 0x0
 
     const-wide/16 v5, 0x44c
 
-    .line 95
-    const-string v2, "splash_wave_top"
+    .line 96
+    const-string v2, "splash_glow"
 
     move-object v1, p0
 
     invoke-direct/range {v1 .. v6}, Lcom/videshkarmakar/cinera/SplashAnimator;->fadeInWave(Ljava/lang/String;JJ)V
 
-    const-wide/16 v9, 0xa0
-
-    const-wide/16 v11, 0x514
-
-    .line 96
-    const-string v8, "splash_wave_bottom"
-
-    move-object v7, p0
-
-    invoke-direct/range {v7 .. v12}, Lcom/videshkarmakar/cinera/SplashAnimator;->fadeInWave(Ljava/lang/String;JJ)V
-
-    move-object v1, v7
-
     .line 98
+    const-string v0, "splash_mark_frame"
+
+    invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/SplashAnimator;->find(Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-nez v0, :cond_4d
+
+    .line 100
     const-string v0, "splash_mark"
 
     invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/SplashAnimator;->find(Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v0
 
-    if-eqz v0, :cond_90
+    :cond_4d
+    move-object v2, v0
 
-    const/4 v2, 0x0
+    if-eqz v2, :cond_59
 
-    .line 100
-    invoke-virtual {v0, v2}, Landroid/view/View;->setAlpha(F)V
-
-    const v3, 0x3f666666    # 0.9f
-
-    .line 101
-    invoke-virtual {v0, v3}, Landroid/view/View;->setScaleX(F)V
-
-    .line 102
-    invoke-virtual {v0, v3}, Landroid/view/View;->setScaleY(F)V
-
-    const/high16 v3, 0x41400000    # 12.0f
-
-    .line 103
-    invoke-direct {p0, v3}, Lcom/videshkarmakar/cinera/SplashAnimator;->dp(F)F
-
-    move-result v3
-
-    invoke-virtual {v0, v3}, Landroid/view/View;->setTranslationY(F)V
-
-    .line 104
-    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v0
-
-    const/high16 v3, 0x3f800000    # 1.0f
-
-    invoke-virtual {v0, v3}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v3}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v3}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v2}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v0
-
-    const-wide/16 v2, 0x3c
-
-    .line 105
-    invoke-virtual {v0, v2, v3}, Landroid/view/ViewPropertyAnimator;->setStartDelay(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v0
-
-    const-wide/16 v2, 0x26c
-
-    invoke-virtual {v0, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v0
-
-    sget-object v2, Lcom/videshkarmakar/cinera/SplashAnimator;->CURVE:Landroid/view/animation/DecelerateInterpolator;
-
-    invoke-virtual {v0, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
-
-    .line 108
-    :cond_90
-    iget-object v2, v1, Lcom/videshkarmakar/cinera/SplashAnimator;->wordmark:Landroid/widget/TextView;
-
-    const/high16 v5, 0x41000000    # 8.0f
+    const/high16 v5, 0x40c00000    # 6.0f
 
     const-wide/16 v6, 0x1a4
 
-    const-wide/16 v3, 0xc8
+    const-wide/16 v3, 0x3c
 
+    .line 103
     invoke-static/range {v2 .. v7}, Lcom/videshkarmakar/cinera/Motion;->rise(Landroid/view/View;JFJ)V
 
-    .line 109
-    const-string v0, "splash_divider"
+    .line 106
+    :cond_59
+    iget-object v8, v1, Lcom/videshkarmakar/cinera/SplashAnimator;->wordmark:Landroid/widget/TextView;
+
+    const/high16 v11, 0x40c00000    # 6.0f
+
+    const-wide/16 v12, 0x1a4
+
+    const-wide/16 v9, 0xa0
+
+    invoke-static/range {v8 .. v13}, Lcom/videshkarmakar/cinera/Motion;->rise(Landroid/view/View;JFJ)V
+
+    .line 107
+    const-string v0, "splash_dash"
 
     invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/SplashAnimator;->find(Ljava/lang/String;)Landroid/view/View;
 
@@ -962,9 +988,39 @@
 
     const/high16 v5, 0x40c00000    # 6.0f
 
-    const-wide/16 v6, 0x190
+    const-wide/16 v6, 0x168
+
+    const-wide/16 v3, 0xdc
+
+    invoke-static/range {v2 .. v7}, Lcom/videshkarmakar/cinera/Motion;->rise(Landroid/view/View;JFJ)V
+
+    .line 108
+    const-string v0, "splash_divider"
+
+    invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/SplashAnimator;->find(Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v2
+
+    const/high16 v5, 0x41000000    # 8.0f
+
+    const-wide/16 v6, 0x1e0
 
     const-wide/16 v3, 0x118
+
+    invoke-static/range {v2 .. v7}, Lcom/videshkarmakar/cinera/Motion;->rise(Landroid/view/View;JFJ)V
+
+    .line 109
+    const-string v0, "splash_categories"
+
+    invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/SplashAnimator;->find(Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v2
+
+    const/high16 v5, 0x40c00000    # 6.0f
+
+    const-wide/16 v6, 0x1a4
+
+    const-wide/16 v3, 0x17c
 
     invoke-static/range {v2 .. v7}, Lcom/videshkarmakar/cinera/Motion;->rise(Landroid/view/View;JFJ)V
 
@@ -977,20 +1033,16 @@
 
     const/high16 v5, 0x41000000    # 8.0f
 
-    const-wide/16 v6, 0x1a4
-
-    const-wide/16 v3, 0x154
+    const-wide/16 v3, 0x1cc
 
     invoke-static/range {v2 .. v7}, Lcom/videshkarmakar/cinera/Motion;->rise(Landroid/view/View;JFJ)V
 
     .line 111
     iget-object v8, v1, Lcom/videshkarmakar/cinera/SplashAnimator;->chevronTop:Landroid/view/View;
 
-    const/high16 v11, 0x40c00000    # 6.0f
-
     const-wide/16 v12, 0x168
 
-    const-wide/16 v9, 0x1f4
+    const-wide/16 v9, 0x21c
 
     invoke-static/range {v8 .. v13}, Lcom/videshkarmakar/cinera/Motion;->rise(Landroid/view/View;JFJ)V
 
@@ -1001,14 +1053,14 @@
 
     const-wide/16 v6, 0x168
 
-    const-wide/16 v3, 0x230
+    const-wide/16 v3, 0x258
 
     invoke-static/range {v2 .. v7}, Lcom/videshkarmakar/cinera/Motion;->rise(Landroid/view/View;JFJ)V
 
     .line 113
     iget-object v8, v1, Lcom/videshkarmakar/cinera/SplashAnimator;->hintText:Landroid/view/View;
 
-    const-wide/16 v9, 0x244
+    const-wide/16 v9, 0x26c
 
     invoke-static/range {v8 .. v13}, Lcom/videshkarmakar/cinera/Motion;->rise(Landroid/view/View;JFJ)V
 
@@ -1023,7 +1075,7 @@
 
     const-wide/16 v6, 0x140
 
-    const-wide/16 v3, 0x280
+    const-wide/16 v3, 0x2a8
 
     invoke-static/range {v2 .. v7}, Lcom/videshkarmakar/cinera/Motion;->rise(Landroid/view/View;JFJ)V
 
@@ -1051,7 +1103,7 @@
 
     return-void
 
-    .line 174
+    .line 153
     :cond_3
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -1059,26 +1111,26 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    const/high16 v0, 0x40800000    # 4.0f
+    const/high16 v0, 0x40400000    # 3.0f
 
-    .line 175
+    .line 154
     invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/SplashAnimator;->dp(F)F
 
     move-result v0
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setTranslationY(F)V
 
-    const/high16 v0, 0x3e800000    # 0.25f
+    const v0, 0x3eb33333    # 0.35f
 
-    .line 176
+    .line 155
     invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
 
     const/4 v0, 0x2
 
-    .line 177
+    .line 156
     new-array v0, v0, [F
 
-    fill-array-data v0, :array_48
+    fill-array-data v0, :array_4a
 
     invoke-static {v0}, Landroid/animation/ValueAnimator;->ofFloat([F)Landroid/animation/ValueAnimator;
 
@@ -1086,45 +1138,47 @@
 
     const-wide/16 v1, 0x640
 
-    .line 178
+    .line 157
     invoke-virtual {v0, v1, v2}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 179
+    .line 158
     invoke-virtual {v0, p2, p3}, Landroid/animation/ValueAnimator;->setStartDelay(J)V
 
     const/4 p2, -0x1
 
-    .line 180
+    .line 159
     invoke-virtual {v0, p2}, Landroid/animation/ValueAnimator;->setRepeatCount(I)V
 
     const/4 p2, 0x1
 
-    .line 181
+    .line 160
     invoke-virtual {v0, p2}, Landroid/animation/ValueAnimator;->setRepeatMode(I)V
 
-    .line 182
+    .line 161
     sget-object p2, Lcom/videshkarmakar/cinera/SplashAnimator;->CURVE:Landroid/view/animation/DecelerateInterpolator;
 
     invoke-virtual {v0, p2}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 183
-    new-instance p2, Lcom/videshkarmakar/cinera/SplashAnimator$3;
+    .line 162
+    new-instance p2, Lcom/videshkarmakar/cinera/SplashAnimator$2;
 
-    invoke-direct {p2, p0, p1, p4}, Lcom/videshkarmakar/cinera/SplashAnimator$3;-><init>(Lcom/videshkarmakar/cinera/SplashAnimator;Landroid/view/View;F)V
+    invoke-direct {p2, p0, p1, p4}, Lcom/videshkarmakar/cinera/SplashAnimator$2;-><init>(Lcom/videshkarmakar/cinera/SplashAnimator;Landroid/view/View;F)V
 
     invoke-virtual {v0, p2}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 205
+    .line 184
     iget-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->loops:Ljava/util/ArrayList;
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 206
+    .line 185
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->start()V
 
     return-void
 
-    :array_48
+    nop
+
+    :array_4a
     .array-data 4
         0x0
         0x3f800000    # 1.0f
@@ -1139,9 +1193,9 @@
 
     if-eqz v0, :cond_5
 
-    goto :goto_4e
+    return-void
 
-    .line 140
+    .line 141
     :cond_5
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->chevronTop:Landroid/view/View;
 
@@ -1151,80 +1205,12 @@
 
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/videshkarmakar/cinera/SplashAnimator;->startChevronCascade(Landroid/view/View;JF)V
 
-    .line 141
+    .line 142
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->chevronBottom:Landroid/view/View;
 
     const-wide/16 v1, 0x0
 
-    const v3, 0x3f47ae14    # 0.78f
-
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/videshkarmakar/cinera/SplashAnimator;->startChevronCascade(Landroid/view/View;JF)V
 
-    .line 143
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->hintText:Landroid/view/View;
-
-    if-eqz v0, :cond_4e
-
-    .line 144
-    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
-
-    const/4 v0, 0x2
-
-    .line 145
-    new-array v1, v0, [F
-
-    fill-array-data v1, :array_50
-
-    invoke-static {v1}, Landroid/animation/ValueAnimator;->ofFloat([F)Landroid/animation/ValueAnimator;
-
-    move-result-object v1
-
-    const-wide/16 v2, 0x7d0
-
-    .line 146
-    invoke-virtual {v1, v2, v3}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
-
-    const/4 v2, -0x1
-
-    .line 147
-    invoke-virtual {v1, v2}, Landroid/animation/ValueAnimator;->setRepeatCount(I)V
-
-    .line 148
-    invoke-virtual {v1, v0}, Landroid/animation/ValueAnimator;->setRepeatMode(I)V
-
-    .line 149
-    sget-object v0, Lcom/videshkarmakar/cinera/SplashAnimator;->CURVE:Landroid/view/animation/DecelerateInterpolator;
-
-    invoke-virtual {v1, v0}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
-
-    .line 150
-    new-instance v0, Lcom/videshkarmakar/cinera/SplashAnimator$2;
-
-    invoke-direct {v0, p0}, Lcom/videshkarmakar/cinera/SplashAnimator$2;-><init>(Lcom/videshkarmakar/cinera/SplashAnimator;)V
-
-    invoke-virtual {v1, v0}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
-
-    .line 161
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->loops:Ljava/util/ArrayList;
-
-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 162
-    invoke-virtual {v1}, Landroid/animation/ValueAnimator;->start()V
-
-    :cond_4e
-    :goto_4e
     return-void
-
-    nop
-
-    :array_50
-    .array-data 4
-        0x0
-        0x3f800000    # 1.0f
-    .end array-data
 .end method

@@ -3,12 +3,12 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/videshkarmakar/cinera/SettingsActivity;->addRow(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)V
+    value = Lcom/videshkarmakar/cinera/SettingsActivity;->buildSections()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,33 +20,21 @@
 # instance fields
 .field final synthetic this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-.field final synthetic val$action:Ljava/lang/Runnable;
-
 
 # direct methods
-.method constructor <init>(Lcom/videshkarmakar/cinera/SettingsActivity;Ljava/lang/Runnable;)V
-    .registers 3
+.method constructor <init>(Lcom/videshkarmakar/cinera/SettingsActivity;)V
+    .registers 2
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
-            0x8010,
-            0x1010
+            0x8010
         }
         names = {
-            null,
             null
         }
     .end annotation
 
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
-
-    .line 261
+    .line 178
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$6;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
-
-    iput-object p2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$6;->val$action:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -55,13 +43,14 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public run()V
     .registers 2
 
-    .line 264
-    iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$6;->val$action:Ljava/lang/Runnable;
+    .line 179
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$6;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->openAppInfo()V
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$100(Lcom/videshkarmakar/cinera/SettingsActivity;)V
 
     return-void
 .end method

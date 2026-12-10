@@ -22,10 +22,11 @@ import android.widget.TextView;
 import java.util.ArrayList;
 
 /**
- * Motion for the CINERA splash screen.
+ * Motion for the CINERA splash screen (Cinema Split).
  *
  * Entrance: each element fades/rises in with one shared curve, staggered.
- * Idle: the two chevrons cascade upward in one direction, label pulses softly.
+ * Idle: the two chevrons cascade upward (+3dp -> -3dp at 45% -> -6dp),
+ * top chevron accent delayed 280ms, bottom muted on time.
  * Exit: on swipe up, the screen fades and moves up slowly, then the app opens.
  */
 public final class SplashAnimator {
@@ -33,19 +34,18 @@ public final class SplashAnimator {
     private static final DecelerateInterpolator CURVE = new DecelerateInterpolator(1.6f);
 
     private static final long D_MARK = 60L;
-    private static final long D_WORDMARK = 200L;
-    private static final long D_DIVIDER = 280L;
-    private static final long D_CREDIT = 340L;
-    private static final long D_CHEVRON = 500L;
-    private static final long D_HINT = 580L;
-    private static final long D_BAR = 640L;
+    private static final long D_WORDMARK = 160L;
+    private static final long D_DASH = 220L;
+    private static final long D_HEADLINE = 280L;
+    private static final long D_CATEGORIES = 380L;
+    private static final long D_CREDIT = 460L;
+    private static final long D_CHEVRON = 540L;
+    private static final long D_HINT = 620L;
+    private static final long D_BAR = 680L;
     private static final long D_LOOP = 980L;
 
     private static final long CHEVRON_MS = 1600L;
     private static final long CHEVRON_OFFSET_MS = 280L;
-    private static final long LABEL_MS = 2000L;
-    private static final float LABEL_ALPHA_LOW = 0.68f;
-
     private static final long EXIT_MS = 720L;
 
     private final Activity activity;
@@ -91,22 +91,22 @@ public final class SplashAnimator {
         }
 
         applyWordmarkSpan();
+        applyHeadlineAccent();
 
-        fadeInWave("splash_wave_top", 0L, 1100L);
-        fadeInWave("splash_wave_bottom", 160L, 1300L);
+        fadeInWave("splash_glow", 0L, 1100L);
 
-        View mark = find("splash_mark");
+        View mark = find("splash_mark_frame");
+        if (mark == null) {
+            mark = find("splash_mark");
+        }
         if (mark != null) {
-            mark.setAlpha(0f);
-            mark.setScaleX(0.9f);
-            mark.setScaleY(0.9f);
-            mark.setTranslationY(dp(12f));
-            mark.animate().alpha(1f).scaleX(1f).scaleY(1f).translationY(0f)
-                    .setStartDelay(D_MARK).setDuration(620L).setInterpolator(CURVE).start();
+            Motion.rise(mark, D_MARK, 6f, 420L);
         }
 
-        Motion.rise(wordmark, D_WORDMARK, 8f, 420L);
-        Motion.rise(find("splash_divider"), D_DIVIDER, 6f, 400L);
+        Motion.rise(wordmark, D_WORDMARK, 6f, 420L);
+        Motion.rise(find("splash_dash"), D_DASH, 6f, 360L);
+        Motion.rise(find("splash_divider"), D_HEADLINE, 8f, 480L);
+        Motion.rise(find("splash_categories"), D_CATEGORIES, 6f, 420L);
         Motion.rise(find("splash_credit"), D_CREDIT, 8f, 420L);
         Motion.rise(chevronTop, D_CHEVRON, 6f, 360L);
         Motion.rise(chevronBottom, D_CHEVRON + 60L, 6f, 360L);
@@ -136,44 +136,23 @@ public final class SplashAnimator {
         if (leaving) {
             return;
         }
-        // Mockup: top chevron bright + delayed, bottom chevron muted + on time.
+        // Mockup CSS: accent chevron delayed 0.28s, muted chevron on time.
+        // Keyframes: 0% +3px/0.35, 45% -3px/1, 100% -6px/0.25 (scaled to dp).
         startChevronCascade(chevronTop, CHEVRON_OFFSET_MS, 1f);
-        startChevronCascade(chevronBottom, 0L, 0.78f);
-
-        if (hintText != null) {
-            hintText.animate().cancel();
-            ValueAnimator lab = ValueAnimator.ofFloat(0f, 1f);
-            lab.setDuration(LABEL_MS);
-            lab.setRepeatCount(ValueAnimator.INFINITE);
-            lab.setRepeatMode(ValueAnimator.REVERSE);
-            lab.setInterpolator(CURVE);
-            lab.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                @Override
-                public void onAnimationUpdate(ValueAnimator animation) {
-                    if (leaving || hintText == null) {
-                        return;
-                    }
-                    float t = (Float) animation.getAnimatedValue();
-                    hintText.setAlpha(LABEL_ALPHA_LOW + (1f - LABEL_ALPHA_LOW) * (1f - t));
-                    hintText.setTranslationY(-dp(2f) * t);
-                }
-            });
-            loops.add(lab);
-            lab.start();
-        }
+        startChevronCascade(chevronBottom, 0L, 1f);
     }
 
     /**
      * One chevron, mockup keyframes scaled to dp:
-     * 0% +4dp alpha 0.25, 45% -4dp alpha peak, 100% -8dp alpha 0.2, repeat same direction.
+     * 0% +3dp alpha 0.35, 45% -3dp alpha peak, 100% -6dp alpha 0.25, repeat same direction.
      */
     private void startChevronCascade(final View chevron, long delay, final float peakAlpha) {
         if (chevron == null) {
             return;
         }
         chevron.animate().cancel();
-        chevron.setTranslationY(dp(4f));
-        chevron.setAlpha(0.25f);
+        chevron.setTranslationY(dp(3f));
+        chevron.setAlpha(0.35f);
         ValueAnimator anim = ValueAnimator.ofFloat(0f, 1f);
         anim.setDuration(CHEVRON_MS);
         anim.setStartDelay(delay);
@@ -191,12 +170,12 @@ public final class SplashAnimator {
                 float alpha;
                 if (t < 0.45f) {
                     float p = CURVE.getInterpolation(t / 0.45f);
-                    ty = dp(4f) - dp(8f) * p;
-                    alpha = 0.25f + (peakAlpha - 0.25f) * p;
+                    ty = dp(3f) - dp(6f) * p;
+                    alpha = 0.35f + (peakAlpha - 0.35f) * p;
                 } else {
                     float p = CURVE.getInterpolation((t - 0.45f) / 0.55f);
-                    ty = -dp(4f) - dp(4f) * p;
-                    alpha = peakAlpha + (0.2f - peakAlpha) * p;
+                    ty = -dp(3f) - dp(3f) * p;
+                    alpha = peakAlpha + (0.25f - peakAlpha) * p;
                 }
                 chevron.setTranslationY(ty);
                 chevron.setAlpha(alpha);
@@ -230,6 +209,27 @@ public final class SplashAnimator {
         wordmark.setText(span);
         if (face != null) {
             wordmark.setTypeface(face);
+        }
+    }
+
+    /** Paint BOUNDARIES. in the accent red on the headline. No glow. */
+    private void applyHeadlineAccent() {
+        View headlineView = find("splash_divider");
+        if (!(headlineView instanceof TextView)) {
+            return;
+        }
+        TextView headline = (TextView) headlineView;
+        String text = headline.getText() == null ? "" : headline.getText().toString();
+        int index = text.indexOf("BOUNDARIES.");
+        if (index < 0) {
+            return;
+        }
+        SpannableString span = new SpannableString(text);
+        span.setSpan(new AccentSpan(), index, index + "BOUNDARIES.".length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        Typeface face = headline.getTypeface();
+        headline.setText(span);
+        if (face != null) {
+            headline.setTypeface(face);
         }
     }
 

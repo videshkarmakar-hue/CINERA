@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="390dp"
+    android:height="884dp"
+    android:viewportWidth="390"
+    android:viewportHeight="884">
+
+    <!-- Radial burgundy glow at 88% 22%: rgba(128,0,32,0.38) -> 0.14 at 36% -> transparent at 70% -->
+    <path android:pathData="M0,0 H390 V884 H0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="343"
+                android:centerY="194"
+                android:gradientRadius="520">
+                <item android:offset="0" android:color="#61800020" />
+                <item android:offset="0.36" android:color="#24800020" />
+                <item android:offset="0.7" android:color="#000E0E11" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

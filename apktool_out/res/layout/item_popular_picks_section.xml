@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="18dp">
+
+    <TextView
+        android:id="@+id/popular_picks_title"
+        style="@style/RowHeader"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="8dp"
+        android:text="Popular Picks" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/popular_picks_grid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:nestedScrollingEnabled="false"
+        android:overScrollMode="never"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp" />
+</LinearLayout>

@@ -167,6 +167,25 @@
     .line 29
     .line 30
     invoke-virtual {p2, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
+    iget-object v1, p0, Lcom/videshkarmakar/cinera/p$c;->e:Lcom/videshkarmakar/cinera/p;
+    const/16 v2, 0xc
+    invoke-static {v1, v2}, Lcom/videshkarmakar/cinera/p;->C(Lcom/videshkarmakar/cinera/p;I)I
+    move-result v1
+    int-to-float v1, v1
+    new-instance v2, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    invoke-virtual {v2, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+    const v1, 0xff1b1b1e
+    invoke-virtual {v2, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const v1, 0xff303033
+    const/4 v3, 0x1
+    invoke-virtual {v2, v3, v1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+    invoke-virtual {p2, v2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    iget-object v1, p0, Lcom/videshkarmakar/cinera/p$c;->e:Lcom/videshkarmakar/cinera/p;
+    const/16 v2, 0x68
+    invoke-static {v1, v2}, Lcom/videshkarmakar/cinera/p;->C(Lcom/videshkarmakar/cinera/p;I)I
+    move-result v1
+    invoke-virtual {p2, v1}, Landroid/view/View;->setMinimumHeight(I)V
 
     .line 31
     .line 32
@@ -175,7 +194,7 @@
 
     .line 34
     .line 35
-    const/4 v2, 0x6
+    const/16 v2, 0x8
 
     .line 36
     invoke-static {v1, v2}, Lcom/videshkarmakar/cinera/p;->C(Lcom/videshkarmakar/cinera/p;I)I
@@ -190,7 +209,7 @@
 
     .line 41
     .line 42
-    const/16 v4, 0xa
+    const/16 v4, 0x8
 
     .line 43
     .line 44
@@ -260,7 +279,7 @@
 
     .line 77
     .line 78
-    const/16 v4, 0x48
+    const/16 v4, 0x30
 
     .line 79
     .line 80
@@ -317,7 +336,7 @@
     .line 107
     .line 108
     .line 109
-    const-string v3, "#222222"
+    const-string v3, "#1F1F22"
 
     .line 110
     .line 111
@@ -408,11 +427,11 @@
     move-result-object p1
 
     .line 157
-    const/16 v2, 0xc
+    const/16 v2, 0xb
 
     .line 158
     .line 159
-    const/4 v3, -0x1
+    const v3, 0xffc8c5ca
 
     .line 160
     invoke-static {v1, p1, v2, v3, p3}, Lcom/videshkarmakar/cinera/p;->H(Lcom/videshkarmakar/cinera/p;Ljava/lang/String;IIZ)Landroid/widget/TextView;

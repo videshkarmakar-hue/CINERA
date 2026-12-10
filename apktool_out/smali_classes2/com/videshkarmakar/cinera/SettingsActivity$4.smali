@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/videshkarmakar/cinera/SettingsActivity;->onCreate(Landroid/os/Bundle;)V
+    value = Lcom/videshkarmakar/cinera/SettingsActivity;->buildSections()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 91
+    .line 171
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$4;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,10 +46,11 @@
 .method public run()V
     .registers 2
 
-    .line 94
+    .line 172
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$4;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    invoke-static {v0}, Lcom/videshkarmakar/cinera/UpdateManager;->checkFromSettings(Landroid/app/Activity;)V
+    # invokes: Lcom/videshkarmakar/cinera/SettingsActivity;->openNotificationSettings()V
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/SettingsActivity;->access$000(Lcom/videshkarmakar/cinera/SettingsActivity;)V
 
     return-void
 .end method

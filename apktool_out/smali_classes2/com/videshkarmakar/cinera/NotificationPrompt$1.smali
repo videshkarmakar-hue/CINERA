@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 71
+    .line 60
     iput-object p1, p0, Lcom/videshkarmakar/cinera/NotificationPrompt$1;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public run()V
     .registers 4
 
-    .line 74
+    .line 62
     iget-object v0, p0, Lcom/videshkarmakar/cinera/NotificationPrompt$1;->val$activity:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
@@ -62,7 +62,7 @@
 
     goto :goto_38
 
-    .line 78
+    .line 63
     :cond_11
     iget-object v0, p0, Lcom/videshkarmakar/cinera/NotificationPrompt$1;->val$activity:Landroid/app/Activity;
 
@@ -76,7 +76,7 @@
 
     goto :goto_38
 
-    .line 82
+    .line 65
     :cond_1c
     iget-object v0, p0, Lcom/videshkarmakar/cinera/NotificationPrompt$1;->val$activity:Landroid/app/Activity;
 
@@ -88,7 +88,7 @@
 
     move-result-object v0
 
-    const-string v1, "asked_v1"
+    const-string v1, "asked_v2"
 
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
 
@@ -98,7 +98,7 @@
 
     goto :goto_38
 
-    .line 85
+    .line 66
     :cond_2e
     new-instance v0, Lcom/videshkarmakar/cinera/NotificationPrompt$PromptDialog;
 

@@ -5,7 +5,8 @@
     android:layout_height="match_parent"
     android:background="#0E0E11">
 
-    <!-- Top-left burgundy wave accent -->
+    <!-- Compatibility anchors: waves are replaced by the single radial glow below.
+         Kept gone so untouched smali lookups still resolve. -->
     <ImageView
         android:id="@+id/splash_wave_top"
         android:layout_width="match_parent"
@@ -13,9 +14,9 @@
         android:layout_gravity="top"
         android:contentDescription="@null"
         android:scaleType="fitXY"
-        android:src="@drawable/splash_wave_top" />
+        android:src="@drawable/splash_wave_top"
+        android:visibility="gone" />
 
-    <!-- Bottom-right burgundy wave accent -->
     <ImageView
         android:id="@+id/splash_wave_bottom"
         android:layout_width="match_parent"
@@ -23,163 +24,227 @@
         android:layout_gravity="bottom"
         android:contentDescription="@null"
         android:scaleType="fitXY"
-        android:src="@drawable/splash_wave_bottom" />
+        android:src="@drawable/splash_wave_bottom"
+        android:visibility="gone" />
 
-    <!-- Center brand mark, wordmark and film-reel divider -->
-    <LinearLayout
-        android:id="@+id/splash_lockup"
+    <!-- Editorial burgundy radial glow: 88% 22% rgba(128,0,32,0.38) -> 0.14 at 36% -> transparent -->
+    <ImageView
+        android:id="@+id/splash_glow"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center_horizontal"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/splash_glow_cinema" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:orientation="vertical"
         android:paddingLeft="20dp"
-        android:paddingRight="20dp">
+        android:paddingRight="20dp"
+        android:paddingTop="40dp"
+        android:paddingBottom="16dp">
 
-        <ImageView
-            android:id="@+id/splash_mark"
-            android:layout_width="144dp"
-            android:layout_height="144dp"
-            android:contentDescription="@null"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_splash_cinera_mark" />
-
+        <!-- Top brand bar: small logo box, CINERA wordmark, STREAMING -->
         <LinearLayout
+            android:id="@+id/splash_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/splash_wordmark_text"
+            <FrameLayout
+                android:id="@+id/splash_mark_frame"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/splash_logo_frame">
+
+                <ImageView
+                    android:id="@+id/splash_mark"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:padding="6dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_splash_cinera_mark" />
+            </FrameLayout>
+
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/splash_wordmark_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/afacad_flux_bold"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.18"
+                    android:text="CINÉRA"
+                    android:textColor="#E4E1E6"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/instrument_sans_semibold"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.16"
+                    android:text="STREAMING"
+                    android:textColor="#C8C5CA"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Centre spacer pushes the headline down, editorial split -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Left-aligned editorial headline block -->
+        <LinearLayout
+            android:id="@+id/splash_lockup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <View
+                android:id="@+id/splash_dash"
+                android:layout_width="48dp"
+                android:layout_height="4dp"
+                android:background="@drawable/splash_dash_red" />
+
+            <TextView
+                android:id="@+id/splash_divider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
                 android:fontFamily="@font/afacad_flux_extrabold"
                 android:includeFontPadding="false"
-                android:letterSpacing="0.1"
-                android:text="CINÉRA"
+                android:letterSpacing="-0.01"
+                android:lineSpacingMultiplier="1.09"
+                android:text="CINEMA\nWITHOUT\nBOUNDARIES."
                 android:textColor="#E4E1E6"
                 android:textSize="44sp" />
 
-            <LinearLayout
-                android:id="@+id/splash_divider"
-                android:layout_width="224dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1"
-                    android:background="#303033" />
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:layout_marginLeft="16dp"
-                    android:layout_marginRight="16dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_splash_reel" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1"
-                    android:background="#303033" />
-            </LinearLayout>
-        </LinearLayout>
-    </LinearLayout>
-
-    <!-- Developer credit, swipe-up prompt and home indicator -->
-    <LinearLayout
-        android:id="@+id/splash_footer"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:paddingBottom="16dp"
-        android:paddingLeft="20dp"
-        android:paddingRight="20dp"
-        android:paddingTop="24dp">
-
-        <LinearLayout
-            android:id="@+id/splash_credit"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingBottom="80dp">
-
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/splash_categories"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/instrument_sans_medium"
-                android:includeFontPadding="false"
-                android:text="© Crafted By"
-                android:textColor="#C8C5CA"
-                android:textSize="14sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="24dp"
                 android:fontFamily="@font/instrument_sans_bold"
                 android:includeFontPadding="false"
                 android:letterSpacing="0.2"
-                android:text="VIDESH KARMAKAR"
-                android:textColor="#E4E1E6"
-                android:textSize="15sp" />
+                android:text="MOVIES • SERIES • LIVE TV • SPORTS"
+                android:textColor="#C8C5CA"
+                android:textSize="12sp" />
         </LinearLayout>
 
-        <LinearLayout
-            android:id="@+id/splash_swipe_hint"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/splash_hint_bg"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingLeft="24dp"
-            android:paddingRight="24dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
-
-            <ImageView
-                android:id="@+id/splash_chevron_1"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_splash_chevron_up" />
-
-            <ImageView
-                android:id="@+id/splash_chevron_2"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginTop="-16dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_splash_chevron_up" />
-
-            <TextView
-                android:id="@+id/splash_hint_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:fontFamily="@font/instrument_sans_medium"
-                android:includeFontPadding="false"
-                android:text="Swipe Up To Access"
-                android:textColor="#E4E1E6"
-                android:textSize="14sp" />
-        </LinearLayout>
-
+        <!-- Centre spacer -->
         <View
-            android:id="@+id/splash_home_bar"
-            android:layout_width="128dp"
-            android:layout_height="4dp"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/splash_home_bar" />
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Bottom footer: bordered credit row, transparent swipe button, home bar -->
+        <LinearLayout
+            android:id="@+id/splash_footer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Top border above credit row: 1dp #303033 hairline, full width -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#303033" />
+
+            <LinearLayout
+                android:id="@+id/splash_credit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="16dp">
+
+                <!-- Top border drawn as a hairline so it spans full width -->
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/instrument_sans_medium"
+                    android:includeFontPadding="false"
+                    android:text="© Crafted By"
+                    android:textColor="#C8C5CA"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/instrument_sans_bold"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.16"
+                    android:text="VIDESH KARMAKAR"
+                    android:textColor="#E4E1E6"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- Full-width transparent swipe / tap button -->
+            <LinearLayout
+                android:id="@+id/splash_swipe_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/splash_hint_bg"
+                android:gravity="center_horizontal"
+                android:minHeight="56dp"
+                android:orientation="vertical"
+                android:paddingLeft="24dp"
+                android:paddingRight="24dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp">
+
+                <ImageView
+                    android:id="@+id/splash_chevron_1"
+                    android:layout_width="24dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@null"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_splash_chevron_up_accent" />
+
+                <ImageView
+                    android:id="@+id/splash_chevron_2"
+                    android:layout_width="24dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="-12dp"
+                    android:contentDescription="@null"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_splash_chevron_up_muted" />
+
+                <TextView
+                    android:id="@+id/splash_hint_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/instrument_sans_bold"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.16"
+                    android:text="Swipe Up To Access"
+                    android:textColor="#E4E1E6"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <View
+                android:id="@+id/splash_home_bar"
+                android:layout_width="128dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/splash_home_bar" />
+        </LinearLayout>
     </LinearLayout>
 </FrameLayout>

@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 450
+    .line 523
     iput-object p1, p0, Lcom/videshkarmakar/cinera/NotificationPrompt$ResultDialog$1;->this$0:Lcom/videshkarmakar/cinera/NotificationPrompt$ResultDialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 453
+    .line 524
     iget-object p1, p0, Lcom/videshkarmakar/cinera/NotificationPrompt$ResultDialog$1;->this$0:Lcom/videshkarmakar/cinera/NotificationPrompt$ResultDialog;
 
     invoke-virtual {p1}, Lcom/videshkarmakar/cinera/NotificationPrompt$ResultDialog;->dismissSmooth()V

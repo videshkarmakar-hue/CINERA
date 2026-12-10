@@ -1543,6 +1543,8 @@
     .line 112
     invoke-virtual {p3, p2}, Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Landroidx/recyclerview/widget/RecyclerView$h;)V
 
+    invoke-static {p3}, Lcom/videshkarmakar/cinera/HomeExtras;->attach(Landroid/view/View;)V
+
     .line 113
     .line 114
     .line 115

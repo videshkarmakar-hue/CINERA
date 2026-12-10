@@ -33,6 +33,7 @@
         <activity android:exported="true" android:label="@string/title_activity_main" android:name="com.videshkarmakar.cinera.NativeMainActivity" android:theme="@style/AppTheme.NoActionBar"/>
         <activity android:configChanges="locale|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density" android:exported="false" android:label="@string/title_activity_main" android:launchMode="singleTask" android:name="com.videshkarmakar.cinera.MainActivity" android:resizeableActivity="true" android:supportsPictureInPicture="true" android:theme="@style/AppTheme.NoActionBarLaunch"/>
         <activity android:exported="false" android:name="com.videshkarmakar.cinera.NativeDetailActivity" android:theme="@style/AppTheme.NoActionBar"/>
+        <activity android:exported="false" android:name="com.videshkarmakar.cinera.GenreBrowseActivity" android:theme="@style/AppTheme.NoActionBar"/>
         <activity android:exported="false" android:name="com.videshkarmakar.cinera.LanguageBrowseActivity" android:theme="@style/AppTheme.NoActionBar"/>
         <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize" android:exported="false" android:name="com.videshkarmakar.cinera.NativeSportsPlayerActivity" android:theme="@style/AppTheme.NoActionBar"/>
         <activity android:exported="false" android:name="com.videshkarmakar.cinera.PlayfySportsActivity" android:theme="@style/AppTheme.NoActionBar"/>
@@ -46,6 +47,7 @@
         </receiver>
         <activity android:exported="false" android:name="com.videshkarmakar.cinera.ThankYouActivity" android:theme="@android:style/Theme.Material.NoActionBar"/>
         <activity android:exported="false" android:name="com.videshkarmakar.cinera.AboutActivity" android:theme="@android:style/Theme.Material.NoActionBar"/>
+        <activity android:exported="false" android:name="com.videshkarmakar.cinera.AppInfoActivity" android:theme="@android:style/Theme.Material.NoActionBar"/>
         <activity android:exported="false" android:name="com.videshkarmakar.cinera.DownloadsActivity" android:theme="@style/AppTheme.NoActionBar"/>
         <provider android:authorities="com.videshkarmakar.cinera.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>

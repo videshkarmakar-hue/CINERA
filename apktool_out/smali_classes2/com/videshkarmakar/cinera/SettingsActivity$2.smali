@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/videshkarmakar/cinera/SettingsActivity;->onCreate(Landroid/os/Bundle;)V
+    value = Lcom/videshkarmakar/cinera/SettingsActivity;->buildSections()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 79
+    .line 156
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$2;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,14 +46,14 @@
 .method public run()V
     .registers 5
 
-    .line 82
+    .line 158
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$2;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     new-instance v1, Landroid/content/Intent;
 
     iget-object v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$2;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    const-class v3, Lcom/videshkarmakar/cinera/DownloadsActivity;
+    const-class v3, Lcom/videshkarmakar/cinera/AboutActivity;
 
     invoke-direct {v1, v2, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 

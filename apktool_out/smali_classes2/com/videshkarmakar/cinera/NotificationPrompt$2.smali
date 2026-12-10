@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 153
+    .line 164
     iput p1, p0, Lcom/videshkarmakar/cinera/NotificationPrompt$2;->val$pressed:F
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -41,16 +41,18 @@
 
 # virtual methods
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .registers 5
+    .registers 6
 
-    .line 156
+    .line 166
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result p2
 
+    const-wide/16 v0, 0x64
+
     if-nez p2, :cond_20
 
-    .line 158
+    .line 168
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -67,26 +69,24 @@
 
     move-result-object p1
 
-    const-wide/16 v0, 0x64
-
     invoke-virtual {p1, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    goto :goto_3d
+    goto :goto_3b
 
     :cond_20
-    const/4 v0, 0x1
+    const/4 v2, 0x1
 
-    if-eq p2, v0, :cond_26
+    if-eq p2, v2, :cond_26
 
-    const/4 v0, 0x3
+    const/4 v2, 0x3
 
-    if-ne p2, v0, :cond_3d
+    if-ne p2, v2, :cond_3b
 
-    .line 160
+    .line 170
     :cond_26
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -102,16 +102,14 @@
 
     move-result-object p1
 
-    const-wide/16 v0, 0x96
-
     invoke-virtual {p1, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    :cond_3d
-    :goto_3d
+    :cond_3b
+    :goto_3b
     const/4 p1, 0x0
 
     return p1

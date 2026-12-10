@@ -3,12 +3,12 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/videshkarmakar/cinera/SettingsActivity;->onCreate(Landroid/os/Bundle;)V
+    value = Lcom/videshkarmakar/cinera/SettingsActivity;->buildHeader()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 68
+    .line 119
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$1;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,21 +43,13 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 5
+.method public onClick(Landroid/view/View;)V
+    .registers 2
 
-    .line 71
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/SettingsActivity$1;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
+    .line 120
+    iget-object p1, p0, Lcom/videshkarmakar/cinera/SettingsActivity$1;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
 
-    new-instance v1, Landroid/content/Intent;
-
-    iget-object v2, p0, Lcom/videshkarmakar/cinera/SettingsActivity$1;->this$0:Lcom/videshkarmakar/cinera/SettingsActivity;
-
-    const-class v3, Lcom/videshkarmakar/cinera/AboutActivity;
-
-    invoke-direct {v1, v2, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    invoke-virtual {v0, v1}, Lcom/videshkarmakar/cinera/SettingsActivity;->startActivity(Landroid/content/Intent;)V
+    invoke-virtual {p1}, Lcom/videshkarmakar/cinera/SettingsActivity;->finish()V
 
     return-void
 .end method
