@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 254
+    .line 272
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$5;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,11 +46,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 257
+    .line 275
     iget-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$5;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->leave()V
-    invoke-static {p1}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$600(Lcom/videshkarmakar/cinera/SplashAnimator;)V
+    invoke-static {p1}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$700(Lcom/videshkarmakar/cinera/SplashAnimator;)V
 
     return-void
 .end method

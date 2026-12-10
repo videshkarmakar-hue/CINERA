@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 230
+    .line 248
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$4;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .registers 5
 
-    .line 233
+    .line 251
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result p1
@@ -55,7 +55,7 @@
 
     if-nez p1, :cond_11
 
-    .line 234
+    .line 252
     iget-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$4;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
@@ -63,11 +63,11 @@
     move-result p2
 
     # setter for: Lcom/videshkarmakar/cinera/SplashAnimator;->screenTouchStart:F
-    invoke-static {p1, p2}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$502(Lcom/videshkarmakar/cinera/SplashAnimator;F)F
+    invoke-static {p1, p2}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$602(Lcom/videshkarmakar/cinera/SplashAnimator;F)F
 
     goto :goto_33
 
-    .line 235
+    .line 253
     :cond_11
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
@@ -75,11 +75,11 @@
 
     if-ne p1, v0, :cond_33
 
-    .line 236
+    .line 254
     iget-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$4;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     # getter for: Lcom/videshkarmakar/cinera/SplashAnimator;->screenTouchStart:F
-    invoke-static {p1}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$500(Lcom/videshkarmakar/cinera/SplashAnimator;)F
+    invoke-static {p1}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$600(Lcom/videshkarmakar/cinera/SplashAnimator;)F
 
     move-result p1
 
@@ -102,11 +102,11 @@
 
     if-lez p1, :cond_33
 
-    .line 237
+    .line 255
     iget-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$4;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->leave()V
-    invoke-static {p1}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$600(Lcom/videshkarmakar/cinera/SplashAnimator;)V
+    invoke-static {p1}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$700(Lcom/videshkarmakar/cinera/SplashAnimator;)V
 
     :cond_33
     :goto_33

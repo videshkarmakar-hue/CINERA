@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 149
+    .line 150
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$2;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onAnimationUpdate(Landroid/animation/ValueAnimator;)V
     .registers 5
 
-    .line 152
+    .line 153
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$2;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     # getter for: Lcom/videshkarmakar/cinera/SplashAnimator;->leaving:Z
@@ -67,7 +67,7 @@
 
     goto :goto_42
 
-    .line 155
+    .line 156
     :cond_11
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
 
@@ -79,7 +79,7 @@
 
     move-result p1
 
-    .line 156
+    .line 157
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$2;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     # getter for: Lcom/videshkarmakar/cinera/SplashAnimator;->hintText:Landroid/view/View;
@@ -101,7 +101,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
 
-    .line 157
+    .line 158
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$2;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     # getter for: Lcom/videshkarmakar/cinera/SplashAnimator;->hintText:Landroid/view/View;

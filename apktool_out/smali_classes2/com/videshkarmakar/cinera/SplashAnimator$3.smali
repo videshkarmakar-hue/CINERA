@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/videshkarmakar/cinera/SplashAnimator;->startChevronLoop(Landroid/view/View;JF)V
+    value = Lcom/videshkarmakar/cinera/SplashAnimator;->startChevronCascade(Landroid/view/View;JF)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 177
+    .line 183
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     iput-object p2, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->val$chevron:Landroid/view/View;
@@ -62,9 +62,9 @@
 
 # virtual methods
 .method public onAnimationUpdate(Landroid/animation/ValueAnimator;)V
-    .registers 6
+    .registers 5
 
-    .line 180
+    .line 186
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     # getter for: Lcom/videshkarmakar/cinera/SplashAnimator;->leaving:Z
@@ -72,15 +72,15 @@
 
     move-result v0
 
-    if-nez v0, :cond_3a
+    if-nez v0, :cond_6e
 
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->val$chevron:Landroid/view/View;
 
     if-nez v0, :cond_d
 
-    goto :goto_3a
+    goto :goto_6e
 
-    .line 183
+    .line 189
     :cond_d
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
 
@@ -92,36 +92,48 @@
 
     move-result p1
 
-    .line 184
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->val$chevron:Landroid/view/View;
+    const v0, 0x3ee66666    # 0.45f
+
+    cmpg-float v1, p1, v0
+
+    const/high16 v2, 0x40800000    # 4.0f
+
+    if-gez v1, :cond_40
+
+    .line 193
+    # getter for: Lcom/videshkarmakar/cinera/SplashAnimator;->CURVE:Landroid/view/animation/DecelerateInterpolator;
+    invoke-static {}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$400()Landroid/view/animation/DecelerateInterpolator;
+
+    move-result-object v1
+
+    div-float/2addr p1, v0
+
+    invoke-virtual {v1, p1}, Landroid/view/animation/DecelerateInterpolator;->getInterpolation(F)F
+
+    move-result p1
+
+    .line 194
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
+
+    # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->dp(F)F
+    invoke-static {v0, v2}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$300(Lcom/videshkarmakar/cinera/SplashAnimator;F)F
+
+    move-result v0
 
     iget-object v1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
-    const/high16 v2, 0x40800000    # 4.0f
+    const/high16 v2, 0x41000000    # 8.0f
 
     # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->dp(F)F
     invoke-static {v1, v2}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$300(Lcom/videshkarmakar/cinera/SplashAnimator;F)F
 
     move-result v1
 
-    iget-object v2, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
+    mul-float/2addr v1, p1
 
-    const/high16 v3, 0x41400000    # 12.0f
+    sub-float/2addr v0, v1
 
-    # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->dp(F)F
-    invoke-static {v2, v3}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$300(Lcom/videshkarmakar/cinera/SplashAnimator;F)F
-
-    move-result v2
-
-    mul-float/2addr v2, p1
-
-    sub-float/2addr v1, v2
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationY(F)V
-
-    .line 185
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->val$chevron:Landroid/view/View;
-
+    .line 195
     iget v1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->val$peakAlpha:F
 
     const/high16 v2, 0x3e800000    # 0.25f
@@ -130,11 +142,69 @@
 
     mul-float/2addr v1, p1
 
+    goto :goto_63
+
+    .line 197
+    :cond_40
+    # getter for: Lcom/videshkarmakar/cinera/SplashAnimator;->CURVE:Landroid/view/animation/DecelerateInterpolator;
+    invoke-static {}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$400()Landroid/view/animation/DecelerateInterpolator;
+
+    move-result-object v1
+
+    sub-float/2addr p1, v0
+
+    const v0, 0x3f0ccccd    # 0.55f
+
+    div-float/2addr p1, v0
+
+    invoke-virtual {v1, p1}, Landroid/view/animation/DecelerateInterpolator;->getInterpolation(F)F
+
+    move-result p1
+
+    .line 198
+    iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
+
+    # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->dp(F)F
+    invoke-static {v0, v2}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$300(Lcom/videshkarmakar/cinera/SplashAnimator;F)F
+
+    move-result v0
+
+    neg-float v0, v0
+
+    iget-object v1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
+
+    # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->dp(F)F
+    invoke-static {v1, v2}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$300(Lcom/videshkarmakar/cinera/SplashAnimator;F)F
+
+    move-result v1
+
+    mul-float/2addr v1, p1
+
+    sub-float/2addr v0, v1
+
+    .line 199
+    iget v1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->val$peakAlpha:F
+
+    const v2, 0x3e4ccccd    # 0.2f
+
+    sub-float/2addr v2, v1
+
+    mul-float/2addr v2, p1
+
+    :goto_63
     add-float/2addr v1, v2
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+    .line 201
+    iget-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->val$chevron:Landroid/view/View;
 
-    :cond_3a
-    :goto_3a
+    invoke-virtual {p1, v0}, Landroid/view/View;->setTranslationY(F)V
+
+    .line 202
+    iget-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$3;->val$chevron:Landroid/view/View;
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setAlpha(F)V
+
+    :cond_6e
+    :goto_6e
     return-void
 .end method

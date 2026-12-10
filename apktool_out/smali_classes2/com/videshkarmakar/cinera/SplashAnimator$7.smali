@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 311
+    .line 329
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$7;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
@@ -43,7 +43,7 @@
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 2
 
-    .line 314
+    .line 332
     iget-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$7;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->continueToMain()V

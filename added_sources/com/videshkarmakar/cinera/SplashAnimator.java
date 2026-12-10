@@ -25,7 +25,7 @@ import java.util.ArrayList;
  * Motion for the CINERA splash screen.
  *
  * Entrance: each element fades/rises in with one shared curve, staggered.
- * Idle: the two chevrons cascade upward and the label pulses softly.
+ * Idle: the two chevrons cascade upward in one direction, label pulses softly.
  * Exit: on swipe up, the screen fades and moves up slowly, then the app opens.
  */
 public final class SplashAnimator {
@@ -136,8 +136,9 @@ public final class SplashAnimator {
         if (leaving) {
             return;
         }
-        startChevronLoop(chevronTop, 0L, 1f);
-        startChevronLoop(chevronBottom, CHEVRON_OFFSET_MS, 0.8f);
+        // Mockup: top chevron bright + delayed, bottom chevron muted + on time.
+        startChevronCascade(chevronTop, CHEVRON_OFFSET_MS, 1f);
+        startChevronCascade(chevronBottom, 0L, 0.78f);
 
         if (hintText != null) {
             hintText.animate().cancel();
@@ -162,17 +163,22 @@ public final class SplashAnimator {
         }
     }
 
-    /** One chevron: rises 12dp and fades from 0.25 to full, then back. */
-    private void startChevronLoop(final View chevron, long delay, final float peakAlpha) {
+    /**
+     * One chevron, mockup keyframes scaled to dp:
+     * 0% +4dp alpha 0.25, 45% -4dp alpha peak, 100% -8dp alpha 0.2, repeat same direction.
+     */
+    private void startChevronCascade(final View chevron, long delay, final float peakAlpha) {
         if (chevron == null) {
             return;
         }
         chevron.animate().cancel();
+        chevron.setTranslationY(dp(4f));
+        chevron.setAlpha(0.25f);
         ValueAnimator anim = ValueAnimator.ofFloat(0f, 1f);
         anim.setDuration(CHEVRON_MS);
         anim.setStartDelay(delay);
         anim.setRepeatCount(ValueAnimator.INFINITE);
-        anim.setRepeatMode(ValueAnimator.REVERSE);
+        anim.setRepeatMode(ValueAnimator.RESTART);
         anim.setInterpolator(CURVE);
         anim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
@@ -181,13 +187,25 @@ public final class SplashAnimator {
                     return;
                 }
                 float t = (Float) animation.getAnimatedValue();
-                chevron.setTranslationY(dp(4f) - dp(12f) * t);
-                chevron.setAlpha(0.25f + (peakAlpha - 0.25f) * t);
+                float ty;
+                float alpha;
+                if (t < 0.45f) {
+                    float p = CURVE.getInterpolation(t / 0.45f);
+                    ty = dp(4f) - dp(8f) * p;
+                    alpha = 0.25f + (peakAlpha - 0.25f) * p;
+                } else {
+                    float p = CURVE.getInterpolation((t - 0.45f) / 0.55f);
+                    ty = -dp(4f) - dp(4f) * p;
+                    alpha = peakAlpha + (0.2f - peakAlpha) * p;
+                }
+                chevron.setTranslationY(ty);
+                chevron.setAlpha(alpha);
             }
         });
         loops.add(anim);
         anim.start();
     }
+
 
     private View find(String name) {
         int id = activity.getResources().getIdentifier(name, "id", activity.getPackageName());

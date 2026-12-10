@@ -13,8 +13,8 @@
                 android:centerX="97.5"
                 android:centerY="22"
                 android:gradientRadius="330">
-                <item android:offset="0" android:color="#B86D4AFF" />
-                <item android:offset="0.55" android:color="#523B28CC" />
+                <item android:offset="0" android:color="#E0800020" />
+                <item android:offset="0.55" android:color="#73560016" />
                 <item android:offset="1" android:color="#000E0E11" />
             </gradient>
         </aapt:attr>
@@ -31,8 +31,8 @@
                 android:startY="165"
                 android:endX="240"
                 android:endY="0">
-                <item android:offset="0" android:color="#732563EB" />
-                <item android:offset="1" android:color="#CC8B5CF6" />
+                <item android:offset="0" android:color="#A6800020" />
+                <item android:offset="1" android:color="#D9FF5447" />
             </gradient>
         </aapt:attr>
     </path>

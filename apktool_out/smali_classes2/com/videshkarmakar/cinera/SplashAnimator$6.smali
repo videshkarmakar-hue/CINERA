@@ -35,7 +35,7 @@
         }
     .end annotation
 
-    .line 260
+    .line 278
     iput-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$6;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -48,21 +48,21 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .registers 7
 
-    .line 265
+    .line 283
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
     if-nez v0, :cond_2d
 
-    .line 266
+    .line 284
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
 
     move-result p2
 
     iput p2, p0, Lcom/videshkarmakar/cinera/SplashAnimator$6;->downY:F
 
-    .line 267
+    .line 285
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -79,13 +79,13 @@
 
     const-wide/16 v0, 0x6e
 
-    .line 268
+    .line 286
     invoke-virtual {p1, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
     # getter for: Lcom/videshkarmakar/cinera/SplashAnimator;->CURVE:Landroid/view/animation/DecelerateInterpolator;
-    invoke-static {}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$700()Landroid/view/animation/DecelerateInterpolator;
+    invoke-static {}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$400()Landroid/view/animation/DecelerateInterpolator;
 
     move-result-object p2
 
@@ -97,7 +97,7 @@
 
     goto :goto_79
 
-    .line 269
+    .line 287
     :cond_2d
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
@@ -107,7 +107,7 @@
 
     if-eq v0, v1, :cond_3b
 
-    .line 270
+    .line 288
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
@@ -116,7 +116,7 @@
 
     if-ne v0, v2, :cond_79
 
-    .line 271
+    .line 289
     :cond_3b
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -134,13 +134,13 @@
 
     const-wide/16 v2, 0xb4
 
-    .line 272
+    .line 290
     invoke-virtual {p1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
     # getter for: Lcom/videshkarmakar/cinera/SplashAnimator;->CURVE:Landroid/view/animation/DecelerateInterpolator;
-    invoke-static {}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$700()Landroid/view/animation/DecelerateInterpolator;
+    invoke-static {}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$400()Landroid/view/animation/DecelerateInterpolator;
 
     move-result-object v0
 
@@ -150,7 +150,7 @@
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 273
+    .line 291
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result p1
@@ -159,7 +159,7 @@
 
     iget p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$6;->downY:F
 
-    .line 274
+    .line 292
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
 
     move-result p2
@@ -179,11 +179,11 @@
 
     if-lez p1, :cond_79
 
-    .line 275
+    .line 293
     iget-object p1, p0, Lcom/videshkarmakar/cinera/SplashAnimator$6;->this$0:Lcom/videshkarmakar/cinera/SplashAnimator;
 
     # invokes: Lcom/videshkarmakar/cinera/SplashAnimator;->leave()V
-    invoke-static {p1}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$600(Lcom/videshkarmakar/cinera/SplashAnimator;)V
+    invoke-static {p1}, Lcom/videshkarmakar/cinera/SplashAnimator;->access$700(Lcom/videshkarmakar/cinera/SplashAnimator;)V
 
     return v1
 
