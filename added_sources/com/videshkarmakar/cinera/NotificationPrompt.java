@@ -63,7 +63,7 @@ public final class NotificationPrompt {
                     if (activity.checkSelfPermission("android.permission.POST_NOTIFICATIONS")
                             == PackageManager.PERMISSION_GRANTED) return;
                     if (activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ASKED, false)) return;
-                    new PromptDialog(activity).show();
+                    try { new PromptDialog(activity).show(); } catch (Throwable ignored) {}
                 }
             }, 600L);
         } catch (Throwable ignored) {}

@@ -20,11 +20,11 @@
 # instance fields
 .field final synthetic this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;
 
-.field final synthetic val$holder:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;
+.field final synthetic val$grid:Landroidx/recyclerview/widget/RecyclerView;
 
 
 # direct methods
-.method constructor <init>(Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;)V
+.method constructor <init>(Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;Landroidx/recyclerview/widget/RecyclerView;)V
     .registers 3
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
@@ -43,10 +43,10 @@
         }
     .end annotation
 
-    .line 212
+    .line 217
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$1;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;
 
-    iput-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$1;->val$holder:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;
+    iput-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$1;->val$grid:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -58,12 +58,10 @@
 .method public run()V
     .registers 3
 
-    .line 215
+    .line 220
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$1;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;
 
-    iget-object v1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$1;->val$holder:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;
-
-    iget-object v1, v1, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;->grid:Landroidx/recyclerview/widget/RecyclerView;
+    iget-object v1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$1;->val$grid:Landroidx/recyclerview/widget/RecyclerView;
 
     # invokes: Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->refreshPicks(Landroidx/recyclerview/widget/RecyclerView;)V
     invoke-static {v0, v1}, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->access$000(Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;Landroidx/recyclerview/widget/RecyclerView;)V

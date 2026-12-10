@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 530
+    .line 536
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter$1;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;
 
     iput-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter$1;->val$item:Lg5/w1;
@@ -58,7 +58,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 533
+    .line 539
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object p1

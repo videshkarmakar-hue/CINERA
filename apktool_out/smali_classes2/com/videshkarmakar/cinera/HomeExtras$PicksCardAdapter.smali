@@ -50,13 +50,13 @@
         }
     .end annotation
 
-    .line 498
+    .line 504
     invoke-direct {p0}, Landroidx/recyclerview/widget/RecyclerView$Adapter;-><init>()V
 
-    .line 499
+    .line 505
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;->items:Ljava/util/List;
 
-    .line 500
+    .line 506
     iput-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;->genre:Lcom/videshkarmakar/cinera/HomeExtras$Genre;
 
     return-void
@@ -65,7 +65,7 @@
 .method static synthetic access$1800(Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;)Lcom/videshkarmakar/cinera/HomeExtras$Genre;
     .registers 1
 
-    .line 494
+    .line 500
     iget-object p0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;->genre:Lcom/videshkarmakar/cinera/HomeExtras$Genre;
 
     return-object p0
@@ -76,7 +76,7 @@
 .method public getItemCount()I
     .registers 2
 
-    .line 562
+    .line 568
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;->items:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -91,7 +91,7 @@
 .method public getItemViewType(I)I
     .registers 3
 
-    .line 557
+    .line 563
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;->items:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -113,7 +113,7 @@
 .method public onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V
     .registers 4
 
-    .line 527
+    .line 533
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;->items:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -122,7 +122,7 @@
 
     if-ge p2, v0, :cond_21
 
-    .line 528
+    .line 534
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;->items:Ljava/util/List;
 
     invoke-interface {v0, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -131,7 +131,7 @@
 
     check-cast p2, Lg5/w1;
 
-    .line 529
+    .line 535
     move-object v0, p1
 
     check-cast v0, Lcom/videshkarmakar/cinera/PickAdapter$Holder;
@@ -139,7 +139,7 @@
     # invokes: Lcom/videshkarmakar/cinera/HomeExtras;->bindPick(Lcom/videshkarmakar/cinera/PickAdapter$Holder;Lg5/w1;)V
     invoke-static {v0, p2}, Lcom/videshkarmakar/cinera/HomeExtras;->access$1700(Lcom/videshkarmakar/cinera/PickAdapter$Holder;Lg5/w1;)V
 
-    .line 530
+    .line 536
     iget-object p1, p1, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
 
     new-instance v0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter$1;
@@ -150,7 +150,7 @@
 
     return-void
 
-    .line 537
+    .line 543
     :cond_21
     iget-object p2, p1, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
 
@@ -158,7 +158,7 @@
 
     move-result-object p2
 
-    .line 538
+    .line 544
     iget-object p1, p1, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
 
     new-instance v0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter$2;
@@ -173,7 +173,7 @@
 .method public onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
     .registers 8
 
-    .line 505
+    .line 511
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -182,17 +182,17 @@
 
     if-ne p2, v1, :cond_65
 
-    .line 507
+    .line 513
     new-instance p1, Landroid/widget/TextView;
 
     invoke-direct {p1, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     const/16 p2, 0x11
 
-    .line 508
+    .line 514
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 509
+    .line 515
     new-instance p2, Ljava/lang/StringBuilder;
 
     const-string v2, "See all "
@@ -217,22 +217,22 @@
 
     const p2, -0xd0d0e
 
-    .line 510
+    .line 516
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextColor(I)V
 
     const/high16 p2, 0x41600000    # 14.0f
 
-    .line 511
+    .line 517
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 512
+    .line 518
     sget-object p2, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     const/high16 p2, 0x41400000    # 12.0f
 
-    .line 513
+    .line 519
     # invokes: Lcom/videshkarmakar/cinera/HomeExtras;->dp(Landroid/content/Context;F)I
     invoke-static {v0, p2}, Lcom/videshkarmakar/cinera/HomeExtras;->access$900(Landroid/content/Context;F)I
 
@@ -255,13 +255,13 @@
 
     invoke-virtual {p1, v2, v3, v4, p2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 514
+    .line 520
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 515
+    .line 521
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setFocusable(Z)V
 
-    .line 516
+    .line 522
     new-instance p2, Landroidx/recyclerview/widget/GridLayoutManager$LayoutParams;
 
     const/4 v0, -0x1
@@ -270,14 +270,14 @@
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 518
+    .line 524
     new-instance p2, Lcom/videshkarmakar/cinera/HomeExtras$FooterHolder;
 
     invoke-direct {p2, p1}, Lcom/videshkarmakar/cinera/HomeExtras$FooterHolder;-><init>(Landroid/view/View;)V
 
     return-object p2
 
-    .line 520
+    .line 526
     :cond_65
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -295,7 +295,7 @@
 
     move-result p2
 
-    .line 521
+    .line 527
     invoke-static {v0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
     move-result-object v0
@@ -306,7 +306,7 @@
 
     move-result-object p1
 
-    .line 522
+    .line 528
     new-instance p2, Lcom/videshkarmakar/cinera/PickAdapter$Holder;
 
     invoke-direct {p2, p1}, Lcom/videshkarmakar/cinera/PickAdapter$Holder;-><init>(Landroid/view/View;)V

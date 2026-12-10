@@ -131,7 +131,7 @@
 .method private cardHeight(Landroidx/recyclerview/widget/RecyclerView;)V
     .registers 3
 
-    .line 244
+    .line 250
     new-instance v0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$3;
 
     invoke-direct {v0, p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$3;-><init>(Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;Landroidx/recyclerview/widget/RecyclerView;)V
@@ -144,7 +144,7 @@
 .method private id(Ljava/lang/String;Ljava/lang/String;)I
     .registers 5
 
-    .line 275
+    .line 281
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->ctx:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -167,7 +167,7 @@
 .method private refreshPicks(Landroidx/recyclerview/widget/RecyclerView;)V
     .registers 5
 
-    .line 224
+    .line 228
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->original:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     # invokes: Lcom/videshkarmakar/cinera/HomeExtras;->readPicksFrom(Landroidx/recyclerview/widget/RecyclerView$Adapter;)Ljava/util/List;
@@ -175,7 +175,7 @@
 
     move-result-object v0
 
-    .line 225
+    .line 229
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v1
@@ -192,14 +192,14 @@
 
     return-void
 
-    .line 228
+    .line 232
     :cond_15
     iput-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->items:Ljava/util/List;
 
-    .line 229
+    .line 233
     invoke-direct {p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->cardHeight(Landroidx/recyclerview/widget/RecyclerView;)V
 
-    .line 230
+    .line 234
     new-instance v0, Landroidx/recyclerview/widget/GridLayoutManager;
 
     iget-object v1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->ctx:Landroid/content/Context;
@@ -210,7 +210,7 @@
 
     invoke-virtual {p1, v0}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;)V
 
-    .line 231
+    .line 235
     invoke-virtual {p1}, Landroidx/recyclerview/widget/RecyclerView;->getItemDecorationCount()I
 
     move-result v0
@@ -219,11 +219,11 @@
 
     const/16 v0, 0xc
 
-    .line 232
+    .line 236
     # invokes: Lcom/videshkarmakar/cinera/HomeExtras;->addSpacing(Landroidx/recyclerview/widget/RecyclerView;II)V
     invoke-static {p1, v0, v0}, Lcom/videshkarmakar/cinera/HomeExtras;->access$200(Landroidx/recyclerview/widget/RecyclerView;II)V
 
-    .line 234
+    .line 238
     :cond_30
     new-instance v0, Lcom/videshkarmakar/cinera/PickAdapter;
 
@@ -236,9 +236,6 @@
     invoke-direct {v0, v1, v2}, Lcom/videshkarmakar/cinera/PickAdapter;-><init>(Ljava/util/List;Lcom/videshkarmakar/cinera/PickAdapter$OnPickClick;)V
 
     invoke-virtual {p1, v0}, Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Landroidx/recyclerview/widget/RecyclerView$Adapter;)V
-
-    .line 240
-    invoke-virtual {p0}, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->notifyDataSetChanged()V
 
     return-void
 .end method
@@ -277,37 +274,35 @@
 .method public onBindViewHolder(Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;I)V
     .registers 4
 
-    .line 209
+    .line 214
+    iget-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->boundGrid:Landroidx/recyclerview/widget/RecyclerView;
+
+    iget-object v0, p1, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;->grid:Landroidx/recyclerview/widget/RecyclerView;
+
+    if-eq p2, v0, :cond_16
+
+    .line 215
     iget-object p2, p1, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;->grid:Landroidx/recyclerview/widget/RecyclerView;
 
     iput-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->boundGrid:Landroidx/recyclerview/widget/RecyclerView;
 
-    .line 210
-    iget-boolean p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->bound:Z
+    .line 216
+    iget-object p1, p1, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;->grid:Landroidx/recyclerview/widget/RecyclerView;
 
-    if-nez p2, :cond_16
-
-    const/4 p2, 0x1
-
-    .line 211
-    iput-boolean p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->bound:Z
-
-    .line 212
+    .line 217
     iget-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->handler:Landroid/os/Handler;
 
     new-instance v0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$1;
 
-    invoke-direct {v0, p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$1;-><init>(Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;)V
+    invoke-direct {v0, p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$1;-><init>(Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;Landroidx/recyclerview/widget/RecyclerView;)V
 
     invoke-virtual {p2, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    return-void
-
-    .line 219
     :cond_16
-    iget-object p1, p1, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;->grid:Landroidx/recyclerview/widget/RecyclerView;
+    const/4 p1, 0x1
 
-    invoke-direct {p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->refreshPicks(Landroidx/recyclerview/widget/RecyclerView;)V
+    .line 224
+    iput-boolean p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->bound:Z
 
     return-void
 .end method

@@ -44,10 +44,10 @@
 .method constructor <init>(Landroid/content/Context;)V
     .registers 4
 
-    .line 335
+    .line 341
     invoke-direct {p0}, Landroidx/recyclerview/widget/RecyclerView$Adapter;-><init>()V
 
-    .line 330
+    .line 336
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -58,7 +58,7 @@
 
     iput-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->handler:Landroid/os/Handler;
 
-    .line 336
+    .line 342
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->ctx:Landroid/content/Context;
 
     return-void
@@ -67,7 +67,7 @@
 .method static synthetic access$1000(Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;Lcom/videshkarmakar/cinera/HomeExtras$Genre;)V
     .registers 3
 
-    .line 328
+    .line 334
     invoke-direct {p0, p1, p2}, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->selectGenre(Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;Lcom/videshkarmakar/cinera/HomeExtras$Genre;)V
 
     return-void
@@ -76,7 +76,7 @@
 .method static synthetic access$1100(Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;)Landroid/content/Context;
     .registers 1
 
-    .line 328
+    .line 334
     iget-object p0, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->ctx:Landroid/content/Context;
 
     return-object p0
@@ -85,7 +85,7 @@
 .method static synthetic access$1300(Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;)I
     .registers 1
 
-    .line 328
+    .line 334
     iget p0, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->requestSeq:I
 
     return p0
@@ -94,7 +94,7 @@
 .method static synthetic access$1400(Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;)Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;
     .registers 1
 
-    .line 328
+    .line 334
     iget-object p0, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->pickCards:Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;
 
     return-object p0
@@ -103,7 +103,7 @@
 .method static synthetic access$1402(Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;)Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;
     .registers 2
 
-    .line 328
+    .line 334
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->pickCards:Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;
 
     return-object p1
@@ -112,7 +112,7 @@
 .method static synthetic access$1600(Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;)Landroid/os/Handler;
     .registers 1
 
-    .line 328
+    .line 334
     iget-object p0, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->handler:Landroid/os/Handler;
 
     return-object p0
@@ -121,13 +121,13 @@
 .method private buildChips(Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;)V
     .registers 12
 
-    .line 357
+    .line 363
     iget-object v0, p1, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->chipsRow:Landroid/widget/LinearLayout;
 
-    .line 358
+    .line 364
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 359
+    .line 365
     iget-object v1, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->ctx:Landroid/content/Context;
 
     # invokes: Lcom/videshkarmakar/cinera/HomeExtras;->font(Landroid/content/Context;)Landroid/graphics/Typeface;
@@ -137,7 +137,7 @@
 
     const/4 v2, 0x0
 
-    .line 360
+    .line 366
     :goto_c
     # getter for: Lcom/videshkarmakar/cinera/HomeExtras;->GENRES:[Lcom/videshkarmakar/cinera/HomeExtras$Genre;
     invoke-static {}, Lcom/videshkarmakar/cinera/HomeExtras;->access$700()[Lcom/videshkarmakar/cinera/HomeExtras$Genre;
@@ -148,7 +148,7 @@
 
     if-ge v2, v3, :cond_92
 
-    .line 361
+    .line 367
     # getter for: Lcom/videshkarmakar/cinera/HomeExtras;->GENRES:[Lcom/videshkarmakar/cinera/HomeExtras$Genre;
     invoke-static {}, Lcom/videshkarmakar/cinera/HomeExtras;->access$700()[Lcom/videshkarmakar/cinera/HomeExtras$Genre;
 
@@ -156,34 +156,34 @@
 
     aget-object v3, v3, v2
 
-    .line 362
+    .line 368
     new-instance v4, Landroid/widget/TextView;
 
     iget-object v5, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->ctx:Landroid/content/Context;
 
     invoke-direct {v4, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 363
+    .line 369
     iget-object v5, v3, Lcom/videshkarmakar/cinera/HomeExtras$Genre;->name:Ljava/lang/String;
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     const/high16 v5, 0x41500000    # 13.0f
 
-    .line 364
+    .line 370
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
     const v5, -0xd0d0e
 
-    .line 365
+    .line 371
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
     const/4 v5, 0x1
 
-    .line 366
+    .line 372
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 367
+    .line 373
     iget-object v5, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->ctx:Landroid/content/Context;
 
     const/high16 v6, 0x41600000    # 14.0f
@@ -218,7 +218,7 @@
 
     invoke-virtual {v4, v5, v7, v6, v9}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 368
+    .line 374
     iget-object v5, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->ctx:Landroid/content/Context;
 
     invoke-virtual {v5}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -227,12 +227,12 @@
 
     iget-object v6, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->ctx:Landroid/content/Context;
 
-    .line 369
+    .line 375
     invoke-virtual {v6}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object v6
 
-    .line 368
+    .line 374
     const-string v7, "genre_chip_bg"
 
     const-string v9, "drawable"
@@ -245,10 +245,10 @@
 
     if-eqz v1, :cond_6f
 
-    .line 371
+    .line 377
     invoke-virtual {v4, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 373
+    .line 379
     :cond_6f
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -256,7 +256,7 @@
 
     invoke-direct {v5, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 375
+    .line 381
     iget-object v6, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->ctx:Landroid/content/Context;
 
     # invokes: Lcom/videshkarmakar/cinera/HomeExtras;->dp(Landroid/content/Context;F)I
@@ -266,20 +266,20 @@
 
     iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 376
+    .line 382
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 377
+    .line 383
     invoke-virtual {v4, v3}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
 
-    .line 378
+    .line 384
     new-instance v5, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$1;
 
     invoke-direct {v5, p0, p1, v3}, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$1;-><init>(Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;Lcom/videshkarmakar/cinera/HomeExtras$Genre;)V
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 384
+    .line 390
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     add-int/lit8 v2, v2, 0x1
@@ -293,47 +293,47 @@
 .method private selectGenre(Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;Lcom/videshkarmakar/cinera/HomeExtras$Genre;)V
     .registers 6
 
-    .line 389
+    .line 395
     iget-object v0, p1, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->resultTitle:Landroid/widget/TextView;
 
     iget-object v1, p2, Lcom/videshkarmakar/cinera/HomeExtras$Genre;->name:Ljava/lang/String;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 390
+    .line 396
     iget-object v0, p1, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->resultTitle:Landroid/widget/TextView;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 391
+    .line 397
     iget-object v0, p1, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->results:Landroidx/recyclerview/widget/RecyclerView;
 
     const/16 v2, 0x8
 
     invoke-virtual {v0, v2}, Landroidx/recyclerview/widget/RecyclerView;->setVisibility(I)V
 
-    .line 392
+    .line 398
     iget-object v0, p1, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->loading:Landroid/view/View;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 393
+    .line 399
     iget-object v0, p1, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->results:Landroidx/recyclerview/widget/RecyclerView;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Landroidx/recyclerview/widget/RecyclerView$Adapter;)V
 
-    .line 395
+    .line 401
     iget v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->requestSeq:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->requestSeq:I
 
-    .line 396
+    .line 402
     new-instance v1, Ljava/lang/Thread;
 
     new-instance v2, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$2;
@@ -342,7 +342,7 @@
 
     invoke-direct {v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 
-    .line 465
+    .line 471
     invoke-virtual {v1}, Ljava/lang/Thread;->start()V
 
     return-void
@@ -371,7 +371,7 @@
         }
     .end annotation
 
-    .line 328
+    .line 334
     check-cast p1, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;
 
     invoke-virtual {p0, p1, p2}, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->onBindViewHolder(Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;I)V
@@ -382,20 +382,20 @@
 .method public onBindViewHolder(Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;I)V
     .registers 4
 
-    .line 349
+    .line 355
     iget-boolean p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->bound:Z
 
     if-nez p2, :cond_14
 
     const/4 p2, 0x1
 
-    .line 350
+    .line 356
     iput-boolean p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->bound:Z
 
-    .line 351
+    .line 357
     invoke-direct {p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->buildChips(Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;)V
 
-    .line 352
+    .line 358
     # getter for: Lcom/videshkarmakar/cinera/HomeExtras;->GENRES:[Lcom/videshkarmakar/cinera/HomeExtras$Genre;
     invoke-static {}, Lcom/videshkarmakar/cinera/HomeExtras;->access$700()[Lcom/videshkarmakar/cinera/HomeExtras$Genre;
 
@@ -424,7 +424,7 @@
         }
     .end annotation
 
-    .line 328
+    .line 334
     invoke-virtual {p0, p1, p2}, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->onCreateViewHolder(Landroid/view/ViewGroup;I)Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;
 
     move-result-object p1
@@ -435,7 +435,7 @@
 .method public onCreateViewHolder(Landroid/view/ViewGroup;I)Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;
     .registers 6
 
-    .line 341
+    .line 347
     iget-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->ctx:Landroid/content/Context;
 
     invoke-virtual {p2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -444,12 +444,12 @@
 
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->ctx:Landroid/content/Context;
 
-    .line 342
+    .line 348
     invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 341
+    .line 347
     const-string v1, "item_genre_chips_section"
 
     const-string v2, "layout"
@@ -458,7 +458,7 @@
 
     move-result p2
 
-    .line 343
+    .line 349
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -473,7 +473,7 @@
 
     move-result-object p1
 
-    .line 344
+    .line 350
     new-instance p2, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;
 
     invoke-direct {p2, p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;-><init>(Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;Landroid/view/View;)V

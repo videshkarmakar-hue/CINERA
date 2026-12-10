@@ -34,13 +34,13 @@
         }
     .end annotation
 
-    .line 281
+    .line 287
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;
 
-    .line 282
+    .line 288
     invoke-direct {p0, p2}, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;-><init>(Landroid/view/View;)V
 
-    .line 283
+    .line 289
     const-string v0, "popular_picks_grid"
 
     const-string v1, "id"
@@ -58,7 +58,7 @@
 
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;->grid:Landroidx/recyclerview/widget/RecyclerView;
 
-    .line 284
+    .line 290
     invoke-direct {p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;->setCardHeights(Landroidx/recyclerview/widget/RecyclerView;)V
 
     return-void
@@ -67,7 +67,7 @@
 .method static synthetic access$600(Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;Landroidx/recyclerview/widget/RecyclerView;)V
     .registers 2
 
-    .line 278
+    .line 284
     invoke-direct {p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;->applyCardHeights(Landroidx/recyclerview/widget/RecyclerView;)V
 
     return-void
@@ -76,7 +76,7 @@
 .method private applyCardHeights(Landroidx/recyclerview/widget/RecyclerView;)V
     .registers 7
 
-    .line 304
+    .line 310
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;
 
     # getter for: Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->ctx:Landroid/content/Context;
@@ -94,7 +94,7 @@
 
     iget v0, v0, Landroid/util/DisplayMetrics;->density:F
 
-    .line 305
+    .line 311
     invoke-virtual {p1}, Landroidx/recyclerview/widget/RecyclerView;->getWidth()I
 
     move-result v1
@@ -107,7 +107,7 @@
 
     goto :goto_2b
 
-    .line 306
+    .line 312
     :cond_1b
     iget-object v1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;
 
@@ -145,7 +145,7 @@
 
     sub-int/2addr v1, v3
 
-    .line 309
+    .line 315
     div-int/lit8 v1, v1, 0x2
 
     int-to-float v1, v1
@@ -173,7 +173,7 @@
     :cond_48
     const/4 v0, 0x0
 
-    .line 314
+    .line 320
     :goto_49
     invoke-virtual {p1}, Landroidx/recyclerview/widget/RecyclerView;->getChildCount()I
 
@@ -181,25 +181,25 @@
 
     if-ge v0, v2, :cond_63
 
-    .line 315
+    .line 321
     invoke-virtual {p1, v0}, Landroidx/recyclerview/widget/RecyclerView;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 316
+    .line 322
     invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v3
 
-    .line 317
+    .line 323
     iget v4, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     if-eq v4, v1, :cond_60
 
-    .line 318
+    .line 324
     iput v1, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 319
+    .line 325
     invoke-virtual {v2, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     :cond_60
@@ -214,14 +214,14 @@
 .method private setCardHeights(Landroidx/recyclerview/widget/RecyclerView;)V
     .registers 3
 
-    .line 288
+    .line 294
     new-instance v0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder$1;
 
     invoke-direct {v0, p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder$1;-><init>(Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;Landroidx/recyclerview/widget/RecyclerView;)V
 
     invoke-virtual {p1, v0}, Landroidx/recyclerview/widget/RecyclerView;->post(Ljava/lang/Runnable;)Z
 
-    .line 294
+    .line 300
     new-instance v0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder$2;
 
     invoke-direct {v0, p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder$2;-><init>(Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;Landroidx/recyclerview/widget/RecyclerView;)V

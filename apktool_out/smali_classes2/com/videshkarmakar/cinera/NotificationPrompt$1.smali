@@ -100,6 +100,7 @@
 
     .line 66
     :cond_2e
+    :try_start_2e
     new-instance v0, Lcom/videshkarmakar/cinera/NotificationPrompt$PromptDialog;
 
     iget-object v1, p0, Lcom/videshkarmakar/cinera/NotificationPrompt$1;->val$activity:Landroid/app/Activity;
@@ -107,7 +108,10 @@
     invoke-direct {v0, v1}, Lcom/videshkarmakar/cinera/NotificationPrompt$PromptDialog;-><init>(Landroid/app/Activity;)V
 
     invoke-virtual {v0}, Lcom/videshkarmakar/cinera/NotificationPrompt$PromptDialog;->show()V
+    :try_end_38
+    .catchall {:try_start_2e .. :try_end_38} :catchall_38
 
+    :catchall_38
     :cond_38
     :goto_38
     return-void

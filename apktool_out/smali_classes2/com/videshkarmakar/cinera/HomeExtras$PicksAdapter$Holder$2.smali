@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 294
+    .line 300
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder$2;->this$1:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;
 
     iput-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder$2;->val$g:Landroidx/recyclerview/widget/RecyclerView;
@@ -58,7 +58,7 @@
 .method public onLayoutChange(Landroid/view/View;IIIIIIII)V
     .registers 10
 
-    .line 298
+    .line 304
     iget-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder$2;->this$1:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;
 
     iget-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder$2;->val$g:Landroidx/recyclerview/widget/RecyclerView;

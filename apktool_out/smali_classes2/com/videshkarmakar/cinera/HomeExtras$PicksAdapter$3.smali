@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 244
+    .line 250
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$3;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;
 
     iput-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$3;->val$grid:Landroidx/recyclerview/widget/RecyclerView;
@@ -58,7 +58,7 @@
 .method public run()V
     .registers 6
 
-    .line 247
+    .line 253
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$3;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;
 
     # getter for: Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->ctx:Landroid/content/Context;
@@ -76,7 +76,7 @@
 
     iget v0, v0, Landroid/util/DisplayMetrics;->density:F
 
-    .line 248
+    .line 254
     iget-object v1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$3;->val$grid:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v1}, Landroidx/recyclerview/widget/RecyclerView;->getWidth()I
@@ -93,7 +93,7 @@
 
     goto :goto_2f
 
-    .line 249
+    .line 255
     :cond_1f
     iget-object v1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$3;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;
 
@@ -131,7 +131,7 @@
 
     sub-int/2addr v1, v3
 
-    .line 252
+    .line 258
     div-int/lit8 v1, v1, 0x2
 
     int-to-float v1, v1
@@ -159,7 +159,7 @@
     :cond_4c
     const/4 v0, 0x0
 
-    .line 257
+    .line 263
     :goto_4d
     iget-object v2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$3;->val$grid:Landroidx/recyclerview/widget/RecyclerView;
 
@@ -169,27 +169,27 @@
 
     if-ge v0, v2, :cond_6b
 
-    .line 258
+    .line 264
     iget-object v2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$3;->val$grid:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v2, v0}, Landroidx/recyclerview/widget/RecyclerView;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 259
+    .line 265
     invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v3
 
-    .line 260
+    .line 266
     iget v4, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     if-eq v4, v1, :cond_68
 
-    .line 261
+    .line 267
     iput v1, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 262
+    .line 268
     invoke-virtual {v2, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     :cond_68

@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 538
+    .line 544
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter$2;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;
 
     iput-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter$2;->val$ctx:Landroid/content/Context;
@@ -58,7 +58,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 541
+    .line 547
     new-instance p1, Landroid/content/Intent;
 
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter$2;->val$ctx:Landroid/content/Context;
@@ -67,7 +67,7 @@
 
     invoke-direct {p1, v0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    .line 542
+    .line 548
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter$2;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;
 
     # getter for: Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;->genre:Lcom/videshkarmakar/cinera/HomeExtras$Genre;
@@ -81,7 +81,7 @@
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 543
+    .line 549
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter$2;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;
 
     # getter for: Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;->genre:Lcom/videshkarmakar/cinera/HomeExtras$Genre;
@@ -95,7 +95,7 @@
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 544
+    .line 550
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter$2;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;
 
     # getter for: Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter;->genre:Lcom/videshkarmakar/cinera/HomeExtras$Genre;
@@ -109,19 +109,19 @@
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 545
+    .line 551
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter$2;->val$ctx:Landroid/content/Context;
 
     invoke-virtual {v0, p1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
 
-    .line 546
+    .line 552
     iget-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksCardAdapter$2;->val$ctx:Landroid/content/Context;
 
     instance-of v0, p1, Landroid/app/Activity;
 
     if-eqz v0, :cond_45
 
-    .line 547
+    .line 553
     check-cast p1, Landroid/app/Activity;
 
     const/high16 v0, 0x10a0000

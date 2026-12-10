@@ -206,18 +206,22 @@ public final class HomeExtras {
 
         @Override
         public void onBindViewHolder(final Holder holder, int position) {
-            boundGrid = holder.grid;
-            if (!bound) {
-                bound = true;
+            // Never update the inner grid (or notify) during bind: RecyclerView is
+            // computing layout here, and notifyDataSetChanged in this pass throws
+            // IllegalStateException ("Cannot call this method while RecyclerView is
+            // computing a layout"). That was the home-screen crash on open.
+            // Post the refresh instead; it runs after the layout pass.
+            if (boundGrid != holder.grid) {
+                boundGrid = holder.grid;
+                final RecyclerView grid = holder.grid;
                 handler.post(new Runnable() {
                     @Override
                     public void run() {
-                        refreshPicks(holder.grid);
+                        refreshPicks(grid);
                     }
                 });
-            } else {
-                refreshPicks(holder.grid);
             }
+            bound = true;
         }
 
         private void refreshPicks(RecyclerView grid) {
@@ -237,7 +241,9 @@ public final class HomeExtras {
                     openDetail(ctx, item);
                 }
             }));
-            notifyDataSetChanged();
+            // No notifyDataSetChanged() here: the section count never changes
+            // (always 1), and notifying during/after bind re-enters bind in a
+            // loop and crashes RecyclerView. Refreshes come from attach()/bind.
         }
 
         private void cardHeight(RecyclerView grid) {

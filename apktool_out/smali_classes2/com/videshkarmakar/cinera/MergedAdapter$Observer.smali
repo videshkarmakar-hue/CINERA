@@ -55,7 +55,8 @@
     .line 40
     iget-object v0, p0, Lcom/videshkarmakar/cinera/MergedAdapter$Observer;->this$0:Lcom/videshkarmakar/cinera/MergedAdapter;
 
-    invoke-virtual {v0}, Lcom/videshkarmakar/cinera/MergedAdapter;->notifyDataSetChanged()V
+    # invokes: Lcom/videshkarmakar/cinera/MergedAdapter;->safeNotify()V
+    invoke-static {v0}, Lcom/videshkarmakar/cinera/MergedAdapter;->access$100(Lcom/videshkarmakar/cinera/MergedAdapter;)V
 
     return-void
 .end method
@@ -66,7 +67,8 @@
     .line 45
     iget-object p1, p0, Lcom/videshkarmakar/cinera/MergedAdapter$Observer;->this$0:Lcom/videshkarmakar/cinera/MergedAdapter;
 
-    invoke-virtual {p1}, Lcom/videshkarmakar/cinera/MergedAdapter;->notifyDataSetChanged()V
+    # invokes: Lcom/videshkarmakar/cinera/MergedAdapter;->safeNotify()V
+    invoke-static {p1}, Lcom/videshkarmakar/cinera/MergedAdapter;->access$100(Lcom/videshkarmakar/cinera/MergedAdapter;)V
 
     return-void
 .end method
@@ -77,7 +79,8 @@
     .line 50
     iget-object p1, p0, Lcom/videshkarmakar/cinera/MergedAdapter$Observer;->this$0:Lcom/videshkarmakar/cinera/MergedAdapter;
 
-    invoke-virtual {p1}, Lcom/videshkarmakar/cinera/MergedAdapter;->notifyDataSetChanged()V
+    # invokes: Lcom/videshkarmakar/cinera/MergedAdapter;->safeNotify()V
+    invoke-static {p1}, Lcom/videshkarmakar/cinera/MergedAdapter;->access$100(Lcom/videshkarmakar/cinera/MergedAdapter;)V
 
     return-void
 .end method
@@ -88,7 +91,8 @@
     .line 60
     iget-object p1, p0, Lcom/videshkarmakar/cinera/MergedAdapter$Observer;->this$0:Lcom/videshkarmakar/cinera/MergedAdapter;
 
-    invoke-virtual {p1}, Lcom/videshkarmakar/cinera/MergedAdapter;->notifyDataSetChanged()V
+    # invokes: Lcom/videshkarmakar/cinera/MergedAdapter;->safeNotify()V
+    invoke-static {p1}, Lcom/videshkarmakar/cinera/MergedAdapter;->access$100(Lcom/videshkarmakar/cinera/MergedAdapter;)V
 
     return-void
 .end method
@@ -99,7 +103,8 @@
     .line 55
     iget-object p1, p0, Lcom/videshkarmakar/cinera/MergedAdapter$Observer;->this$0:Lcom/videshkarmakar/cinera/MergedAdapter;
 
-    invoke-virtual {p1}, Lcom/videshkarmakar/cinera/MergedAdapter;->notifyDataSetChanged()V
+    # invokes: Lcom/videshkarmakar/cinera/MergedAdapter;->safeNotify()V
+    invoke-static {p1}, Lcom/videshkarmakar/cinera/MergedAdapter;->access$100(Lcom/videshkarmakar/cinera/MergedAdapter;)V
 
     return-void
 .end method

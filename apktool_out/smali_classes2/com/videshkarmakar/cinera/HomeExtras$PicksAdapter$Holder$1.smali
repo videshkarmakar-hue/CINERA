@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 288
+    .line 294
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder$1;->this$1:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;
 
     iput-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder$1;->val$g:Landroidx/recyclerview/widget/RecyclerView;
@@ -58,7 +58,7 @@
 .method public run()V
     .registers 3
 
-    .line 291
+    .line 297
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder$1;->this$1:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder;
 
     iget-object v1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$Holder$1;->val$g:Landroidx/recyclerview/widget/RecyclerView;

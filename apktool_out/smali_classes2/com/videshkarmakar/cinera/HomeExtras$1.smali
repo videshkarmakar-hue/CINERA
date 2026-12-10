@@ -24,7 +24,7 @@
 .method constructor <init>(II)V
     .registers 3
 
-    .line 631
+    .line 637
     iput p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$1;->val$gap:I
 
     iput p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$1;->val$row:I
@@ -39,7 +39,7 @@
 .method public getItemOffsets(Landroid/graphics/Rect;Landroid/view/View;Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$State;)V
     .registers 5
 
-    .line 635
+    .line 641
     invoke-virtual {p3, p2}, Landroidx/recyclerview/widget/RecyclerView;->getChildAdapterPosition(Landroid/view/View;)I
 
     move-result p2
@@ -48,7 +48,7 @@
 
     return-void
 
-    .line 639
+    .line 645
     :cond_7
     rem-int/lit8 p2, p2, 0x2
 
@@ -60,7 +60,7 @@
 
     goto :goto_12
 
-    .line 640
+    .line 646
     :cond_e
     iget p4, p0, Lcom/videshkarmakar/cinera/HomeExtras$1;->val$gap:I
 
@@ -75,7 +75,7 @@
 
     goto :goto_1c
 
-    .line 641
+    .line 647
     :cond_18
     iget p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$1;->val$gap:I
 
@@ -84,7 +84,7 @@
     :goto_1c
     iput p3, p1, Landroid/graphics/Rect;->right:I
 
-    .line 642
+    .line 648
     iget p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$1;->val$row:I
 
     iput p2, p1, Landroid/graphics/Rect;->bottom:I

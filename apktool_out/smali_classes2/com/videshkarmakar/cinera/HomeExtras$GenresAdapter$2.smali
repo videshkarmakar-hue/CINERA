@@ -51,7 +51,7 @@
         }
     .end annotation
 
-    .line 396
+    .line 402
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$2;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;
 
     iput-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$2;->val$genre:Lcom/videshkarmakar/cinera/HomeExtras$Genre;
@@ -74,12 +74,12 @@
 
     const-string v1, "/api/find-feed?page=1&type="
 
-    .line 399
+    .line 405
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 401
+    .line 407
     :try_start_9
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -91,7 +91,7 @@
 
     invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 402
+    .line 408
     const-string v1, "tv"
 
     iget-object v4, v0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$2;->val$genre:Lcom/videshkarmakar/cinera/HomeExtras$Genre;
@@ -124,12 +124,12 @@
 
     move-result-object v1
 
-    .line 401
+    .line 407
     invoke-static {v1}, Lg5/d;->b(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 404
+    .line 410
     iget-object v3, v0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$2;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;
 
     # getter for: Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->ctx:Landroid/content/Context;
@@ -149,7 +149,7 @@
 
     if-eqz v1, :cond_d0
 
-    .line 418
+    .line 424
     new-instance v3, Lorg/json/JSONObject;
 
     invoke-direct {v3, v1}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
@@ -166,7 +166,7 @@
 
     move v4, v3
 
-    .line 420
+    .line 426
     :goto_5b
     invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
 
@@ -182,7 +182,7 @@
 
     if-ge v5, v6, :cond_d0
 
-    .line 421
+    .line 427
     invoke-virtual {v1, v4}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v5
@@ -195,7 +195,7 @@
 
     goto :goto_cc
 
-    .line 425
+    .line 431
     :cond_72
     const-string v6, "id"
 
@@ -203,7 +203,7 @@
 
     move-result v8
 
-    .line 426
+    .line 432
     const-string v6, "title"
 
     const-string v7, ""
@@ -214,7 +214,7 @@
 
     if-eqz v8, :cond_6f
 
-    .line 427
+    .line 433
     invoke-virtual {v9}, Ljava/lang/String;->length()I
 
     move-result v6
@@ -223,7 +223,7 @@
 
     goto :goto_6f
 
-    .line 430
+    .line 436
     :cond_89
     new-instance v7, Lg5/w1;
 
@@ -240,14 +240,14 @@
 
     iget-object v11, v11, Lcom/videshkarmakar/cinera/HomeExtras$Genre;->type:Ljava/lang/String;
 
-    .line 431
+    .line 437
     invoke-virtual {v5, v6, v11}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v11
 
     const-string v6, "backdropPath"
 
-    .line 432
+    .line 438
     # invokes: Lcom/videshkarmakar/cinera/HomeExtras;->clean(Lorg/json/JSONObject;Ljava/lang/String;)Ljava/lang/String;
     invoke-static {v5, v6}, Lcom/videshkarmakar/cinera/HomeExtras;->access$1200(Lorg/json/JSONObject;Ljava/lang/String;)Ljava/lang/String;
 
@@ -262,7 +262,7 @@
 
     const-string v6, "artPath"
 
-    .line 433
+    .line 439
     # invokes: Lcom/videshkarmakar/cinera/HomeExtras;->clean(Lorg/json/JSONObject;Ljava/lang/String;)Ljava/lang/String;
     invoke-static {v5, v6}, Lcom/videshkarmakar/cinera/HomeExtras;->access$1200(Lorg/json/JSONObject;Ljava/lang/String;)Ljava/lang/String;
 
@@ -277,7 +277,7 @@
 
     const-string v6, "multiLanguage"
 
-    .line 434
+    .line 440
     invoke-virtual {v5, v6, v3}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
 
     move-result v16
@@ -288,7 +288,7 @@
 
     const-wide/16 v3, 0x0
 
-    .line 435
+    .line 441
     invoke-virtual {v5, v6, v3, v4}, Lorg/json/JSONObject;->optDouble(Ljava/lang/String;D)D
 
     move-result-wide v3
@@ -299,7 +299,7 @@
 
     invoke-direct/range {v7 .. v17}, Lg5/w1;-><init>(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZF)V
 
-    .line 430
+    .line 436
     invoke-interface {v2, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
     :try_end_cc
     .catch Ljava/lang/Exception; {:try_start_9 .. :try_end_cc} :catch_d0
@@ -311,7 +311,7 @@
 
     goto :goto_5b
 
-    .line 441
+    .line 447
     :catch_d0
     :cond_d0
     iget-object v1, v0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$2;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;

@@ -40,13 +40,13 @@
         }
     .end annotation
 
-    .line 479
+    .line 485
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;
 
-    .line 480
+    .line 486
     invoke-direct {p0, p2}, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;-><init>(Landroid/view/View;)V
 
-    .line 481
+    .line 487
     const-string p1, "genre_chips_row"
 
     invoke-direct {p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->id(Ljava/lang/String;)I
@@ -61,7 +61,7 @@
 
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->chipsRow:Landroid/widget/LinearLayout;
 
-    .line 482
+    .line 488
     const-string p1, "genre_result_title"
 
     invoke-direct {p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->id(Ljava/lang/String;)I
@@ -76,7 +76,7 @@
 
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->resultTitle:Landroid/widget/TextView;
 
-    .line 483
+    .line 489
     const-string p1, "genre_results_grid"
 
     invoke-direct {p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->id(Ljava/lang/String;)I
@@ -91,7 +91,7 @@
 
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->results:Landroidx/recyclerview/widget/RecyclerView;
 
-    .line 484
+    .line 490
     const-string p1, "genre_results_loading"
 
     invoke-direct {p0, p1}, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->id(Ljava/lang/String;)I
@@ -110,7 +110,7 @@
 .method private id(Ljava/lang/String;)I
     .registers 5
 
-    .line 488
+    .line 494
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;
 
     # getter for: Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;->ctx:Landroid/content/Context;

@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 234
+    .line 238
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$2;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onClick(Lg5/w1;)V
     .registers 3
 
-    .line 237
+    .line 241
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter$2;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;
 
     # getter for: Lcom/videshkarmakar/cinera/HomeExtras$PicksAdapter;->ctx:Landroid/content/Context;

@@ -37,27 +37,37 @@ public final class MergedAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
     private final class Observer extends RecyclerView.AdapterDataObserver {
         @Override
         public void onChanged() {
-            notifyDataSetChanged();
+            safeNotify();
         }
 
         @Override
         public void onItemRangeChanged(int positionStart, int itemCount) {
-            notifyDataSetChanged();
+            safeNotify();
         }
 
         @Override
         public void onItemRangeInserted(int positionStart, int itemCount) {
-            notifyDataSetChanged();
+            safeNotify();
         }
 
         @Override
         public void onItemRangeRemoved(int positionStart, int itemCount) {
-            notifyDataSetChanged();
+            safeNotify();
         }
 
         @Override
         public void onItemRangeMoved(int fromPosition, int toPosition, int itemCount) {
+            safeNotify();
+        }
+    }
+
+    /** Never notify while RecyclerView is computing layout: it throws and crashes. */
+    private void safeNotify() {
+        try {
             notifyDataSetChanged();
+        } catch (IllegalStateException ignored) {
+            // Layout is in progress. The list relayouts right after and reads
+            // the new counts then; a second notify would only fight the pass.
         }
     }
 

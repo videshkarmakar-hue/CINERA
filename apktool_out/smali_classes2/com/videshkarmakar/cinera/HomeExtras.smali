@@ -350,7 +350,7 @@
 .method private static addSpacing(Landroidx/recyclerview/widget/RecyclerView;II)V
     .registers 5
 
-    .line 628
+    .line 634
     invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -383,7 +383,7 @@
 
     float-to-int p2, p2
 
-    .line 631
+    .line 637
     new-instance v0, Lcom/videshkarmakar/cinera/HomeExtras$1;
 
     invoke-direct {v0, p1, p2}, Lcom/videshkarmakar/cinera/HomeExtras$1;-><init>(II)V
@@ -396,12 +396,12 @@
 .method private static applyCardHeights(Landroidx/recyclerview/widget/RecyclerView;)V
     .registers 6
 
-    .line 606
+    .line 612
     invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 607
+    .line 613
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -412,7 +412,7 @@
 
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    .line 608
+    .line 614
     invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getWidth()I
 
     move-result v2
@@ -425,7 +425,7 @@
 
     goto :goto_23
 
-    .line 609
+    .line 615
     :cond_19
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -456,7 +456,7 @@
 
     sub-int/2addr v0, v3
 
-    .line 612
+    .line 618
     div-int/lit8 v0, v0, 0x2
 
     int-to-float v0, v0
@@ -484,7 +484,7 @@
     :cond_40
     const/4 v1, 0x0
 
-    .line 617
+    .line 623
     :goto_41
     invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getChildCount()I
 
@@ -492,25 +492,25 @@
 
     if-ge v1, v2, :cond_5b
 
-    .line 618
+    .line 624
     invoke-virtual {p0, v1}, Landroidx/recyclerview/widget/RecyclerView;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 619
+    .line 625
     invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v3
 
-    .line 620
+    .line 626
     iget v4, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     if-eq v4, v0, :cond_58
 
-    .line 621
+    .line 627
     iput v0, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 622
+    .line 628
     invoke-virtual {v2, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     :cond_58
@@ -550,7 +550,7 @@
 .method private static bindPick(Lcom/videshkarmakar/cinera/PickAdapter$Holder;Lg5/w1;)V
     .registers 8
 
-    .line 573
+    .line 579
     iget-object v0, p1, Lg5/w1;->e:Ljava/lang/String;
 
     const/4 v1, 0x0
@@ -569,7 +569,7 @@
 
     goto :goto_2f
 
-    .line 574
+    .line 580
     :cond_10
     iget-object v0, p1, Lg5/w1;->g:Ljava/lang/String;
 
@@ -587,7 +587,7 @@
 
     goto :goto_2f
 
-    .line 575
+    .line 581
     :cond_1f
     iget-object v0, p1, Lg5/w1;->c:Ljava/lang/String;
 
@@ -613,14 +613,14 @@
 
     if-eqz v0, :cond_a2
 
-    .line 576
+    .line 582
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v3
 
     if-lez v3, :cond_a2
 
-    .line 577
+    .line 583
     const-string v1, "http"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -629,7 +629,7 @@
 
     if-nez v1, :cond_4e
 
-    .line 578
+    .line 584
     new-instance v1, Ljava/lang/StringBuilder;
 
     const-string v3, "https://image.tmdb.org/t/p/w500"
@@ -642,7 +642,7 @@
 
     move-result-object v0
 
-    .line 580
+    .line 586
     :cond_4e
     iget-object v1, p0, Lcom/videshkarmakar/cinera/PickAdapter$Holder;->itemView:Landroid/view/View;
 
@@ -654,7 +654,7 @@
 
     move-result-object v1
 
-    .line 581
+    .line 587
     invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
     move-result-object v1
@@ -671,7 +671,7 @@
 
     float-to-int v1, v1
 
-    .line 582
+    .line 588
     new-instance v3, Lcom/bumptech/glide/load/MultiTransformation;
 
     const/4 v4, 0x2
@@ -694,51 +694,51 @@
 
     invoke-direct {v3, v4}, Lcom/bumptech/glide/load/MultiTransformation;-><init>([Lcom/bumptech/glide/load/Transformation;)V
 
-    .line 583
-    invoke-static {v3}, Lcom/bumptech/glide/request/RequestOptions;->bitmapTransform(Lcom/bumptech/glide/load/MultiTransformation;)Lcom/bumptech/glide/request/RequestOptions;
+    .line 589
+    invoke-static {v3}, Lcom/bumptech/glide/request/RequestOptions;->bitmapTransform(Lcom/bumptech/glide/load/Transformation;)Lcom/bumptech/glide/request/RequestOptions;
 
     move-result-object v1
 
-    .line 587
+    .line 593
     iget-object v3, p0, Lcom/videshkarmakar/cinera/PickAdapter$Holder;->itemView:Landroid/view/View;
 
     invoke-virtual {v3}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v3
 
-    invoke-static {v3}, Lcom/bumptech/glide/Glide;->with(Landroid/content/Context;)Lcom/bumptech/glide/RequestManager;
+    invoke-static {v3}, Lcom/bumptech/glide/Glide;->with(Landroid/content/Context;)Lcom/bumptech/glide/Glide$RequestManager;
 
     move-result-object v3
 
-    .line 588
-    invoke-virtual {v3, v0}, Lcom/bumptech/glide/RequestManager;->load(Ljava/lang/String;)Lcom/bumptech/glide/RequestBuilder;
+    .line 594
+    invoke-virtual {v3, v0}, Lcom/bumptech/glide/Glide$RequestManager;->load(Ljava/lang/String;)Lcom/bumptech/glide/Glide$RequestBuilder;
 
     move-result-object v0
 
-    .line 589
-    invoke-virtual {v0, v1}, Lcom/bumptech/glide/RequestBuilder;->apply(Lcom/bumptech/glide/request/BaseRequestOptions;)Lcom/bumptech/glide/RequestBuilder;
+    .line 595
+    invoke-virtual {v0, v1}, Lcom/bumptech/glide/Glide$RequestBuilder;->apply(Lcom/bumptech/glide/request/RequestOptions;)Lcom/bumptech/glide/Glide$RequestBuilder;
 
     move-result-object v0
 
     const/16 v1, 0xc8
 
-    .line 590
+    .line 596
     invoke-static {v1}, Lcom/bumptech/glide/load/resource/drawable/DrawableTransitionOptions;->withCrossFade(I)Lcom/bumptech/glide/load/resource/drawable/DrawableTransitionOptions;
 
     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lcom/bumptech/glide/RequestBuilder;->transition(Lcom/bumptech/glide/TransitionOptions;)Lcom/bumptech/glide/RequestBuilder;
+    invoke-virtual {v0, v1}, Lcom/bumptech/glide/Glide$RequestBuilder;->transition(Lcom/bumptech/glide/load/resource/drawable/DrawableTransitionOptions;)Lcom/bumptech/glide/Glide$RequestBuilder;
 
     move-result-object v0
 
     iget-object v1, p0, Lcom/videshkarmakar/cinera/PickAdapter$Holder;->backdrop:Landroid/widget/ImageView;
 
-    .line 591
-    invoke-virtual {v0, v1}, Lcom/bumptech/glide/RequestBuilder;->into(Landroid/widget/ImageView;)Lcom/bumptech/glide/request/target/ViewTarget;
+    .line 597
+    invoke-virtual {v0, v1}, Lcom/bumptech/glide/Glide$RequestBuilder;->into(Landroid/widget/ImageView;)V
 
     goto :goto_b6
 
-    .line 593
+    .line 599
     :cond_a2
     iget-object v0, p0, Lcom/videshkarmakar/cinera/PickAdapter$Holder;->itemView:Landroid/view/View;
 
@@ -746,20 +746,20 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/bumptech/glide/Glide;->with(Landroid/content/Context;)Lcom/bumptech/glide/RequestManager;
+    invoke-static {v0}, Lcom/bumptech/glide/Glide;->with(Landroid/content/Context;)Lcom/bumptech/glide/Glide$RequestManager;
 
     move-result-object v0
 
     iget-object v3, p0, Lcom/videshkarmakar/cinera/PickAdapter$Holder;->backdrop:Landroid/widget/ImageView;
 
-    invoke-virtual {v0, v3}, Lcom/bumptech/glide/RequestManager;->clear(Landroid/view/View;)V
+    invoke-virtual {v0, v3}, Lcom/bumptech/glide/Glide$RequestManager;->clear(Landroid/widget/ImageView;)V
 
-    .line 594
+    .line 600
     iget-object v0, p0, Lcom/videshkarmakar/cinera/PickAdapter$Holder;->backdrop:Landroid/widget/ImageView;
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 596
+    .line 602
     :goto_b6
     iget-object v0, p0, Lcom/videshkarmakar/cinera/PickAdapter$Holder;->title:Landroid/widget/TextView;
 
@@ -767,7 +767,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 597
+    .line 603
     iget v0, p1, Lg5/w1;->j:F
 
     const/4 v1, 0x0
@@ -776,12 +776,12 @@
 
     if-lez v0, :cond_e1
 
-    .line 598
+    .line 604
     iget-object v0, p0, Lcom/videshkarmakar/cinera/PickAdapter$Holder;->rating:Landroid/widget/TextView;
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 599
+    .line 605
     iget-object p0, p0, Lcom/videshkarmakar/cinera/PickAdapter$Holder;->rating:Landroid/widget/TextView;
 
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
@@ -806,7 +806,7 @@
 
     return-void
 
-    .line 601
+    .line 607
     :cond_e1
     iget-object p0, p0, Lcom/videshkarmakar/cinera/PickAdapter$Holder;->rating:Landroid/widget/TextView;
 
@@ -820,7 +820,7 @@
 .method private static clean(Lorg/json/JSONObject;Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 658
+    .line 664
     invoke-virtual {p0, p1}, Lorg/json/JSONObject;->isNull(Ljava/lang/String;)Z
 
     move-result v0
@@ -831,7 +831,7 @@
 
     return-object v1
 
-    .line 661
+    .line 667
     :cond_8
     invoke-virtual {p0, p1, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -839,7 +839,7 @@
 
     if-eqz p0, :cond_1e
 
-    .line 662
+    .line 668
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result p1
@@ -867,7 +867,7 @@
 .method private static dp(Landroid/content/Context;F)I
     .registers 2
 
-    .line 677
+    .line 683
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -925,7 +925,7 @@
 .method private static font(Landroid/content/Context;)Landroid/graphics/Typeface;
     .registers 2
 
-    .line 670
+    .line 676
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
 
@@ -941,7 +941,7 @@
 
     return-object p0
 
-    .line 672
+    .line 678
     :catch_b
     sget-object p0, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
@@ -951,36 +951,36 @@
 .method private static openDetail(Landroid/content/Context;Lg5/w1;)V
     .registers 5
 
-    .line 648
+    .line 654
     new-instance v0, Landroid/content/Intent;
 
     const-class v1, Lcom/videshkarmakar/cinera/NativeDetailActivity;
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    .line 649
+    .line 655
     const-string v1, "item_id"
 
     iget v2, p1, Lg5/w1;->a:I
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    .line 650
+    .line 656
     const-string v1, "media_type"
 
     iget-object p1, p1, Lg5/w1;->d:Ljava/lang/String;
 
     invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 651
+    .line 657
     invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
 
-    .line 652
+    .line 658
     instance-of p1, p0, Landroid/app/Activity;
 
     if-eqz p1, :cond_26
 
-    .line 653
+    .line 659
     check-cast p0, Landroid/app/Activity;
 
     const/high16 p1, 0x10a0000

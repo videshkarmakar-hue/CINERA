@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 378
+    .line 384
     iput-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$1;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;
 
     iput-object p2, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$1;->val$holder:Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;
@@ -64,7 +64,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 381
+    .line 387
     iget-object p1, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$1;->this$0:Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter;
 
     iget-object v0, p0, Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$1;->val$holder:Lcom/videshkarmakar/cinera/HomeExtras$GenresAdapter$Holder;

@@ -110,6 +110,15 @@
     return-void
 .end method
 
+.method static synthetic access$100(Lcom/videshkarmakar/cinera/MergedAdapter;)V
+    .registers 1
+
+    .line 14
+    invoke-direct {p0}, Lcom/videshkarmakar/cinera/MergedAdapter;->safeNotify()V
+
+    return-void
+.end method
+
 .method private adapterAt(I)Landroidx/recyclerview/widget/RecyclerView$Adapter;
     .registers 4
     .annotation system Ldalvik/annotation/Signature;
@@ -120,7 +129,7 @@
         }
     .end annotation
 
-    .line 69
+    .line 79
     iget-object v0, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->first:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/MergedAdapter;->count(Landroidx/recyclerview/widget/RecyclerView$Adapter;)I
@@ -129,12 +138,12 @@
 
     if-ge p1, v0, :cond_b
 
-    .line 71
+    .line 81
     iget-object p1, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->first:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     return-object p1
 
-    .line 73
+    .line 83
     :cond_b
     iget-object v1, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->second:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
@@ -146,12 +155,12 @@
 
     if-ge p1, v0, :cond_17
 
-    .line 75
+    .line 85
     iget-object p1, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->second:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     return-object p1
 
-    .line 77
+    .line 87
     :cond_17
     iget-object p1, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->third:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
@@ -174,7 +183,7 @@
 
     return p1
 
-    .line 65
+    .line 75
     :cond_4
     invoke-virtual {p1}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->getItemCount()I
 
@@ -186,7 +195,7 @@
 .method private dispatchAttached(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
     .registers 8
 
-    .line 144
+    .line 154
     iget-object v0, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->first:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     iget-object v1, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->second:Landroidx/recyclerview/widget/RecyclerView$Adapter;
@@ -216,7 +225,7 @@
 
     if-eqz v0, :cond_1b
 
-    .line 146
+    .line 156
     invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->onViewAttachedToWindow(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
 
     :cond_1b
@@ -231,7 +240,7 @@
 .method private dispatchDetached(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
     .registers 8
 
-    .line 153
+    .line 163
     iget-object v0, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->first:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     iget-object v1, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->second:Landroidx/recyclerview/widget/RecyclerView$Adapter;
@@ -261,7 +270,7 @@
 
     if-eqz v0, :cond_1b
 
-    .line 155
+    .line 165
     invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->onViewDetachedFromWindow(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
 
     :cond_1b
@@ -276,7 +285,7 @@
 .method private dispatchRecycled(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
     .registers 8
 
-    .line 162
+    .line 172
     iget-object v0, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->first:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     iget-object v1, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->second:Landroidx/recyclerview/widget/RecyclerView$Adapter;
@@ -306,7 +315,7 @@
 
     if-eqz v0, :cond_1b
 
-    .line 164
+    .line 174
     invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->onViewRecycled(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
 
     :cond_1b
@@ -321,7 +330,7 @@
 .method private localPosition(I)I
     .registers 5
 
-    .line 81
+    .line 91
     iget-object v0, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->first:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/MergedAdapter;->count(Landroidx/recyclerview/widget/RecyclerView$Adapter;)I
@@ -332,7 +341,7 @@
 
     return p1
 
-    .line 85
+    .line 95
     :cond_9
     iget-object v1, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->second:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
@@ -356,6 +365,19 @@
     return p1
 .end method
 
+.method private safeNotify()V
+    .registers 1
+
+    .line 67
+    :try_start_0
+    invoke-virtual {p0}, Lcom/videshkarmakar/cinera/MergedAdapter;->notifyDataSetChanged()V
+    :try_end_3
+    .catch Ljava/lang/IllegalStateException; {:try_start_0 .. :try_end_3} :catch_3
+
+    :catch_3
+    return-void
+.end method
+
 .method private typeOffset(Landroidx/recyclerview/widget/RecyclerView$Adapter;)I
     .registers 3
     .annotation system Ldalvik/annotation/Signature;
@@ -366,7 +388,7 @@
         }
     .end annotation
 
-    .line 93
+    .line 103
     iget-object v0, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->first:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     if-ne p1, v0, :cond_6
@@ -375,7 +397,7 @@
 
     return p1
 
-    .line 96
+    .line 106
     :cond_6
     iget-object v0, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->second:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
@@ -396,7 +418,7 @@
 .method public getItemCount()I
     .registers 3
 
-    .line 104
+    .line 114
     iget-object v0, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->first:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/MergedAdapter;->count(Landroidx/recyclerview/widget/RecyclerView$Adapter;)I
@@ -425,7 +447,7 @@
 .method public getItemViewType(I)I
     .registers 4
 
-    .line 109
+    .line 119
     invoke-direct {p0, p1}, Lcom/videshkarmakar/cinera/MergedAdapter;->adapterAt(I)Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     move-result-object v0
@@ -436,7 +458,7 @@
 
     return p1
 
-    .line 113
+    .line 123
     :cond_8
     invoke-direct {p0, v0}, Lcom/videshkarmakar/cinera/MergedAdapter;->typeOffset(Landroidx/recyclerview/widget/RecyclerView$Adapter;)I
 
@@ -458,17 +480,17 @@
 .method public onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V
     .registers 4
 
-    .line 137
+    .line 147
     invoke-direct {p0, p2}, Lcom/videshkarmakar/cinera/MergedAdapter;->adapterAt(I)Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     move-result-object v0
 
-    .line 138
+    .line 148
     invoke-direct {p0, p2}, Lcom/videshkarmakar/cinera/MergedAdapter;->localPosition(I)I
 
     move-result p2
 
-    .line 139
+    .line 149
     invoke-virtual {v0, p1, p2}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V
 
     return-void
@@ -481,7 +503,7 @@
 
     if-lt p2, v0, :cond_9
 
-    .line 122
+    .line 132
     iget-object v0, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->third:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     add-int/lit16 p2, p2, -0x7d0
@@ -493,18 +515,18 @@
 
     if-lt p2, v0, :cond_12
 
-    .line 125
+    .line 135
     iget-object v0, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->second:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     add-int/lit16 p2, p2, -0x3e8
 
     goto :goto_14
 
-    .line 128
+    .line 138
     :cond_12
     iget-object v0, p0, Lcom/videshkarmakar/cinera/MergedAdapter;->first:Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
-    .line 131
+    .line 141
     :goto_14
     invoke-virtual {v0, p1, p2}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
 

@@ -342,7 +342,7 @@
 
     invoke-direct {v3, v4}, Lcom/bumptech/glide/load/MultiTransformation;-><init>([Lcom/bumptech/glide/load/Transformation;)V
 
-    invoke-static {v3}, Lcom/bumptech/glide/request/RequestOptions;->bitmapTransform(Lcom/bumptech/glide/load/MultiTransformation;)Lcom/bumptech/glide/request/RequestOptions;
+    invoke-static {v3}, Lcom/bumptech/glide/request/RequestOptions;->bitmapTransform(Lcom/bumptech/glide/load/Transformation;)Lcom/bumptech/glide/request/RequestOptions;
 
     move-result-object v2
 
@@ -376,17 +376,17 @@
 
     move-result-object v3
 
-    invoke-static {v3}, Lcom/bumptech/glide/Glide;->with(Landroid/content/Context;)Lcom/bumptech/glide/RequestManager;
+    invoke-static {v3}, Lcom/bumptech/glide/Glide;->with(Landroid/content/Context;)Lcom/bumptech/glide/Glide$RequestManager;
 
     move-result-object v3
 
     .line 66
-    invoke-virtual {v3, v0}, Lcom/bumptech/glide/RequestManager;->load(Ljava/lang/String;)Lcom/bumptech/glide/RequestBuilder;
+    invoke-virtual {v3, v0}, Lcom/bumptech/glide/Glide$RequestManager;->load(Ljava/lang/String;)Lcom/bumptech/glide/Glide$RequestBuilder;
 
     move-result-object v0
 
     .line 67
-    invoke-virtual {v0, v2}, Lcom/bumptech/glide/RequestBuilder;->apply(Lcom/bumptech/glide/request/BaseRequestOptions;)Lcom/bumptech/glide/RequestBuilder;
+    invoke-virtual {v0, v2}, Lcom/bumptech/glide/Glide$RequestBuilder;->apply(Lcom/bumptech/glide/request/RequestOptions;)Lcom/bumptech/glide/Glide$RequestBuilder;
 
     move-result-object v0
 
@@ -397,14 +397,14 @@
 
     move-result-object v2
 
-    invoke-virtual {v0, v2}, Lcom/bumptech/glide/RequestBuilder;->transition(Lcom/bumptech/glide/TransitionOptions;)Lcom/bumptech/glide/RequestBuilder;
+    invoke-virtual {v0, v2}, Lcom/bumptech/glide/Glide$RequestBuilder;->transition(Lcom/bumptech/glide/load/resource/drawable/DrawableTransitionOptions;)Lcom/bumptech/glide/Glide$RequestBuilder;
 
     move-result-object v0
 
     iget-object v2, p1, Lcom/videshkarmakar/cinera/PickAdapter$Holder;->backdrop:Landroid/widget/ImageView;
 
     .line 69
-    invoke-virtual {v0, v2}, Lcom/bumptech/glide/RequestBuilder;->into(Landroid/widget/ImageView;)Lcom/bumptech/glide/request/target/ViewTarget;
+    invoke-virtual {v0, v2}, Lcom/bumptech/glide/Glide$RequestBuilder;->into(Landroid/widget/ImageView;)V
 
     goto :goto_94
 
@@ -416,13 +416,13 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/bumptech/glide/Glide;->with(Landroid/content/Context;)Lcom/bumptech/glide/RequestManager;
+    invoke-static {v0}, Lcom/bumptech/glide/Glide;->with(Landroid/content/Context;)Lcom/bumptech/glide/Glide$RequestManager;
 
     move-result-object v0
 
     iget-object v2, p1, Lcom/videshkarmakar/cinera/PickAdapter$Holder;->backdrop:Landroid/widget/ImageView;
 
-    invoke-virtual {v0, v2}, Lcom/bumptech/glide/RequestManager;->clear(Landroid/view/View;)V
+    invoke-virtual {v0, v2}, Lcom/bumptech/glide/Glide$RequestManager;->clear(Landroid/widget/ImageView;)V
 
     .line 72
     iget-object v0, p1, Lcom/videshkarmakar/cinera/PickAdapter$Holder;->backdrop:Landroid/widget/ImageView;
