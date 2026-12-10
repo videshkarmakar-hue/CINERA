@@ -44,6 +44,7 @@
                 <action android:name="com.videshkarmakar.cinera.INSTALL_RESULT"/>
             </intent-filter>
         </receiver>
+        <activity android:exported="false" android:name="com.videshkarmakar.cinera.ThankYouActivity" android:theme="@android:style/Theme.Material.NoActionBar"/>
         <activity android:exported="false" android:name="com.videshkarmakar.cinera.AboutActivity" android:theme="@android:style/Theme.Material.NoActionBar"/>
         <activity android:exported="false" android:name="com.videshkarmakar.cinera.DownloadsActivity" android:theme="@style/AppTheme.NoActionBar"/>
         <provider android:authorities="com.videshkarmakar.cinera.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">

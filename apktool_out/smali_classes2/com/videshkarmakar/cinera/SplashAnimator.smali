@@ -351,105 +351,154 @@
 .end method
 
 .method private continueToMain()V
-    .registers 5
+    .registers 8
 
     .line 328
-    const-string v0, "preselect_tab"
+    iget-boolean v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->navigated:Z
 
-    iget-boolean v1, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->navigated:Z
+    if-eqz v0, :cond_5
 
-    if-eqz v1, :cond_7
+    goto :goto_6c
 
-    goto :goto_4f
-
-    :cond_7
-    const/4 v1, 0x1
+    :cond_5
+    const/4 v0, 0x1
 
     .line 331
-    iput-boolean v1, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->navigated:Z
+    iput-boolean v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->navigated:Z
+
+    const/4 v1, 0x0
 
     .line 333
-    :try_start_a
-    new-instance v1, Landroid/content/Intent;
-
-    iget-object v2, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->activity:Landroid/app/Activity;
-
-    const-string v3, "com.videshkarmakar.cinera.NativeMainActivity"
-
-    invoke-static {v3}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
-
-    move-result-object v3
-
-    invoke-direct {v1, v2, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    .line 334
+    :try_start_9
     iget-object v2, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->activity:Landroid/app/Activity;
 
     invoke-virtual {v2}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
     move-result-object v2
+    :try_end_f
+    .catchall {:try_start_9 .. :try_end_f} :catchall_5b
 
-    if-eqz v2, :cond_28
+    .line 334
+    const-string v3, "preselect_tab"
 
-    .line 336
-    invoke-virtual {v2, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+    if-nez v2, :cond_15
+
+    move-object v2, v1
+
+    goto :goto_19
+
+    :cond_15
+    :try_start_15
+    invoke-virtual {v2, v3}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
+    :try_end_19
+    .catchall {:try_start_15 .. :try_end_19} :catchall_5b
 
-    if-eqz v2, :cond_28
+    .line 339
+    :goto_19
+    :try_start_19
+    iget-object v4, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->activity:Landroid/app/Activity;
 
-    .line 338
-    invoke-virtual {v1, v0, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+    const-string v5, "cinera_first_launch"
 
-    .line 341
-    :cond_28
+    const/4 v6, 0x0
+
+    invoke-virtual {v4, v5, v6}, Landroid/app/Activity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v4
+
+    const-string v5, "thankyou_seen"
+
+    .line 340
+    invoke-interface {v4, v5, v6}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+    :try_end_28
+    .catchall {:try_start_19 .. :try_end_28} :catchall_28
+
+    :catchall_28
+    if-nez v0, :cond_34
+
+    .line 347
+    :try_start_2a
+    new-instance v0, Landroid/content/Intent;
+
+    iget-object v4, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->activity:Landroid/app/Activity;
+
+    const-class v5, Lcom/videshkarmakar/cinera/ThankYouActivity;
+
+    invoke-direct {v0, v4, v5}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    goto :goto_41
+
+    .line 349
+    :cond_34
+    new-instance v0, Landroid/content/Intent;
+
+    iget-object v4, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->activity:Landroid/app/Activity;
+
+    const-string v5, "com.videshkarmakar.cinera.NativeMainActivity"
+
+    invoke-static {v5}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v5
+
+    invoke-direct {v0, v4, v5}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    :goto_41
+    if-eqz v2, :cond_46
+
+    .line 352
+    invoke-virtual {v0, v3, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    .line 354
+    :cond_46
+    iget-object v2, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->activity:Landroid/app/Activity;
+
+    invoke-virtual {v2, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+
+    .line 355
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->activity:Landroid/app/Activity;
 
-    invoke-virtual {v0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    const/high16 v2, 0x10a0000
 
-    .line 342
-    iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->activity:Landroid/app/Activity;
+    const v3, 0x10a0001
 
-    const/high16 v1, 0x10a0000
+    invoke-virtual {v0, v2, v3}, Landroid/app/Activity;->overridePendingTransition(II)V
 
-    const v2, 0x10a0001
-
-    invoke-virtual {v0, v1, v2}, Landroid/app/Activity;->overridePendingTransition(II)V
-
-    .line 343
+    .line 356
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->activity:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->finish()V
-    :try_end_3c
-    .catchall {:try_start_a .. :try_end_3c} :catchall_3d
+    :try_end_5a
+    .catchall {:try_start_2a .. :try_end_5a} :catchall_5b
 
-    return-void
+    goto :goto_6c
 
-    .line 346
-    :catchall_3d
-    :try_start_3d
+    .line 359
+    :catchall_5b
+    :try_start_5b
     iget-object v0, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->activity:Landroid/app/Activity;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
 
-    const-string v1, "K"
+    const-string v2, "K"
 
-    const/4 v2, 0x0
-
-    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v0, v2, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
-    iget-object v1, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->activity:Landroid/app/Activity;
+    iget-object v2, p0, Lcom/videshkarmakar/cinera/SplashAnimator;->activity:Landroid/app/Activity;
 
-    invoke-virtual {v0, v1, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_4f
-    .catchall {:try_start_3d .. :try_end_4f} :catchall_4f
+    invoke-virtual {v0, v2, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_6c
+    .catchall {:try_start_5b .. :try_end_6c} :catchall_6c
 
-    :catchall_4f
-    :goto_4f
+    :catchall_6c
+    :goto_6c
     return-void
 .end method
 

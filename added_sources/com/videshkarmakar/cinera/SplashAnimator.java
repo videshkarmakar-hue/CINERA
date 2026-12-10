@@ -330,13 +330,26 @@ public final class SplashAnimator {
         }
         navigated = true;
         try {
-            Intent intent = new Intent(activity, Class.forName("com.videshkarmakar.cinera.NativeMainActivity"));
             Intent from = activity.getIntent();
-            if (from != null) {
-                String tab = from.getStringExtra("preselect_tab");
-                if (tab != null) {
-                    intent.putExtra("preselect_tab", tab);
-                }
+            String tab = from == null ? null : from.getStringExtra("preselect_tab");
+
+            // First launch only: show the thank-you screen after this splash.
+            boolean seen = false;
+            try {
+                seen = activity.getSharedPreferences(ThankYouActivity.PREFS, Activity.MODE_PRIVATE)
+                        .getBoolean(ThankYouActivity.KEY_SEEN, false);
+            } catch (Throwable ignored) {
+                seen = true;
+            }
+
+            Intent intent;
+            if (!seen) {
+                intent = new Intent(activity, ThankYouActivity.class);
+            } else {
+                intent = new Intent(activity, Class.forName("com.videshkarmakar.cinera.NativeMainActivity"));
+            }
+            if (tab != null) {
+                intent.putExtra("preselect_tab", tab);
             }
             activity.startActivity(intent);
             activity.overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
