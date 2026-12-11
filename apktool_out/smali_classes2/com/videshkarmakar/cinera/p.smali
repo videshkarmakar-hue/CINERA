@@ -330,7 +330,7 @@
     .line 65
     .line 66
     .line 67
-    const-string v5, "#0E0E11"
+    const-string v5, "#131316"
 
     .line 68
     .line 69
@@ -453,14 +453,6 @@
 
     .line 134
     invoke-virtual {p2, v10, v0, v11, v0}, Landroid/widget/TextView;->setPadding(IIII)V
-    const-string v10, "#1B1B1E"
-    invoke-static {v10}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
-    move-result v10
-    const/16 v11, 0xc
-    invoke-virtual {p0, v11, v10}, Lcom/videshkarmakar/cinera/p;->w0(II)Landroid/graphics/drawable/GradientDrawable;
-    move-result-object v10
-    invoke-virtual {v10, v0}, Landroid/graphics/drawable/GradientDrawable;->setStroke(I)V
-    invoke-virtual {p2, v10}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 135
     .line 136
@@ -515,45 +507,13 @@
     invoke-static {p2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
     move-result p2
     const-string v10, "Live TV"
-    const/16 v11, 0x1c
+    const/16 v11, 0x20
     invoke-virtual {p0, v10, v11, p2, v1}, Lcom/videshkarmakar/cinera/p;->B0(Ljava/lang/String;IIZ)Landroid/widget/TextView;
     move-result-object p2
     const/4 v10, 0x4
     invoke-virtual {p0, v10}, Lcom/videshkarmakar/cinera/p;->M(I)I
     move-result v10
     invoke-virtual {p2, v0, v10, v0, v0}, Landroid/view/View;->setPadding(IIII)V
-    invoke-virtual {v5, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
-    const-string v10, "ON AIR"
-    const/16 v11, 0xb
-    const-string p2, "#FF5447"
-    invoke-static {p2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
-    move-result p2
-    invoke-virtual {p0, v10, v11, p2, v1}, Lcom/videshkarmakar/cinera/p;->B0(Ljava/lang/String;IIZ)Landroid/widget/TextView;
-    move-result-object p2
-    const/16 v10, 0x4
-    invoke-virtual {p0, v10}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v10
-    const/16 v11, 0x4
-    invoke-virtual {p0, v11}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v11
-    const/16 v3, 0x8
-    invoke-virtual {p0, v3}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v3
-    const/16 v6, 0x2
-    invoke-virtual {p0, v6}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v6
-    invoke-virtual {p2, v10, v11, v3, v6}, Landroid/view/View;->setPadding(IIII)V
-    invoke-virtual {p2, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
-    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v11, -0x2
-    const/4 v3, -0x2
-    invoke-direct {v10, v11, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-    const/16 v11, 0x8
-    invoke-virtual {p0, v11}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v11
-    const/4 v3, 0x0
-    invoke-virtual {v10, v3, v11, v3, v3}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
-    invoke-virtual {p2, v10}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
     invoke-virtual {v5, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 163
@@ -672,9 +632,6 @@
     .line 224
     .line 225
     move-result v10
-    const/16 v1, 0x30
-    invoke-virtual {p0, v1}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v1
 
     .line 226
     invoke-virtual {p2, v1, v5, v8, v10}, Landroid/view/View;->setPadding(IIII)V
@@ -704,10 +661,6 @@
     .line 239
     .line 240
     move-result-object v1
-    const-string v3, "#303033"
-    invoke-static {v3}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
-    move-result v3
-    invoke-virtual {v1, v3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(I)V
 
     .line 241
     invoke-virtual {p2, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
@@ -787,58 +740,15 @@
     .line 280
     .line 281
     invoke-virtual {p2, v1}, Landroid/widget/TextView;->addTextChangedListener(Landroid/text/TextWatcher;)V
-    new-instance v1, Landroid/widget/FrameLayout;
-    invoke-direct {v1, p1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
-    new-instance p2, Landroid/widget/ImageView;
-    invoke-direct {p2, p1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
-    const-string v3, "ic_live_tv_search"
-    iget-object v5, p0, Lcom/videshkarmakar/cinera/p;->d:Landroid/app/Activity;
-    const-string v6, "drawable"
-    const/4 v8, 0x0
-    invoke-virtual {v5, v3, v6, v8}, Landroid/content/Context;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-    move-result v3
-    if-nez v3, :cond_icon
-    const v3, 0x7f080000
-    :cond_icon
-    invoke-virtual {p2, v3}, Landroid/widget/ImageView;->setImageResource(I)V
-    const/16 v3, 0x18
-    invoke-virtual {p0, v3}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v3
-    const/16 v5, 0x10
-    invoke-virtual {p0, v5}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v5
-    new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
-    const/16 v7, 0x13
-    invoke-direct {v6, v3, v3, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
-    invoke-virtual {v6, v5, v8, v8, v8}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
-    invoke-virtual {p2, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-    invoke-virtual {v1, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    .line 282
+    .line 283
+    .line 284
     iget-object p2, p0, Lcom/videshkarmakar/cinera/p;->g:Landroid/widget/EditText;
-    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
-    const/4 v3, -0x1
-    const/4 v5, -0x2
-    invoke-direct {v2, v3, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
-    invoke-virtual {p2, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-    invoke-virtual {v1, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
-    new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v2, -0x1
-    const/4 v3, -0x2
-    invoke-direct {p2, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-    const/16 v2, 0x14
-    invoke-virtual {p0, v2}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v2
-    const/16 v3, 0x8
-    invoke-virtual {p0, v3}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v3
-    const/16 v5, 0x14
-    invoke-virtual {p0, v5}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v5
-    const/16 v6, 0x14
-    invoke-virtual {p0, v6}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v6
-    invoke-virtual {p2, v2, v3, v5, v6}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
-    invoke-virtual {v1, p2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-    invoke-virtual {v4, v1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    .line 285
+    .line 286
+    invoke-virtual {v4, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 287
     .line 288
@@ -6523,9 +6433,6 @@
     .line 13
     .line 14
     invoke-virtual {v0, p2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const p1, 0xff303033
-    const/4 p2, 0x1
-    invoke-virtual {v0, p2, p1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
     .line 15
     .line 16
@@ -6550,7 +6457,7 @@
 .end method
 
 .method public final y0()V
-    .locals 10
+    .locals 6
 
     .line 1
     invoke-virtual {p0}, Lcom/videshkarmakar/cinera/p;->I()V
@@ -6579,7 +6486,7 @@
     .line 13
     .line 14
     .line 15
-    const/16 v1, 0x14
+    const/16 v1, 0xa
 
     .line 16
     .line 17
@@ -6590,8 +6497,12 @@
     .line 20
     move-result v2
 
-    const/16 v3, 0x8
-    invoke-virtual {p0, v3}, Lcom/videshkarmakar/cinera/p;->M(I)I
+    .line 21
+    invoke-virtual {p0, v1}, Lcom/videshkarmakar/cinera/p;->M(I)I
+
+    .line 22
+    .line 23
+    .line 24
     move-result v3
 
     .line 25
@@ -6620,7 +6531,7 @@
     .line 36
     .line 37
     .line 38
-    const/16 v2, 0x8
+    const/16 v2, 0xe
 
     .line 39
     .line 40
@@ -6677,96 +6588,15 @@
     .line 67
     .line 68
     invoke-virtual {v0, v1}, Landroid/widget/AdapterView;->setOnItemClickListener(Landroid/widget/AdapterView$OnItemClickListener;)V
-    new-instance v1, Landroid/widget/LinearLayout;
-    iget-object v2, p0, Lcom/videshkarmakar/cinera/p;->d:Landroid/app/Activity;
-    invoke-direct {v1, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-    const/4 v2, 0x1
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
-    new-instance v2, Landroid/widget/LinearLayout;
-    iget-object v3, p0, Lcom/videshkarmakar/cinera/p;->d:Landroid/app/Activity;
-    invoke-direct {v2, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-    const/4 v3, 0x0
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
-    const/16 v4, 0x14
-    invoke-virtual {p0, v4}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v4
-    const/16 v5, 0x4
-    invoke-virtual {p0, v5}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v5
-    invoke-virtual {v2, v4, v5, v4, v3}, Landroid/view/View;->setPadding(IIII)V
-    const-string v6, "LIVE NOW"
-    const/16 v7, 0xb
-    const-string v8, "#FF5447"
-    invoke-static {v8}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
-    move-result v8
-    const/4 v9, 0x1
-    invoke-virtual {p0, v6, v7, v8, v9}, Lcom/videshkarmakar/cinera/p;->B0(Ljava/lang/String;IIZ)Landroid/widget/TextView;
-    move-result-object v6
-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v8, 0x0
-    const/4 v9, -0x2
-    const/high16 v5, 0x3f800000    # 1.0f
-    invoke-direct {v7, v8, v9, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-    invoke-virtual {v6, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-    invoke-virtual {v2, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
-    const-string v6, "FEATURED"
-    const/16 v7, 0xb
-    const-string v8, "#C8C5CA"
-    invoke-static {v8}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
-    move-result v8
-    invoke-virtual {p0, v6, v7, v8, v3}, Lcom/videshkarmakar/cinera/p;->B0(Ljava/lang/String;IIZ)Landroid/widget/TextView;
-    move-result-object v6
-    invoke-virtual {v2, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
-    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
-    new-instance v2, Landroid/widget/LinearLayout;
-    iget-object v3, p0, Lcom/videshkarmakar/cinera/p;->d:Landroid/app/Activity;
-    invoke-direct {v2, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-    const/4 v3, 0x0
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
-    const/16 v4, 0x14
-    invoke-virtual {p0, v4}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v4
-    const/16 v5, 0x8
-    invoke-virtual {p0, v5}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v5
-    const/16 v6, 0x8
-    invoke-virtual {p0, v6}, Lcom/videshkarmakar/cinera/p;->M(I)I
-    move-result v6
-    invoke-virtual {v2, v4, v5, v4, v6}, Landroid/view/View;->setPadding(IIII)V
-    const-string v6, "NETWORKS & SPORTS"
-    const/16 v7, 0xb
-    const-string v8, "#FF5447"
-    invoke-static {v8}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
-    move-result v8
-    const/4 v9, 0x1
-    invoke-virtual {p0, v6, v7, v8, v9}, Lcom/videshkarmakar/cinera/p;->B0(Ljava/lang/String;IIZ)Landroid/widget/TextView;
-    move-result-object v6
-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v8, 0x0
-    const/4 v9, -0x2
-    const/high16 v5, 0x3f800000    # 1.0f
-    invoke-direct {v7, v8, v9, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-    invoke-virtual {v6, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-    invoke-virtual {v2, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
-    const-string v6, "HD • FREE"
-    const/16 v7, 0xb
-    const-string v8, "#C8C5CA"
-    invoke-static {v8}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
-    move-result v8
-    invoke-virtual {p0, v6, v7, v8, v3}, Lcom/videshkarmakar/cinera/p;->B0(Ljava/lang/String;IIZ)Landroid/widget/TextView;
-    move-result-object v6
-    invoke-virtual {v2, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
-    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
-    invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 69
     .line 70
     .line 71
-    iget-object v2, p0, Lcom/videshkarmakar/cinera/p;->h:Landroid/widget/FrameLayout;
+    iget-object v1, p0, Lcom/videshkarmakar/cinera/p;->h:Landroid/widget/FrameLayout;
 
     .line 72
     .line 73
-    invoke-virtual {v2, v1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+    invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 74
     .line 75
