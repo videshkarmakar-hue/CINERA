@@ -1,0 +1,46 @@
+appId: com.videshkarmakar.cinera.desktop
+productName: CINÉRA
+copyright: Copyright © 2026 CINÉRA
+
+directories:
+  output: dist
+  buildResources: assets
+
+files:
+  - src/**/*
+  - package.json
+  - assets/**
+
+asar: true
+
+win:
+  icon: assets/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - arm64
+    - target: portable
+      arch:
+        - x64
+        - arm64
+  legalTrademarks: ""
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: CINÉRA
+  uninstallDisplayName: CINÉRA
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  license: LICENSE.txt
+  artifactName: CINERA-Setup-${version}-${arch}.${ext}
+
+portable:
+  artifactName: CINERA-${version}-${arch}-portable.${ext}
+
+compression: maximum

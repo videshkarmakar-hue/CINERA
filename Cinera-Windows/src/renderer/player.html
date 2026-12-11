@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CINÉRA Player</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+    #stage { position: relative; width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+    video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+    #topbar { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px; background: linear-gradient(180deg, rgba(0,0,0,.75), transparent); opacity: 0; transition: opacity .2s; z-index: 5; }
+    #stage:hover #topbar { opacity: 1; }
+    #title { font-size: 14px; font-weight: 600; max-width: 70vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    button { background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+    button:hover { background: rgba(255,255,255,.28); }
+    .actions { display: flex; gap: 8px; }
+    #seek { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,.6); border-radius: 50%;
+      width: 84px; height: 84px; display: none; align-items: center; justify-content: center; font-size: 16px; font-weight: 700;
+      pointer-events: none; z-index: 4; }
+    #seek.left { left: 8%; }
+    #seek.right { right: 8%; }
+    #message { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center;
+      flex-direction: column; gap: 12px; background: #000; z-index: 6; padding: 24px; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <video id="video" controls playsinline autoplay></video>
+    <div id="topbar">
+      <span id="title">CINÉRA Player</span>
+      <div class="actions">
+        <button id="pip" title="Picture in Picture">PiP</button>
+        <button id="close" title="Close player">✕</button>
+      </div>
+    </div>
+    <div id="seek" class="left"><span id="seek-label">+10s</span></div>
+    <div id="message"><h2>Playback error</h2><p id="message-text"></p></div>
+  </div>
+  <script src="../../assets/vendor/hls.min.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CINÉRA</title>
+  <style>
+    body { margin: 0; height: 100vh; background: #000; color: #fff; font-family: "Segoe UI", system-ui, sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+    h1 { font-size: 28px; letter-spacing: .28em; margin: 0; font-weight: 700; }
+    span { color: #888; font-size: 13px; letter-spacing: .05em; }
+    .spinner { width: 34px; height: 34px; border: 3px solid #222; border-top-color: #e50914; border-radius: 50%;
+      animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <h1>CINÉRA</h1>
+  <div class="spinner"></div>
+  <span>Connecting…</span>
+</body>
+</html>
