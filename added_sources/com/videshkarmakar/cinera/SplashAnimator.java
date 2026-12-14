@@ -13,6 +13,7 @@ import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.style.CharacterStyle;
+import android.text.style.ForegroundColorSpan;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -58,6 +59,7 @@ public final class SplashAnimator {
     private View chevronTop;
     private View chevronBottom;
     private View hintText;
+    private View kicker;
 
     private boolean leaving;
     private boolean navigated;
@@ -86,6 +88,7 @@ public final class SplashAnimator {
         chevronTop = find("splash_chevron_1");
         chevronBottom = find("splash_chevron_2");
         hintText = find("splash_hint_text");
+        kicker = find("splash_kicker");
         if (wordmark == null) {
             return;
         }
@@ -104,6 +107,7 @@ public final class SplashAnimator {
         }
 
         Motion.rise(wordmark, D_WORDMARK, 6f, 420L);
+        Motion.rise(kicker, D_DASH, 6f, 360L);
         Motion.rise(find("splash_dash"), D_DASH, 6f, 360L);
         Motion.rise(find("splash_divider"), D_HEADLINE, 8f, 480L);
         Motion.rise(find("splash_categories"), D_CATEGORIES, 6f, 420L);
@@ -212,7 +216,11 @@ public final class SplashAnimator {
         }
     }
 
-    /** Paint BOUNDARIES. in the accent red on the headline. No glow. */
+    /**
+     * Paint BOUNDARIES. with the Noir Aurora gradient (#FFF7F6 -> #FFB4AA -> #FF5447).
+     * ForegroundColorSpan per character approximates the horizontal text gradient.
+     * No glow.
+     */
     private void applyHeadlineAccent() {
         View headlineView = find("splash_divider");
         if (!(headlineView instanceof TextView)) {
@@ -224,13 +232,46 @@ public final class SplashAnimator {
         if (index < 0) {
             return;
         }
+        int n = "BOUNDARIES.".length();
         SpannableString span = new SpannableString(text);
-        span.setSpan(new AccentSpan(), index, index + "BOUNDARIES.".length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        for (int i = 0; i < n; i++) {
+            float t = n <= 1 ? 1f : (float) i / (n - 1);
+            int color = gradientColor(t);
+            span.setSpan(new ForegroundColorSpan(color), index + i, index + i + 1,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
         Typeface face = headline.getTypeface();
         headline.setText(span);
         if (face != null) {
             headline.setTypeface(face);
         }
+    }
+
+    /** #FFF7F6 -> #FFB4AA (46%) -> #FF5447. */
+    private static int gradientColor(float t) {
+        int c0 = 0xFFFFF7F6;
+        int c1 = 0xFFFFB4AA;
+        int c2 = 0xFFFF5447;
+        int a;
+        int b;
+        float p;
+        if (t < 0.46f) {
+            a = c0;
+            b = c1;
+            p = t / 0.46f;
+        } else {
+            a = c1;
+            b = c2;
+            p = (t - 0.46f) / 0.54f;
+        }
+        int r = channel(a, 16) + Math.round((channel(b, 16) - channel(a, 16)) * p);
+        int g = channel(a, 8) + Math.round((channel(b, 8) - channel(a, 8)) * p);
+        int bl = channel(a, 0) + Math.round((channel(b, 0) - channel(a, 0)) * p);
+        return 0xFF000000 | (r << 16) | (g << 8) | bl;
+    }
+
+    private static int channel(int color, int shift) {
+        return (color >> shift) & 0xFF;
     }
 
     private static final class AccentSpan extends CharacterStyle {

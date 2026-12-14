@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pill: #1F1F22 at 80% over transparent, 1dp #303033 border, fully rounded -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="24dp" />
+    <solid android:color="#CC1F1F22" />
+    <stroke
+        android:color="#303033"
+        android:width="1dp" />
+</shape>

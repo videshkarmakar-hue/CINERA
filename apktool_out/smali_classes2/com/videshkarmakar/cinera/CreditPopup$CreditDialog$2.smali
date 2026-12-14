@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;->buildCard(Landroid/graphics/Typeface;Landroid/graphics/Typeface;)Landroid/widget/LinearLayout;
+    value = Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;->buildCard(Landroid/graphics/Typeface;Landroid/graphics/Typeface;Landroid/graphics/Typeface;)Landroid/widget/LinearLayout;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 305
+    .line 398
     iput-object p1, p0, Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog$2;->this$0:Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 308
+    .line 401
     iget-object p1, p0, Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog$2;->this$0:Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;
 
     invoke-virtual {p1}, Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;->dismissSmooth()V

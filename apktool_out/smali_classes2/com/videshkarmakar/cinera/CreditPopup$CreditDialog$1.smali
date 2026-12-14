@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 233
+    .line 279
     iput-object p1, p0, Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog$1;->this$0:Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 236
+    .line 282
     iget-object p1, p0, Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog$1;->this$0:Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;
 
     invoke-virtual {p1}, Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;->dismissSmooth()V

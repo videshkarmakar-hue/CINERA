@@ -7,10 +7,18 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Region;
 import android.graphics.Typeface;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.Shader;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -32,9 +40,8 @@ import java.io.InputStream;
 import java.util.Random;
 
 /**
- * Developer credit popup. Shows at a random quiet moment while the user is in
- * the main app, never while a stream is playing. Can be closed, and opening a
- * social link pauses the timer rhythm like iOS sheets.
+ * Developer greeting popup (iOS bottom sheet). Shows at a random quiet moment
+ * while the user is in the main app, never while a stream is playing.
  */
 public final class CreditPopup {
 
@@ -42,16 +49,15 @@ public final class CreditPopup {
     private static final String KEY_LAST = "last_shown_ms";
     private static final String KEY_COUNT = "show_count";
 
-    private static final int BG = 0xFF131316;
-    private static final int CARD = 0xFF1B1B1E;
     private static final int TEXT = 0xFFE4E1E6;
     private static final int SUB = 0xFFC8C5CA;
     private static final int MUTED = 0xFF929094;
-    private static final int HAIRLINE = 0x1FFFFFFF;
+    private static final int BLUE = 0xFFA7C8FF;
     private static final int ACCENT = 0xFFFF5447;
-    private static final int SCRIM = 0xB30E0E11;
+    private static final int OUTLINE = 0xFF303033;
+    private static final int SCRIM = 0xBF0E0E11;
+    private static final int CHIP_BG = 0xFF2A2A2D;
 
-    // Not more often than this, and usually once per app session.
     private static final long MIN_GAP_MS = 6L * 60L * 1000L;
     private static final long FIRST_MIN = 45_000L;
     private static final long FIRST_MAX = 150_000L;
@@ -83,7 +89,6 @@ public final class CreditPopup {
             } else if (now - last < MIN_GAP_MS) {
                 return;
             } else {
-                // Later sessions: 3 to 8 minutes, and only about half the time.
                 if (count > 0 && new Random().nextInt(2) == 0) {
                     return;
                 }
@@ -124,11 +129,9 @@ public final class CreditPopup {
             } catch (Throwable ignored) {
             }
             if (isStreamingActivity(current)) {
-                // Re-check quietly in 2 minutes, still capped by the gap rule on close.
                 armLater(context, 120_000L);
                 return;
             }
-            // Only show over the main shell. Other screens set their own context.
             if (!current.contains("NativeMainActivity") && !current.contains("MainActivity")) {
                 armLater(context, 120_000L);
                 return;
@@ -182,6 +185,43 @@ public final class CreditPopup {
         }
     }
 
+    private static GradientDrawable pillStroke(int color, int strokePx, float radiusPx) {
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.RECTANGLE);
+        g.setCornerRadius(radiusPx);
+        g.setColor(color);
+        g.setStroke(strokePx, OUTLINE);
+        return g;
+    }
+
+    /** Tiles the sheet background bitmap, keeping its colours on any height. */
+    private static final class TiledBackground extends BitmapDrawable {
+        private final Bitmap bitmap;
+
+        @SuppressWarnings("deprecation")
+        TiledBackground(android.content.res.Resources res, Bitmap bitmap) {
+            super(res, bitmap);
+            this.bitmap = bitmap;
+            setTileModeXY(Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            if (bitmap == null) {
+                super.draw(canvas);
+                return;
+            }
+            android.graphics.Rect b = getBounds();
+            Paint p = new Paint();
+            p.setFilterBitmap(true);
+            canvas.drawBitmap(bitmap, null, b, p);
+            // Soft top highlight line like the HTML sheet edge.
+            Paint line = new Paint();
+            line.setColor(0x24FFFFFF);
+            canvas.drawRect(b.left, b.top, b.right, b.top + Math.max(1, b.height() / 400), line);
+        }
+    }
+
     private static final class CreditDialog extends Dialog {
 
         private final Context host;
@@ -211,6 +251,7 @@ public final class CreditPopup {
 
             Typeface body;
             Typeface bold;
+            Typeface display;
             try {
                 body = Typeface.createFromAsset(host.getAssets(), "fonts/instrument_sans_medium.ttf");
             } catch (Throwable e) {
@@ -220,6 +261,11 @@ public final class CreditPopup {
                 bold = Typeface.createFromAsset(host.getAssets(), "fonts/instrument_sans_bold.ttf");
             } catch (Throwable e) {
                 bold = Typeface.createFromAsset(host.getAssets(), "fonts/instrument_sans_medium.ttf");
+            }
+            try {
+                display = Typeface.createFromAsset(host.getAssets(), "fonts/afacad_flux_extrabold.ttf");
+            } catch (Throwable e) {
+                display = bold;
             }
 
             FrameLayout root = new FrameLayout(host);
@@ -237,14 +283,10 @@ public final class CreditPopup {
                 }
             });
 
-            card = buildCard(body, bold);
+            card = buildCard(body, bold, display);
             FrameLayout.LayoutParams cardLp = new FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT);
             cardLp.gravity = Gravity.BOTTOM;
-            int side = dp(16f);
-            cardLp.leftMargin = side;
-            cardLp.rightMargin = side;
-            cardLp.bottomMargin = dp(16f);
             card.setLayoutParams(cardLp);
             root.addView(card);
 
@@ -252,261 +294,323 @@ public final class CreditPopup {
             setCancelable(true);
             setCanceledOnTouchOutside(true);
 
-            // iOS-like entrance: scrim fades, card rises a little and settles.
             if (scrim != null) {
-                scrim.animate().alpha(1f).setDuration(240L).start();
+                scrim.animate().alpha(1f).setDuration(220L).start();
             }
-            card.setTranslationY(dp(28f));
+            card.setTranslationY(dp(36f));
             card.setAlpha(0f);
             card.animate()
                     .alpha(1f)
                     .translationY(0f)
-                    .setStartDelay(40L)
-                    .setDuration(320L)
-                    .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f))
+                    .setDuration(380L)
+                    .setInterpolator(new android.view.animation.DecelerateInterpolator(1.8f))
                     .start();
         }
 
-        private LinearLayout buildCard(Typeface body, Typeface bold) {
+        private int resId(String name, String type) {
+            try {
+                return host.getResources().getIdentifier(name, type, host.getPackageName());
+            } catch (Throwable e) {
+                return 0;
+            }
+        }
+
+        private Drawable sheetBackground() {
+            int id = resId("greeting_sheet_bg", "drawable");
+            Bitmap bmp = null;
+            if (id != 0) {
+                try {
+                    bmp = BitmapFactory.decodeResource(host.getResources(), id);
+                } catch (Throwable ignored) {
+                }
+            }
+            if (bmp != null) {
+                return new TiledBackground(host.getResources(), bmp);
+            }
+            GradientDrawable g = new GradientDrawable(
+                    GradientDrawable.Orientation.TOP_BOTTOM,
+                    new int[]{0xFF191D2B, 0xFF14151B, 0xFF231319});
+            g.setShape(GradientDrawable.RECTANGLE);
+            return g;
+        }
+
+        private LinearLayout buildCard(final Typeface body, final Typeface bold, Typeface display) {
             LinearLayout c = new LinearLayout(host);
             c.setOrientation(LinearLayout.VERTICAL);
-
-            GradientDrawable bg = new GradientDrawable();
-            bg.setShape(GradientDrawable.RECTANGLE);
-            bg.setColor(CARD);
-            bg.setCornerRadius(dp(24f));
-            bg.setStroke(Math.max(1, dp(1f)), HAIRLINE);
-            c.setBackground(bg);
+            c.setBackground(sheetBackground());
             c.setClickable(true);
-            c.setClipToOutline(true);
             int padH = dp(20f);
-            c.setPadding(padH, dp(8f), padH, dp(20f));
+            c.setPadding(padH, dp(8f), padH, dp(24f));
 
-            // Close
-            FrameLayout top = new FrameLayout(host);
-            TextView close = new TextView(host);
-            close.setContentDescription("Close");
-            int closeRes = host.getResources().getIdentifier("ic_credit_close", "drawable", host.getPackageName());
-            if (closeRes != 0) {
-                close.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
+            // Drag handle
+            View handle = new View(host);
+            GradientDrawable handleBg = new GradientDrawable();
+            handleBg.setShape(GradientDrawable.RECTANGLE);
+            handleBg.setCornerRadius(dp(2f));
+            handleBg.setColor(MUTED);
+            handle.setBackground(handleBg);
+            LinearLayout.LayoutParams handleLp = new LinearLayout.LayoutParams(dp(40f), dp(4f));
+            handleLp.gravity = Gravity.CENTER_HORIZONTAL;
+            handle.setLayoutParams(handleLp);
+            c.addView(handle);
+
+            // Header: Developer Note + Close pill
+            LinearLayout header = new LinearLayout(host);
+            header.setOrientation(LinearLayout.HORIZONTAL);
+            header.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout.LayoutParams headerLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            headerLp.topMargin = dp(16f);
+            header.setLayoutParams(headerLp);
+
+            TextView kicker = new TextView(host);
+            kicker.setText("Developer Note");
+            kicker.setTextColor(BLUE);
+            kicker.setTextSize(11f);
+            kicker.setTypeface(bold);
+            try {
+                kicker.setLetterSpacing(0.18f);
+            } catch (Throwable ignored) {
             }
-            ImageView closeIcon = new ImageView(host);
-            if (closeRes != 0) {
-                closeIcon.setImageResource(closeRes);
+            kicker.setAllCaps(true);
+            header.addView(kicker);
+
+            View spacer = new View(host);
+            spacer.setLayoutParams(new LinearLayout.LayoutParams(0, 1, 1f));
+            header.addView(spacer);
+
+            TextView closeBtn = new TextView(host);
+            closeBtn.setText("Close");
+            closeBtn.setTextColor(TEXT);
+            closeBtn.setTextSize(11f);
+            closeBtn.setTypeface(bold);
+            try {
+                closeBtn.setLetterSpacing(0.04f);
+            } catch (Throwable ignored) {
             }
-            closeIcon.setContentDescription("Close");
-            FrameLayout.LayoutParams closeLp = new FrameLayout.LayoutParams(dp(36f), dp(36f));
-            closeLp.gravity = Gravity.END | Gravity.TOP;
-            closeIcon.setLayoutParams(closeLp);
-            closeIcon.setClickable(true);
-            closeIcon.setFocusable(true);
-            closeIcon.setPadding(dp(6f), dp(6f), dp(6f), dp(6f));
-            closeIcon.setBackgroundColor(Color.TRANSPARENT);
-            closeIcon.setOnClickListener(new View.OnClickListener() {
+            closeBtn.setGravity(Gravity.CENTER);
+            closeBtn.setPadding(dp(16f), dp(8f), dp(16f), dp(8f));
+            closeBtn.setMinHeight(dp(36f));
+            closeBtn.setBackground(pillStroke(CHIP_BG, Math.max(1, dp(1f)), dp(18f)));
+            closeBtn.setClickable(true);
+            closeBtn.setFocusable(true);
+            closeBtn.setContentDescription("Close");
+            closeBtn.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     dismissSmooth();
                 }
             });
-            top.addView(closeIcon);
-            LinearLayout.LayoutParams topLp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, dp(36f));
-            top.setLayoutParams(topLp);
-            c.addView(top);
+            header.addView(closeBtn);
+            c.addView(header);
 
-            // Portrait
-            FrameLayout portraitWrap = new FrameLayout(host);
-            LinearLayout.LayoutParams portraitLp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, dp(160f));
-            portraitLp.topMargin = dp(4f);
-            portraitWrap.setLayoutParams(portraitLp);
+            // Creator photo, full width, own height
+            FrameLayout photoWrap = new FrameLayout(host);
+            LinearLayout.LayoutParams photoLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            photoLp.topMargin = dp(16f);
+            photoWrap.setLayoutParams(photoLp);
+            photoWrap.setBackground(pillStroke(0xFF0E0E11, Math.max(1, dp(1f)), dp(12f)));
+            photoWrap.setClipToOutline(true);
 
-            GradientDrawable portraitBg = new GradientDrawable();
-            portraitBg.setShape(GradientDrawable.RECTANGLE);
-            portraitBg.setColor(0xFF232326);
-            portraitBg.setCornerRadius(dp(16f));
-            portraitWrap.setBackground(portraitBg);
-            portraitWrap.setClipToOutline(true);
-
-            ImageView portrait = new ImageView(host);
-            portrait.setLayoutParams(new FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-            portrait.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            ImageView photo = new ImageView(host);
+            photo.setAdjustViewBounds(true);
+            photo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            photo.setContentDescription("The Creator of CINÉRA — Videsh Karmakar");
+            Bitmap bmp = null;
             try {
-                InputStream is = host.getAssets().open("images/developer_credit.jpg");
-                Bitmap bmp = BitmapFactory.decodeStream(is);
-                if (bmp != null) {
-                    portrait.setImageBitmap(bmp);
-                }
+                InputStream is = host.getAssets().open("images/greeting_creator.jpg");
+                bmp = BitmapFactory.decodeStream(is);
                 is.close();
             } catch (Throwable ignored) {
             }
-            portraitWrap.addView(portrait);
-            c.addView(portraitWrap);
+            if (bmp == null) {
+                try {
+                    InputStream is = host.getAssets().open("images/developer_credit.jpg");
+                    bmp = BitmapFactory.decodeStream(is);
+                    is.close();
+                } catch (Throwable ignored) {
+                }
+            }
+            if (bmp != null) {
+                photo.setImageBitmap(bmp);
+            }
+            photoWrap.addView(photo, new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT));
+            c.addView(photoWrap);
 
-            // Heading
-            TextView heading = new TextView(host);
-            heading.setText("Thanks for using my project");
-            heading.setTextColor(TEXT);
-            heading.setTextSize(20f);
-            heading.setTypeface(bold);
-            heading.setGravity(Gravity.CENTER);
-            LinearLayout.LayoutParams hLp = new LinearLayout.LayoutParams(
+            // Note text + author sign-off
+            TextView note = new TextView(host);
+            note.setText("Created with Passion, Developed with Dedication, and shared with You. "
+                    + "Thank you for being a part of this journey. "
+                    + "Your support motivates me to do even better!");
+            note.setTextColor(TEXT);
+            note.setTextSize(14f);
+            note.setTypeface(body);
+            note.setLineSpacing(dp(2f), 1.15f);
+            LinearLayout.LayoutParams noteLp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            hLp.topMargin = dp(16f);
-            heading.setLayoutParams(hLp);
-            c.addView(heading);
+            noteLp.topMargin = dp(16f);
+            note.setLayoutParams(noteLp);
+            c.addView(note);
 
-            TextView name = new TextView(host);
-            name.setText("VIDESH KARMAKAR");
-            name.setTextColor(TEXT);
-            name.setTextSize(13f);
-            name.setTypeface(bold);
+            TextView author = new TextView(host);
+            author.setText("- VIDESH KARMAKAR");
+            author.setTextColor(BLUE);
+            author.setTextSize(12f);
+            author.setTypeface(bold);
             try {
-                name.setLetterSpacing(0.12f);
+                author.setLetterSpacing(0.16f);
             } catch (Throwable ignored) {
             }
-            name.setGravity(Gravity.CENTER);
-            LinearLayout.LayoutParams nLp = new LinearLayout.LayoutParams(
+            author.setAllCaps(true);
+            LinearLayout.LayoutParams authorLp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            nLp.topMargin = dp(4f);
-            name.setLayoutParams(nLp);
-            c.addView(name);
+            authorLp.topMargin = dp(4f);
+            author.setLayoutParams(authorLp);
+            c.addView(author);
 
-            // Divider with accent dot
-            FrameLayout divider = new FrameLayout(host);
-            View line = new View(host);
-            line.setBackgroundColor(HAIRLINE);
-            FrameLayout.LayoutParams lineLp = new FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT, 1);
-            lineLp.gravity = Gravity.CENTER_VERTICAL;
-            line.setLayoutParams(lineLp);
-            divider.addView(line);
-
-            View dot = new View(host);
-            GradientDrawable dotBg = new GradientDrawable();
-            dotBg.setShape(GradientDrawable.OVAL);
-            dotBg.setColor(ACCENT);
-            dot.setBackground(dotBg);
-            FrameLayout.LayoutParams dotLp = new FrameLayout.LayoutParams(dp(6f), dp(6f));
-            dotLp.gravity = Gravity.CENTER;
-            dot.setLayoutParams(dotLp);
-            divider.addView(dot);
-
-            LinearLayout.LayoutParams dLp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, dp(16f));
-            dLp.topMargin = dp(12f);
-            divider.setLayoutParams(dLp);
+            // Gradient divider
+            View divider = new View(host);
+            divider.setBackground(new GradientDrawable(
+                    GradientDrawable.Orientation.LEFT_RIGHT,
+                    new int[]{0x47A7C8FF, 0x42FF5447, 0x00303033}));
+            LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, Math.max(1, dp(1f)));
+            divLp.topMargin = dp(16f);
+            divider.setLayoutParams(divLp);
             c.addView(divider);
 
-            // Connect label
-            TextView connect = new TextView(host);
-            connect.setText("Connect me");
-            connect.setTextColor(MUTED);
-            connect.setTextSize(12f);
-            connect.setTypeface(body);
-            LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(
+            // Connect heading
+            TextView connectHeading = new TextView(host);
+            connectHeading.setText("Connect Me");
+            connectHeading.setTextColor(SUB);
+            connectHeading.setTextSize(11f);
+            connectHeading.setTypeface(bold);
+            try {
+                connectHeading.setLetterSpacing(0.18f);
+            } catch (Throwable ignored) {
+            }
+            connectHeading.setAllCaps(true);
+            LinearLayout.LayoutParams chLp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            cLp.topMargin = dp(12f);
-            connect.setLayoutParams(cLp);
-            c.addView(connect);
+            chLp.topMargin = dp(16f);
+            connectHeading.setLayoutParams(chLp);
+            c.addView(connectHeading);
 
-            LinearLayout links = new LinearLayout(host);
-            links.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout.LayoutParams linksLp = new LinearLayout.LayoutParams(
+            // Row 1: Website | Spotify
+            LinearLayout row1 = new LinearLayout(host);
+            row1.setOrientation(LinearLayout.HORIZONTAL);
+            LinearLayout.LayoutParams row1Lp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            linksLp.topMargin = dp(8f);
-            links.setLayoutParams(linksLp);
+            row1Lp.topMargin = dp(8f);
+            row1.setLayoutParams(row1Lp);
+            row1.addView(slot(bold, "Website", "ic_greeting_language",
+                    "https://videshkarmakarlive.vercel.app/", 3, true));
+            row1.addView(slotGap());
+            row1.addView(slot(bold, "Spotify", "ic_greeting_music_note",
+                    "https://open.spotify.com/artist/2eJEzi0mzJB60zVJf0OjWP", 3, true));
+            c.addView(row1);
 
-            links.addView(linkRow(body, bold, "Website", "videshkarmakarlive.vercel.app",
-                    "ic_credit_globe", "https://videshkarmakarlive.vercel.app/"));
-            links.addView(linkRow(body, bold, "Spotify", "Videsh Karmakar",
-                    "ic_credit_spotify", "https://open.spotify.com/artist/2eJEzi0mzJB60zVJf0OjWP"));
-            links.addView(linkRow(body, bold, "Instagram", "@code.red_videsh",
-                    "ic_credit_instagram", "https://www.instagram.com/code.red_videsh/"));
-            links.addView(linkRow(body, bold, "YouTube", "@videshkarmakar2000",
-                    "ic_credit_youtube", "https://www.youtube.com/@videshkarmakar2000"));
-            links.addView(linkRow(body, bold, "Facebook", "gfx.videsh",
-                    "ic_credit_facebook", "https://www.facebook.com/gfx.videsh"));
+            // Row 2: Instagram | YouTube | Facebook
+            LinearLayout row2 = new LinearLayout(host);
+            row2.setOrientation(LinearLayout.HORIZONTAL);
+            LinearLayout.LayoutParams row2Lp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            row2Lp.topMargin = dp(8f);
+            row2.setLayoutParams(row2Lp);
+            row2.addView(slot(bold, "Instagram", "ic_greeting_camera",
+                    "https://www.instagram.com/code.red_videsh/", 2, false));
+            row2.addView(slotGap());
+            row2.addView(slot(bold, "YouTube", "ic_greeting_play",
+                    "https://www.youtube.com/@videshkarmakar2000", 2, false));
+            row2.addView(slotGap());
+            row2.addView(slot(bold, "Facebook", "ic_greeting_public",
+                    "https://www.facebook.com/gfx.videsh", 2, false));
+            c.addView(row2);
 
-            c.addView(links);
+            // Home indicator bar
+            View homeBar = new View(host);
+            GradientDrawable barBg = new GradientDrawable();
+            barBg.setShape(GradientDrawable.RECTANGLE);
+            barBg.setCornerRadius(dp(2f));
+            barBg.setColor(0xB3E4E1E6);
+            homeBar.setBackground(barBg);
+            LinearLayout.LayoutParams barLp = new LinearLayout.LayoutParams(dp(128f), dp(4f));
+            barLp.gravity = Gravity.CENTER_HORIZONTAL;
+            barLp.topMargin = dp(16f);
+            homeBar.setLayoutParams(barLp);
+            c.addView(homeBar);
 
-            // Scroll safety on small screens
-            ScrollView scroll = new ScrollView(host);
-            scroll.setLayoutParams(new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-            // The card itself is the content; keep scroll wrapper unused height neutral.
             return c;
         }
 
-        private View linkRow(final Typeface body, final Typeface bold, String title, String sub,
-                             String iconName, final String url) {
-            LinearLayout row = new LinearLayout(host);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setClickable(true);
-            row.setFocusable(true);
-            row.setContentDescription(title + ", opens in browser");
-            int padV = dp(12f);
-            row.setPadding(dp(4f), padV, dp(4f), padV);
+        private View slotGap() {
+            View gap = new View(host);
+            gap.setLayoutParams(new LinearLayout.LayoutParams(dp(8f), 1));
+            return gap;
+        }
 
-            int iconRes = host.getResources().getIdentifier(iconName, "drawable", host.getPackageName());
+        private View slot(final Typeface bold, String label, String iconName,
+                          final String url, int weight, boolean horizontal) {
+            LinearLayout slot = new LinearLayout(host);
+            slot.setOrientation(horizontal ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+            slot.setGravity(Gravity.CENTER);
+            slot.setClickable(true);
+            slot.setFocusable(true);
+            slot.setContentDescription(label + ", opens in browser");
+            if (horizontal) {
+                slot.setPadding(dp(8f), dp(10f), dp(8f), dp(10f));
+            } else {
+                slot.setPadding(dp(4f), dp(12f), dp(4f), dp(12f));
+            }
+            slot.setMinimumHeight(dp(horizontal ? 44f : 56f));
+            slot.setBackground(pillStroke(0x1EFFFFFF, Math.max(1, dp(1f)), dp(12f)));
+
             ImageView icon = new ImageView(host);
+            int iconRes = resId(iconName, "drawable");
             if (iconRes != 0) {
                 icon.setImageResource(iconRes);
             }
-            icon.setLayoutParams(new LinearLayout.LayoutParams(dp(22f), dp(22f)));
-            row.addView(icon);
-
-            LinearLayout texts = new LinearLayout(host);
-            texts.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout.LayoutParams textsLp = new LinearLayout.LayoutParams(
-                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-            textsLp.leftMargin = dp(12f);
-            texts.setLayoutParams(textsLp);
-
-            TextView t = new TextView(host);
-            t.setText(title);
-            t.setTextColor(TEXT);
-            t.setTextSize(15f);
-            t.setTypeface(bold);
-            texts.addView(t);
-
-            TextView s = new TextView(host);
-            s.setText(sub);
-            s.setTextColor(SUB);
-            s.setTextSize(13f);
-            s.setTypeface(body);
-            texts.addView(s);
-            row.addView(texts);
-
-            int chevRes = host.getResources().getIdentifier("ic_credit_chevron", "drawable", host.getPackageName());
-            ImageView chev = new ImageView(host);
-            if (chevRes != 0) {
-                chev.setImageResource(chevRes);
+            LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(22f), dp(22f));
+            if (!horizontal) {
+                iconLp.bottomMargin = dp(4f);
+            } else {
+                iconLp.rightMargin = dp(4f);
             }
-            chev.setLayoutParams(new LinearLayout.LayoutParams(dp(18f), dp(18f)));
-            row.addView(chev);
+            icon.setLayoutParams(iconLp);
+            slot.addView(icon);
 
-            row.setOnClickListener(new View.OnClickListener() {
+            TextView text = new TextView(host);
+            text.setText(label);
+            text.setTextColor(TEXT);
+            text.setTextSize(11f);
+            text.setTypeface(bold);
+            text.setGravity(Gravity.CENTER);
+            slot.addView(text);
+
+            slot.setLayoutParams(new LinearLayout.LayoutParams(0,
+                    LinearLayout.LayoutParams.WRAP_CONTENT, weight));
+
+            slot.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     openUrl(url);
                 }
             });
-            row.setOnTouchListener(new View.OnTouchListener() {
+            slot.setOnTouchListener(new View.OnTouchListener() {
                 @Override
                 public boolean onTouch(View v, MotionEvent event) {
                     int a = event.getActionMasked();
                     if (a == MotionEvent.ACTION_DOWN) {
-                        v.animate().scaleX(0.98f).scaleY(0.98f).setDuration(110L).start();
+                        v.animate().translationY(-dp(2f)).scaleX(0.98f).scaleY(0.98f).setDuration(110L).start();
                     } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
-                        v.animate().scaleX(1f).scaleY(1f).setDuration(180L).start();
+                        v.animate().translationY(0f).scaleX(1f).scaleY(1f).setDuration(180L).start();
                     }
                     return false;
                 }
             });
-            return row;
+            return slot;
         }
 
         private void openUrl(String url) {
@@ -531,7 +635,7 @@ public final class CreditPopup {
                             .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f)).start();
                 }
                 if (card != null) {
-                    card.animate().alpha(0f).translationY(dp(16f)).setDuration(240L)
+                    card.animate().alpha(0f).translationY(dp(32f)).setDuration(260L)
                             .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f)).start();
                 }
                 new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
@@ -542,7 +646,7 @@ public final class CreditPopup {
                         } catch (Throwable ignored) {
                         }
                     }
-                }, 250L);
+                }, 270L);
             } catch (Throwable e) {
                 try {
                     dismiss();

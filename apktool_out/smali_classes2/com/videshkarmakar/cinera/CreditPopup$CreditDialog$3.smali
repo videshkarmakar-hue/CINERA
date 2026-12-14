@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;->linkRow(Landroid/graphics/Typeface;Landroid/graphics/Typeface;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;
+    value = Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;->slot(Landroid/graphics/Typeface;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZ)Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 491
+    .line 595
     iput-object p1, p0, Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog$3;->this$0:Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;
 
     iput-object p2, p0, Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog$3;->val$url:Ljava/lang/String;
@@ -58,13 +58,13 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 494
+    .line 598
     iget-object p1, p0, Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog$3;->this$0:Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;
 
     iget-object v0, p0, Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog$3;->val$url:Ljava/lang/String;
 
     # invokes: Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;->openUrl(Ljava/lang/String;)V
-    invoke-static {p1, v0}, Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;->access$400(Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;->access$500(Lcom/videshkarmakar/cinera/CreditPopup$CreditDialog;Ljava/lang/String;)V
 
     return-void
 .end method
