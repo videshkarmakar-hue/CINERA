@@ -1,0 +1,6 @@
+CINÉRA Desktop Edition
+Copyright (c) 2026 Videsh Karmakar. All rights reserved.
+
+This software is provided for use with the CINÉRA online streaming service.
+It is not licensed under an open-source license. See the project README for
+build and usage instructions.

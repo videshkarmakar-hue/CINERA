@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CINÉRA — Connection error</title>
+  <style>
+    body { margin: 0; height: 100vh; background: #000; color: #fff; font-family: "Segoe UI", system-ui, sans-serif;
+      display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+    .box { max-width: 520px; }
+    h1 { font-size: 22px; letter-spacing: .08em; margin: 0 0 12px; }
+    p { color: #999; line-height: 1.6; font-size: 14px; word-break: break-all; }
+    .actions { margin-top: 24px; display: flex; gap: 10px; justify-content: center; }
+    button { background: #e50914; color: #fff; border: 0; border-radius: 6px; padding: 10px 20px; cursor: pointer; font-size: 14px; }
+    button.secondary { background: #1d1d26; border: 1px solid #333; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>CINÉRA</h1>
+    <p id="reason">The streaming service could not be reached.</p>
+    <p id="url"></p>
+    <div class="actions">
+      <button id="retry">Retry</button>
+      <button id="home" class="secondary">Go to home page</button>
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    document.getElementById('reason').textContent = params.get('reason') || 'The streaming service could not be reached.';
+    document.getElementById('url').textContent = params.get('url') || '';
+    document.getElementById('retry').addEventListener('click', () => window.cineraDesktop.reload());
+    document.getElementById('home').addEventListener('click', () => window.cineraDesktop.goHome());
+  </script>
+</body>
+</html>

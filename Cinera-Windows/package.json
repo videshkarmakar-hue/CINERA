@@ -1,0 +1,27 @@
+{
+  "name": "cinera-desktop",
+  "productName": "CINÉRA",
+  "version": "2.0.2",
+  "description": "CINÉRA desktop application for Windows 10 and 11",
+  "main": "src/main/main.js",
+  "author": "Videsh Karmakar",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist": "electron-builder --win",
+    "dist:x64": "electron-builder --win --x64",
+    "dist:arm64": "electron-builder --win --arm64",
+    "pack": "electron-builder --win --dir",
+    "setup": "powershell -ExecutionPolicy Bypass -File tools\\build_setup.ps1",
+    "setup:skip-pack": "powershell -ExecutionPolicy Bypass -File tools\\build_setup.ps1 -SkipPack"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "dependencies": {
+    "hls.js": "1.7.5"
+  }
+}
